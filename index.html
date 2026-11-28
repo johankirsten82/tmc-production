@@ -24,7 +24,9 @@
   "CACHE_PREFIX": "tmc-prod",
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
-  "VER": 11,
+  "VER": 12,
+  "VERSION": "1.12.0",
+  "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
   "BG": "#f1f5f9",
@@ -35,13 +37,14 @@
   "ADMIN_NAME": "JA Kirsten",
   "ADMIN_ALIASES": ["jakirsten","johankirsten","johanakirsten","jkirsten"],
   "PERMS": [
-    {"id":"view","icon":"👁️","en":"View","fr":"Voir","ar":"عرض"},
-    {"id":"add","icon":"➕","en":"Add","fr":"Ajouter","ar":"إضافة"},
-    {"id":"reports","icon":"📊","en":"Reports","fr":"Rapports","ar":"تقارير"},
-    {"id":"export","icon":"📤","en":"Export","fr":"Exporter","ar":"تصدير"}
+    {"id":"view","icon":"👁️","en":"View","fr":"Voir","ar":"عرض","af":"Kyk"},
+    {"id":"add","icon":"➕","en":"Add","fr":"Ajouter","ar":"إضافة","af":"Byvoeg"},
+    {"id":"reports","icon":"📊","en":"Reports","fr":"Rapports","ar":"تقارير","af":"Verslae"},
+    {"id":"export","icon":"📤","en":"Export","fr":"Exporter","ar":"تصدير","af":"Uitvoer"},
+    {"id":"geology","icon":"🧪","en":"Geology","fr":"Géologie","ar":"الجيولوجيا","af":"Geologie"}
   ],
   "PERM_DEFAULT": ["view","add"],
-  "PERM_KINDS": {"x":{"view":"view","add":"add"},"d":{"view":"view","add":"add"},"f":{"view":"view","add":"adminonly"},"b":{"view":"view","add":"add"}}
+  "PERM_KINDS": {"x":{"view":"view","add":"add"},"d":{"view":"view","add":"add"},"f":{"view":"view","add":"adminonly"},"b":{"view":"view","add":"add"},"k":{"view":"view","add":"add"},"p":{"view":"view","add":"add"},"s":{"view":"view","add":"geology"},"c":{"view":"view","add":"add"}}
 }/*END*/;</script>
 <title>TMC Production</title>
 <link rel="manifest" href="manifest.json">
@@ -100,7 +103,7 @@ nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);border-t
 .uopen{padding:6px 0 12px;border-bottom:1px solid #e2e8f0}.uopen .acts{display:flex;flex-wrap:wrap;gap:6px}
 .canR{display:flex;align-items:center;gap:12px;min-height:58px;font-size:20px;font-weight:700;border-bottom:1px solid #e2e8f0}.canR.no{color:#94a3b8}.canR .ci{font-size:26px}
 .fixB{width:auto;min-width:120px;min-height:56px;background:#b45309;font-size:18px}.fixN{width:100%}
-.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;overflow:auto}
 .ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}
 .qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}
 
@@ -137,8 +140,69 @@ nav.tabs .tlab{display:block;width:100%;font-size:11px;line-height:1.2;text-alig
 .xlsB{display:block;width:100%;min-height:64px;font-size:1.15rem;font-weight:700;background:#1B7F3B;color:#fff;border:0;border-radius:12px;margin:12px 0}@media print{.xlsB{display:none!important}}
 .prep{font-size:13px}.prep .rep{font-size:13px;margin:0 0 10px}.prep .rep th,.prep .rep td{padding:6px 6px;border:1px solid #d1e7d8}.prep .rep .nm{text-align:end}.prep .scr{overflow-x:auto}.prep .rep th{vertical-align:bottom}.prep .rep tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.prep .rep th,.prep .rep tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.prep .rnote{white-space:pre-wrap}.prep .sig{margin-top:40px;font-weight:700}
 @media print{body *{visibility:hidden}.prep,.prep *{visibility:visible}.prep{position:absolute;left:0;top:0;width:100%}.prep .scr{overflow:visible}@page{size:landscape}}
+/* VER 15 (Base, Johan 11 Nov 2026): popups/toasts/bars stay fully on screen and never cover the bottom menu */
+:root{--tabh:84px}
+.modal .card{box-sizing:border-box;min-width:0;width:100%;max-width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overflow-wrap:break-word;word-break:normal}
+.modal .card h2,.modal .card h3,.modal .card p,.modal .card b,.modal .card span,.modal .card label,.modal .card small,.modal .card div,.modal .card textarea,.modal .card input{overflow-wrap:break-word;word-break:normal;min-width:0;max-width:100%}
+.modal .card textarea,.modal .card input{box-sizing:border-box}
+#tmcToast{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 16px)!important;max-width:min(440px,calc(100vw - 16px))!important;max-height:calc(100vh - var(--tabh,84px) - env(safe-area-inset-bottom,0px) - 16px)!important;overflow:auto!important;overflow-wrap:break-word!important;word-break:normal!important;box-sizing:border-box!important;z-index:9999}
+.floatBar,.drnote,.bkBar{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px));z-index:15;width:calc(100vw - 16px);max-width:min(440px,calc(100vw - 16px));max-height:min(50vh,calc(100vh - var(--tabh,84px) - env(safe-area-inset-bottom,0px) - 16px));overflow:auto;overflow-wrap:break-word;word-break:normal;box-sizing:border-box;background:#fef9c3;border:1px solid #eab308;color:#713f12;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);font-weight:600}
+.floatBar span,.drnote span,.bkBar span{flex:1 1 12em;min-width:min(100%,10em);overflow-wrap:break-word;word-break:normal}
+.floatBar button,.drnote button,.bkBar button{flex:0 1 auto;margin:0;width:auto;max-width:100%;min-height:56px;padding:6px 10px;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.bar{max-width:100%;overflow-wrap:break-word;word-break:normal}
+/* TMC Version Standard: small 10px LIGHT label under the app name (readable on Production green); never wraps; Arabic: under the name on the right. App version only. */
+header .t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15}
+header .t .tN{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .hVer{display:block;font-size:10px;font-weight:400;color:#f1f5f9;-webkit-text-fill-color:#f1f5f9;line-height:1.2;white-space:nowrap;margin-top:1px;direction:ltr;unicode-bidi:isolate}
+/* v1.12.0 Stock: big buttons, two centred lines, big Back at the top of every Stock screen */
+.stBack{display:block;width:100%;min-height:58px;margin:0 0 12px;padding:10px;font-size:18px;font-weight:700;text-align:center;background:#e5e7eb;color:#1f2937;border:0;border-radius:10px}
+.stBig{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;width:100%;min-height:96px;margin:10px 0;padding:10px 8px;background:#fff;color:#0f172a;border:2px solid #bbf7d0;border-radius:16px;box-shadow:0 2px 8px #0000000f;font-size:20px;font-weight:700;white-space:normal;overflow-wrap:normal;word-break:normal}
+.stBig b{font-size:34px;line-height:1}.stBig .l1{display:block;font-size:21px;font-weight:800}.stBig .l2{display:block;font-size:17px;font-weight:600;color:#475569}
+.stBig.geo{border-color:#c4b5fd}.stBig:active{background:#f0fdf4}
+.cvGrid{display:grid;grid-template-columns:1fr;gap:0}.stBig.cv{min-height:84px}
+.cvH{display:flex;flex-direction:column;align-items:center;text-align:center}.cvH span+span{font-size:18px;color:#475569}
+.pile{display:flex;flex-direction:column;align-items:center;text-align:center;background:#ecfdf5;border:2px solid #86efac;border-radius:14px;padding:10px;margin:0 0 6px}.pile span{font-weight:700}.pile b{font-size:28px;color:#065f46}.pile small{color:#475569;font-size:14px}
+.pick{position:relative}.sug{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 16px #0003;z-index:5;max-height:260px;overflow:auto;display:none}
+.sug div{padding:14px 12px;font-size:18px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:8px;min-height:56px;align-items:center;cursor:pointer}.sug div:active{background:#ccfbf1}.sug small{color:#64748b}.sug .sugNew{font-weight:700;color:#0f766e}
+.bgRow .bgCv,.bgRow .bgSb{grid-column:1/-1;font-size:14px;color:#334155}.bgRow .bgSb.wait{color:#6d28d9;font-weight:600}
+.geoB .ut small{white-space:normal}
+.err:not(:empty){display:block}
+.rpBar{grid-template-columns:repeat(3,1fr)}.rpBar button{white-space:normal;line-height:1.15;padding-left:6px;padding-right:6px;font-size:15px}
+.rpWa{background:#128C7E}.rpMail{background:#1d4ed8}
+#rpOut .repS{margin:14px 0 4px;font-size:17px;color:var(--rc)}#rpOut .rBagSum{table-layout:auto}
+
+/* Tab bar stays at the very bottom; content scrolls behind it and ends above it (safe-area too) */
+nav.tabs{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:20!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+main{padding-bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px) + 24px)!important}
+/* VER 10 BACK: big full-width light grey Back at the top of every screen except Home and sign-in */
+.navBack{display:block!important;width:100%!important;min-height:58px!important;margin:6px 0 12px!important;padding:10px!important;font-size:18px!important;font-weight:700!important;text-align:center!important;background:#e5e7eb!important;color:#1f2937!important;border:0!important;border-radius:10px!important;box-shadow:none!important}@media print{.navBack{display:none!important}}.navAsk .card h2{font-size:24px}.navAsk .card button{min-height:60px;font-size:22px}
+.crPick .l2{font-variant-numeric:tabular-nums}#crAsk .card h2{font-size:22px;line-height:1.35}
+
+/* VER 17 Name + Surname join (two required boxes). Labels stay compact; boxes stay ≥56px. */
+.tmcS .tmcS-lab{display:block!important;width:100%!important;margin:0 0 4px!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;font-size:15px!important;line-height:20px!important;font-weight:700!important;color:#334155!important;text-align:start!important;border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Share app QR (offline, bundled shared/qr.js) */
+.qrCv{display:block;width:min(280px,86vw);height:auto;aspect-ratio:1;margin:10px auto;background:#fff;padding:10px;border-radius:12px;direction:ltr}#shareQrCv,#shareQrUrl{direction:ltr;unicode-bidi:isolate}
+#syncBox button,#shareBox button{width:100%}
+
+/* FIX2: join — hide the pink error / not-connected box until it has a message */
+.tmcS .ncBox:empty,.tmcS #ncW:empty,.tmcS .tmcS-err:empty{display:none!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;min-height:0!important;height:0!important}
+.tmcS .tmcS-err:not(:empty){display:block!important}
+
+/* FIX2: report tables — names wrap only between words; numbers never break; scroll sideways in their box */
+#rpOut .rScr,.prep .scr,#rpOut .rExc,#rpOut .rMon,#view .rScr{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#rpOut .rep,.prep .rep,#view table.rep{table-layout:auto;font-size:13px}
+#rpOut .rep th,#rpOut .rep td,.prep .rep th,.prep .rep td,#view table.rep th,#view table.rep td,
+#rpOut .rBag td,#rpOut .rConv td,#rpOut .rBagSum td,#rpOut .rBagSum th,#rpOut .rBag td,#rpOut .rConv th{
+  overflow-wrap:normal!important;word-break:normal!important;word-wrap:normal!important;hyphens:none!important;-webkit-hyphens:none!important
+}
+#rpOut .rep .nm,.prep .rep .nm,#view table.rep .nm,#rpOut .rep [dir="ltr"],.prep .rep [dir="ltr"],#view table.rep [dir="ltr"]{
+  white-space:nowrap;direction:ltr;unicode-bidi:isolate
+}
+
 </style></head><body>
 <div id="app"></div>
+<script src="shared/qr.js"></script>
 <script>
 "use strict";
 (function(){
@@ -154,7 +218,7 @@ window.TMC={P:P,L:L};
 
 /* ---------------- Texts EN / FR / AR ---------------- */
 const T={en:{
-hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Choose from phone",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",go:"Continue",needName:"Please type your name.",
+hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Choose from phone",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",given:"Name",givenH:"Type your name",sur:"Surname",surH:"Type your surname",go:"Continue",shareWa:"💬 Send on WhatsApp",shareQr:"📷 Show QR code",shareMsg:"Here is the app:",needName:"Please type your name.",needSur:"Please type your surname.",
 pinT:"Enter your PIN",pin:"PIN",pinWrong:"Wrong PIN. Try again.",pinLock:"Too many wrong PINs. Try again in %m min.",other:"Use a different name",
 setT:"Choose a PIN",setH:"4 to 6 numbers. You will use it every time.",pin2:"Type the PIN again",pinBad:"Use 4 to 6 numbers.",pinDiff:"The two PINs are not the same.",save:"Save",
 setupT:"First Admin setup",setupH:"You are the first user. Choose the Admin PIN.",
@@ -174,7 +238,7 @@ logoutPend:"⚠️ %n change(s) are not sent yet. They stay on this phone and wi
 wipe:"🗑️ Clear this app on this phone",wipeQ:"Delete this app's data on this phone? Other apps are not touched.",wipePend:"⚠️ %n change(s) are NOT sent and will be LOST. Delete anyway?",
 draft:"Your unsaved text was kept.",ncT:"🔴 Not connected",ncH:"The app cannot reach the Sheet. Your work is kept on this phone and sent when it connects.",ncOff:"Sync link missing in this app. Tell the Admin."},
 fr:{
-hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Choisir dans le téléphone",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre nom",go:"Continuer",needName:"Écrivez votre nom.",
+hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Choisir dans le téléphone",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre prénom",given:"Prénom",givenH:"Écrivez votre prénom",sur:"Nom",surH:"Écrivez votre nom",go:"Continuer",shareWa:"💬 Envoyer sur WhatsApp",shareQr:"📷 Voir le code QR",shareMsg:"Voici l'application :",needName:"Écrivez votre prénom.",needSur:"Écrivez votre nom de famille.",
 pinT:"Entrez votre PIN",pin:"PIN",pinWrong:"PIN incorrect. Réessayez.",pinLock:"Trop de PIN erronés. Réessayez dans %m min.",other:"Utiliser un autre nom",
 setT:"Choisissez un PIN",setH:"4 à 6 chiffres. Vous l'utiliserez à chaque fois.",pin2:"Retapez le PIN",pinBad:"Utilisez 4 à 6 chiffres.",pinDiff:"Les deux PIN ne sont pas pareils.",save:"Enregistrer",
 setupT:"Configuration de l'Admin",setupH:"Vous êtes le premier utilisateur. Choisissez le PIN Admin.",
@@ -194,7 +258,7 @@ logoutPend:"⚠️ %n modification(s) pas encore envoyée(s). Elles restent sur 
 wipe:"🗑️ Effacer cette app sur ce téléphone",wipeQ:"Effacer les données de cette app sur ce téléphone ? Les autres apps ne sont pas touchées.",wipePend:"⚠️ %n modification(s) NON envoyée(s) seront PERDUES. Effacer quand même ?",
 draft:"Votre texte non enregistré a été gardé.",ncT:"🔴 Pas connecté",ncH:"L'app n'arrive pas à joindre la feuille. Votre travail reste sur ce téléphone et sera envoyé à la connexion.",ncOff:"Lien de synchro absent dans cette app. Prévenez l'Admin."},
 ar:{
-hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ اختر من الهاتف",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",go:"متابعة",needName:"من فضلك اكتب اسمك.",
+hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ اختر من الهاتف",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",given:"الاسم",givenH:"اكتب اسمك",sur:"اسم العائلة",surH:"اكتب اسم العائلة",go:"متابعة",shareWa:"💬 إرسال عبر واتساب",shareQr:"📷 عرض رمز QR",shareMsg:"هذا هو التطبيق:",needName:"من فضلك اكتب اسمك.",needSur:"من فضلك اكتب اسم العائلة.",
 pinT:"أدخل رمز PIN",pin:"PIN",pinWrong:"رمز خاطئ. حاول مرة أخرى.",pinLock:"رموز PIN خاطئة كثيرة. حاول مرة أخرى بعد %m دقيقة.",other:"استخدام اسم آخر",
 setT:"اختر رمز PIN",setH:"من 4 إلى 6 أرقام. ستستخدمه كل مرة.",pin2:"اكتب الرمز مرة أخرى",pinBad:"استخدم من 4 إلى 6 أرقام.",pinDiff:"الرمزان غير متطابقين.",save:"حفظ",
 setupT:"إعداد المسؤول الأول",setupH:"أنت أول مستخدم. اختر رمز المسؤول.",
@@ -213,8 +277,32 @@ lang:"اللغة",sync:"المزامنة",syncUrl:"رابط المزامنة",sy
 logoutPend:"⚠️ %n تغيير لم يُرسل بعد. ستبقى على هذا الهاتف وتُرسل لاحقا. تسجيل الخروج على أي حال؟",
 wipe:"🗑️ مسح هذا التطبيق من هذا الهاتف",wipeQ:"حذف بيانات هذا التطبيق من هذا الهاتف؟ التطبيقات الأخرى لا تتأثر.",wipePend:"⚠️ %n تغيير لم يُرسل وسيضيع. الحذف على أي حال؟",
 draft:"تم الاحتفاظ بنصك غير المحفوظ.",ncT:"🔴 غير متصل",ncH:"لا يستطيع التطبيق الوصول إلى الجدول. عملك محفوظ على هذا الهاتف وسيُرسل عند الاتصال.",ncOff:"رابط المزامنة غير موجود في هذا التطبيق. أخبر المسؤول."}};
-let lang=L.get("lang")||((navigator.language||"en").slice(0,2)==="fr"?"fr":(navigator.language||"").slice(0,2)==="ar"?"ar":"en");
+/* v1.12.0: four languages. Arabic stays (right-to-left); Afrikaans added (Johan, 28 Nov 2026) */
+const LANGS=["en","fr","ar","af"],LNAME={en:"English",fr:"Français",ar:"العربية",af:"Afrikaans"};
+let lang=L.get("lang");if(lang&&LANGS.indexOf(lang)<0){lang="en";L.set("lang","en")}
+if(!lang){const nl=(navigator.language||"en").slice(0,2).toLowerCase();lang=LANGS.indexOf(nl)>=0?nl:"en"}
 if(!T[lang])lang="en";
+/* AF base words = TMC Base af table (same words in every app) */
+T.af={
+hello:"Hallo",reports:"Verslae",rpPick:"Kies 'n verslag",rpToday:"Vandag",rpMonth:"Hierdie maand",rpDates:"Kies datums",rpFrom:"Van",rpTo:"Tot",rpShow:"Wys",rpXls:"📥 Laai Excel af",rpPrint:"🖨️ Druk",rpBack:"⬅ Terug",rpNone:"Niks vir hierdie datums nie.",rpPeriod:"Tydperk",rpDemo:"Notas per persoon",rpDate:"Datum",rpPerson:"Persoon",rpNotes:"Notas",rpChars:"Letters",phTake:"📷 Neem foto",phPick:"🖼️ Kies van foon",phDemo:"Foto (toets)",rpTot:"Totaal",rpItem:"Item",rpQty:"Aantal",name:"Jou naam",nameH:"Tik jou naam",given:"Naam",givenH:"Tik jou naam",sur:"Van",surH:"Tik jou van",go:"Gaan aan",shareWa:"💬 Stuur op WhatsApp",shareQr:"📷 Wys QR-kode",shareMsg:"Hier is die app:",needName:"Tik asseblief jou naam.",needSur:"Tik asseblief jou van.",
+pinT:"Tik jou PIN",pin:"PIN",pinWrong:"Verkeerde PIN. Probeer weer.",pinLock:"Te veel verkeerde PINs. Probeer weer oor %m min.",other:"Gebruik 'n ander naam",
+setT:"Kies 'n PIN",setH:"4 tot 6 syfers. Jy gebruik dit elke keer.",pin2:"Tik die PIN weer",pinBad:"Gebruik 4 tot 6 syfers.",pinDiff:"Die twee PINs is nie dieselfde nie.",save:"Stoor",
+setupT:"Eerste Admin opstel",setupH:"Jy is die eerste gebruiker. Kies die Admin PIN.",
+waitT:"Wag vir die Admin",waitH:"%n, die Admin moet jou eers goedkeur. Vra die Admin, en tik dan Kyk weer.",check:"🔄 Kyk weer",
+rejT:"Nie goedgekeur nie",rejH:"Die Admin het hierdie naam nie goedgekeur nie. Vra die Admin.",blkT:"Geblok",blkH:"Hierdie naam is geblok. Vra die Admin.",
+netT:"Internet nodig",netH:"Gaan een keer op die internet sodat die app die gebruikers kan laai.",retry:"🔄 Probeer weer",loading:"Laai…",
+home:"Tuis",work:"Werk",users:"Mense",settings:"Instel",share:"Deel app",syncNow:"🔄 Sync nou",
+phT:"🧩 DIE APP SE DELE KOM HIER",phH:"Hierdie blad hou net plek. Elke app sit sy eie skerms hier.",exT:"Voorbeeld nota (toets)",exAdd:"Stoor nota",fix:"✏️ Maak reg",fixT:"✏️ Maak 'n fout reg (Admin)",fixSave:"💾 Stoor",fixOnly:"Net die Admin kan iets wat gestoor is regmaak.",fixRef:"⚠️ Jou regmaak is nie gestoor nie. Net die Admin kan iets regmaak. Teken in as die Admin en probeer weer.",fixed:"reggemaak deur",can:"Wat ek mag doen",canH:"Gemerk = mag. Vra die Admin om dit te verander.",canEd:"✅ Mag vir",dupT:"Klaar gevra - wag vir die Admin",dupH:"Hierdie naam het klaar gevra. Wag vir die Admin. As jy goedgekeur is, tik jou naam en PIN om in te gaan.",canAdm:"⭐ Net Admin: ✏️ Maak reg, 👥 Keur mense goed",lkFix:"✏️ Maak reg",lkApp:"👥 Keur mense goed",admOnly:"Net Admin",canAll:"⭐ Admin: jy mag alles doen.",noAccess:"Jy mag dit nie doen nie.",repT:"📊 Verslag",expT:"📤 Stuur uit",exNone:"Nog geen notas nie.",
+synced:"Sync klaar",syncErr:"Sync probleem",syncOff:"Sync nie opgestel nie",offline:"Geen internet",last:"Laaste sync",
+pwT:"⚠️ %n verandering(e) nog nie na die Sheet gestuur nie",pwOff:"Geen internet nie — dit gaan weg sodra jy weer internet het.",pwDel:"Tik 🔄 Sync nou voor jy die app uitvee of die data skoonmaak, anders gaan hierdie veranderinge verlore.",
+updT:"🆕 'n Nuwe weergawe is gereed",updB:"⬆️ Opdateer nou",updChk:"Kyk vir nuwe weergawe",updNone:"Jy het die nuutste weergawe.",updGo:"Opdateer… wag asseblief",updGo2:"Moenie die app toemaak nie. Jou gestoorde werk bly bewaar.",ver:"Weergawe",
+insBtn:"📲 Installeer app",insIos:"Tik Deel ⬆️ en dan Voeg by tuisskerm ➕",
+shareH:"Skandeer hierdie kode met die ander foon, of stuur die skakel.",shareB:"📤 Stuur skakel",copy:"📋 Kopieer skakel",copied:"Gekopieer",close:"Maak toe",
+pend:"Wag",act:"Goedgekeur",rej:"Afgekeur",blk:"Geblok",approve:"✅ Keur goed",reject:"❌ Keur af",block:"⛔ Blok",unblock:"↩️ Ontblok",resetPin:"🔑 Nuwe PIN",admin:"Admin",noPend:"Niemand wag nie.",dscBT:"⛔ Blok en verwyder %n?",dscRT:"❌ Keur af en verwyder %n?",dscH:"%n word van die lys afgehaal. Hulle ou PIN werk nie meer nie. Hulle kan later weer 'n versoek stuur.",dscY:"🗑️ Ja, verwyder",dscN:"↩️ Terug",dscOld:"🗑️ Verwyder",dscDone:"%n is verwyder.",dscSelf:"Jy kan nie jouself verwyder nie.",dscLast:"Jy kan nie die laaste Admin verwyder nie.",dscMain:"Die hoof-Admin kan nooit verwyder, geblok, afgegradeer of hernoem word nie.",dscTok:"Teken weer in met jou PIN om mense te verwyder.",goneT:"Nie goedgekeur nie",goneH:"Die Admin het hierdie versoek verwyder. Jy kan 'n nuwe een stuur.",again:"📨 Stuur nuwe versoek",
+lang:"Taal",sync:"Sync",syncUrl:"Sync skakel",syncCode:"Sync kode",sv:"Gestoor",logout:"🚪 Teken uit",logoutQ:"Teken %n uit?",
+logoutPend:"⚠️ %n verandering(e) is nog nie gestuur nie. Dit bly op hierdie foon en gaan later weg. Teken tog uit?",
+wipe:"🗑️ Vee hierdie app op hierdie foon uit",wipeQ:"Vee hierdie app se data op hierdie foon uit? Ander apps bly soos hulle is.",wipePend:"⚠️ %n verandering(e) is NIE gestuur nie en gaan VERLORE. Vee tog uit?",
+draft:"Jou teks wat nie gestoor was nie, is gehou.",ncT:"🔴 Nie gekoppel nie",ncH:"Die app kan nie by die Sheet kom nie. Jou werk bly op hierdie foon en gaan weg sodra dit koppel.",ncOff:"Die sync skakel is nie in hierdie app nie. Sê vir die Admin."};
 const t=k=>(T[lang]&&T[lang][k]!=null)?T[lang][k]:(T.en[k]!=null?T.en[k]:k);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -226,6 +314,16 @@ const ADMIN_KEY=C.ADMIN_ALIASES[0];
 const NK=x=>{const n=String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s.]+/g,"");return C.ADMIN_ALIASES.indexOf(n)>=0?ADMIN_KEY:n};
 const clean=x=>String(x||"").trim().replace(/\s+/g," ");
 window.TMC.NK=NK;
+/* ==== NAME + SURNAME join (base VER 17, Johan 28 Nov 2026) — Production v1.12.0 sample. Keep tmcprod keys. ==== */
+function joinName(g,s){return clean(clean(g)+" "+clean(s))}
+function splitLast(n){n=clean(n);if(!n)return{g:"",s:""};const i=n.lastIndexOf(" ");return i<0?{g:n,s:""}:{g:clean(n.slice(0,i)),s:clean(n.slice(i+1))}}
+function lastGiven(){const v=L.get("lastGiven");return v!=null&&v!==""?v:splitLast(L.get("lastName")||"").g}
+function lastSur(){const v=L.get("lastSur");return v!=null?v:splitLast(L.get("lastName")||"").s}
+function isOneWord(n){n=clean(n);return !!n&&!/\s/.test(n)}
+window.TMC.joinName=joinName;window.TMC.splitLast=splitLast;
+function startFromBoxes(){const g=clean(($("fName")||{}).value),s=clean(($("fSur")||{}).value);if(!g)return err(t("needName"));if(!s){L.set("lastGiven",g);L.set("lastSur","");L.set("lastName",g);return startName(g,{needSurIfNew:true})}const name=joinName(g,s);L.set("lastGiven",g);L.set("lastSur",s);L.set("lastName",name);return startName(name)}
+function needSurBack(){flow=null;render();return err(t("needSur"))}
+/* ==== NAME + SURNAME END ==== */
 
 /* ---------------- Records + sync ---------------- */
 let R=L.j("recs",{}),dirty=L.j("dirty",{});
@@ -234,12 +332,49 @@ const saveR=()=>{L.sj("recs",R);L.sj("dirty",dirty)};
 const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map(r=>r.data);
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
-function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
-function can(p,u){u=u||me();return !!u&&(!!u.admin||permsOf(u).indexOf(p)>=0)}
+function permsOf(u){const p=u&&Array.isArray(u.perms)?u.perms.slice():(C.PERM_DEFAULT||[]).slice();if(p.indexOf("geology")>=0&&p.indexOf("view")<0)p.push("view");return p}
+function can(p,u){u=u||me();return !!u&&(!!u.admin||isDep(u)||permsOf(u).indexOf(p)>=0)}
 function canKind(kind,what,u){const k=(C.PERM_KINDS||{})[kind];return !k||!k[what]||can(k[what],u)}
 function permLab(p){return p[lang]||p.en}
+/* ==== BASE VER 16 DEPUTY ADMIN (Johan via TMC Base, 28 Nov 2026) — applied to Production v1.12.0 sample ====
+   Same rules as Fuel's Deputy. Flag deputy:1 on an ACTIVE non-Admin user, several allowed. Set / cleared ONLY by the MAIN Admin.
+   A Deputy is NOT u.admin. Keep Production's own storage keys (tmcprod) and ADMIN_ALIASES. ==== */
+function isMain(u){return !!u&&!!u.admin&&u.status==="active"&&NK(u.name)===ADMIN_KEY}
+function depFlag(u){return !!u&&(u.deputy===1||u.deputy===true||u.deputy==="1")}
+function isDep(u){return !!u&&!u.admin&&u.status==="active"&&depFlag(u)&&!isMain(u)}
+function canApproveUsers(u){u=u||me();return !!u&&(!!u.admin||isDep(u))}
+function sameExcept(a,b,skip){const c=o=>{const x=Object.assign({},o||{});skip.forEach(k=>delete x[k]);return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]))};return c(a)===c(b)}
+const apWait=d=>!!d&&(d.ap===0||d.ap==="0");
+function depUOk(k,data){const m=me();if(!m)return true;const o=R[k]&&!R[k].del?R[k].data:null,od=depFlag(o),nd=depFlag(data);
+  if(od!==nd&&!isMain(m))return false;if(od!==nd&&nd&&data&&(data.admin||isMain(data)||data.status!=="active"))return false;
+  if(m.admin||!o||String(o.id)===String(m.id)||!isDep(m))return true;
+  /* Deputy may approve or reject a WAITING person only, never an alias of the main Admin */
+  return o.status==="pending"&&!!data&&(data.status==="active"||data.status==="rejected")&&!data.admin&&NK(data.name)!==ADMIN_KEY&&sameExcept(o,data,["status","perms","hasPin","pinH","salt","pinReset","dev"])}
+function depApOk(kind,o,n){return isDep(me())&&kind!=="u"&&apWait(o)&&!!n&&n.ap===1&&n.apBy===me().name&&sameExcept(o,n,["ap","apBy","apAt","apWhy"])}
+function depTok(u){return u.admin?canFix():!!(sTok()||!sCode())}
+function depApprove(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const r=R[kind+":"+id];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  const d=Object.assign({},r.data,{ap:1,apBy:u.name,apAt:new Date().toISOString()});if(why)d.apWhy=String(why).slice(0,160);
+  return put(kind,id,d)===false?{ok:false,error:"refused"}:{ok:true}}
+function depCancel(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const k=kind+":"+id,r=R[k];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  why=String(why||"").replace(/\s+/g," ").trim().slice(0,160);if(!why)return {ok:false,error:"need_reason"};
+  if(typeof updLock!=="undefined"&&updLock){toast(t("updGo"));return {ok:false,error:"updating"}}
+  const d=Object.assign({},r.data,{cx:1,cxBy:u.name,cxAt:new Date().toISOString(),cxWhy:why});
+  R[k]={kind:kind,id:String(id),u:Math.max(Date.now(),r.u+1),del:1,data:d};dirty[k]=1;saveR();syncSoon();return {ok:true}}
+function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain(u)?`<button type="button" class="sm dep${depFlag(u)?" on":""}" data-dep="${esc(u.id)}" data-on="${depFlag(u)?0:1}" id="depB_${esc(u.id)}">🎖️ ${esc(t("depT"))}</button>`:""}
+function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
+  if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
+  const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
+{const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
+Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Deputy Admin",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Admin adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"نائب المسؤول",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Adjunk-Admin",depRem:"Adjunk-Admin",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
+Object.assign(window.TMC,{isMain:isMain,isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel,depFlag:depFlag});
+/* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 function canFix(){const m=me();return !!(m&&m.admin)}
-function put(kind,id,data){const k=kind+":"+id;if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
+function put(kind,id,data){const k=kind+":"+id;if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
 function remove(kind,id){const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -279,6 +414,7 @@ function syncNow(){
   .then(r=>r.json()).then(j=>{
     if(j&&!j.ok&&(j.error==="bad_token"||j.error==="not_active")&&!sCode()){L.del("tok")}
     if(!j||!j.ok)throw new Error(j&&j.error||"sync");
+    if(j.refusedWhy==="deputy"){toast(t("depNo"));L.set("since","0")}
     Object.keys(sent).forEach(k=>{if(R[k]&&R[k].u===sent[k])delete dirty[k]});
     (j.records||[]).forEach(s=>{const k=s.kind+":"+s.id,u=+s.u||0,loc=R[k];if(loc&&(loc.u>u||(dirty[k]&&loc.u>=u)))return;
       let d=s.data;if(typeof d==="string"){try{d=d?JSON.parse(d):null}catch(e){d=null}}if(s.kind==="u"&&(s.del||!d)&&loc&&!loc.del)return;if(s.kind==="u"&&d&&!d.pinH&&d.hasPin&&!d.pinReset&&loc&&loc.data&&loc.data.pinH){d.pinH=loc.data.pinH;d.salt=loc.data.salt}R[k]={kind:s.kind,id:String(s.id),u:u,del:s.del?1:0,data:d}});
@@ -313,21 +449,24 @@ function clearFail(k){const F=L.j("pinFail",{});delete F[k];L.sj("pinFail",F)}
 
 /* ---------------- Screens ---------------- */
 let tab="home",flow=null; // flow = sign-in sub-screen
-function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox"></div></div></div>`}
-function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select></div>`}
+function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox" style="display:none"></div></div></div>`}
+function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${LNAME[l]}</option>`).join("")}</select></div>`}
 function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP_ID}-${id}-${Math.random().toString(36).slice(2,7)}" class="msk" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="${esc(ph)}"><button type="button" class="eye" data-eye="${id}">👁</button></div>`}
+/* TMC Version Standard: label under the app name on every screen, app version only, e.g. "v1.12.0" */
+function verLabel(){const v=C.VERSION!=null&&String(C.VERSION)?String(C.VERSION):String(C.VER);return (String(v).charAt(0)==="v"?"":"v")+v}
+window.TMC.verLabel=verLabel;window.TMC.C=C;
 function render(){
   applyLang();const A=$("app");
   const u=me();
-  if(!u){A.innerHTML=signinHTML();bindSignin();return}
+  if(!u){A.innerHTML=signinHTML();bindSignin();if(typeof paintNc==="function")paintNc();return}
   flow=null;
-  if(tab==="users"&&!u.admin)tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
-  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t">${esc(C.SHORT)}</div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><small class="hVer" id="hVer">${esc(verLabel())}</small></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).filter(x=>x[0]!=="can").map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();fitTabs();
 }
-function fitTabs(){const labs=[...document.querySelectorAll("nav.tabs .tlab")];if(!labs.length)return;labs.forEach(el=>el.style.fontSize="");let fs=parseFloat(getComputedStyle(labs[0]).fontSize)||11;const tight=()=>labs.some(el=>el.scrollWidth>el.clientWidth+0.5);while(tight()&&fs>8){fs=Math.round((fs-0.5)*10)/10;labs.forEach(el=>el.style.fontSize=fs+"px")}}
+function fitTabs(){const labs=[...document.querySelectorAll("nav.tabs .tlab")];if(!labs.length)return;labs.forEach(el=>el.style.fontSize="");let fs=parseFloat(getComputedStyle(labs[0]).fontSize)||11;const tight=()=>labs.some(el=>el.scrollWidth>el.clientWidth+0.5);while(tight()&&fs>8){fs=Math.round((fs-0.5)*10)/10;labs.forEach(el=>el.style.fontSize=fs+"px")}const n=document.querySelector("nav.tabs");if(n)document.documentElement.style.setProperty("--tabh",(n.offsetHeight+12)+"px")}
 window.TMC.fitTabs=fitTabs;
 addEventListener("resize",fitTabs);
 
@@ -345,7 +484,7 @@ function signinHTML(){
   if(f.s==="dup")return card(`<h2 id="dupT">✋ ${esc(t("dupT"))}</h2><p class="hint" style="font-size:18px">${esc(t("dupH"))}</p><button type="button" id="fCheck" style="min-height:60px">${esc(t("check"))}</button><button type="button" class="sec" id="fOther" style="min-height:60px">${esc(t("other"))}</button>`);
   if(f.s==="rej")return card(`<h2>❌ ${esc(t("rejT"))}</h2><p class="hint">${esc(t("rejH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
   if(f.s==="blk")return card(`<h2>⛔ ${esc(t("blkT"))}</h2><p class="hint">${esc(t("blkH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
-  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("nameH"))}" value="${esc(L.get("lastName")||"")}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
+  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${LNAME[l]}</option>`).join("")}</select><label class="tmcS-lab" for="fName">${esc(t("given"))}</label><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("givenH"))}" value="${esc(lastGiven())}" aria-label="${esc(t("given"))}"><label class="tmcS-lab" for="fSur">${esc(t("sur"))}</label><input id="fSur" class="tmcS-name tmcS-sur" name="${C.APP_ID}-sur" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("surH"))}" value="${esc(lastSur())}" aria-label="${esc(t("sur"))}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert" style="display:none"></div></div></div>`;
 }
 function err(m){const e=$("fErr");if(e){e.textContent=m;e.style.display="block"}}
 function bindCommon(){
@@ -357,33 +496,37 @@ function bindSignin(){
   bindCommon();
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("fOther",()=>{flow=null;render()});
-  on("fName2",()=>startName($("fName").value));
-  const n=$("fName");if(n)n.onkeydown=e=>{if(e.key==="Enter")startName(n.value)};
+  on("fName2",()=>startFromBoxes());
+  const n=$("fName"),su=$("fSur");
+  if(n)n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(su&&!clean(su.value))su.focus();else startFromBoxes()}};
+  if(su)su.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();startFromBoxes()}};
   on("fRetry",()=>startName(flow.name));
   on("fCheck",()=>{if(tokMode())return srvLookup(flow.name,false);syncNow().then(()=>lookup(flow.name))});
   on("fGo",checkPin);on("fSet",setPin);
   const p=$("fPin");if(p){p.focus();p.onkeydown=e=>{if(e.key==="Enter")(flow.s==="pin"?checkPin:setPin)()}}
 }
 /* VER 4 token flow: ask the script who this name is (works on a fresh phone with no code) */
-async function startName(raw){
+async function startName(raw,opt){
   const name=clean(raw);if(!name)return err(t("needName"));
-  L.set("lastName",name);
-  if(tokMode())return srvLookup(name,true);
+  const needSur=!!(opt&&opt.needSurIfNew);
+  if(!needSur)L.set("lastName",name);
+  if(tokMode())return srvLookup(name,!needSur,{needSurIfNew:needSur});
   // fresh phone / reinstall: pull everything from the Sheet BEFORE matching the name
   if(syncOn()&&!(+(L.get("since")||0)>0)){flow={s:"loading",name:name};render();await syncNow();
     if(!(+(L.get("since")||0)>0)&&!users().length){flow={s:"net",name:name};render();return}}
-  lookup(name);
+  lookup(name,false,needSur);
 }
-async function srvLookup(name,reg){
+async function srvLookup(name,reg,opt){
   flow={s:"loading",name:name};render();
   let j;try{j=await api({action:"status",name:name});if(j&&j.ok&&j.state==="none"&&reg)j=await api({action:"register",name:name})}catch(e){j=null}
-  if(!j||!j.ok){if(users().length)return lookup(name,true);flow={s:"net",name:name};return render()}
+  if(!j||!j.ok){if(users().length)return lookup(name,true,opt&&opt.needSurIfNew);flow={s:"net",name:name};return render()}
   const st=j.state;
   if(st==="active"){const u=users().find(x=>x.id===j.id)||{id:j.id,name:j.name};flow={s:j.hasPin?"pin":"set",u:Object.assign({},u,{name:j.name,salt:j.salt||u.salt}),name:name,srv:1};return render()}
   if(st==="setup"){flow={s:"set",setup:true,u:{id:"",name:C.ADMIN_NAME},name:name,srv:1};return render()}
   if(st==="blocked"){flow={s:"blk",name:name};return render()}
   if(st==="rejected"){flow={s:"rej",name:name};return render()}
   if(st==="dup"||(st==="pending"&&j.other)){flow={s:"dup",name:name,srv:1};return render()}  // ONE request per name per app
+  if(st==="none"&&!reg){if(opt&&opt.needSurIfNew)return needSurBack();flow={s:"wait",name:name,srv:1};return render()}
   flow={s:"wait",name:name,srv:1};render();
 }
 async function gotToken(j,u){
@@ -393,8 +536,8 @@ async function gotToken(j,u){
   if(!me_.pinH&&u&&u.pinH){me_.pinH=u.pinH;me_.salt=u.salt;saveR()}
   L.set("uid",me_.id);L.set("uok",me_.id+":"+me_.pinH);tab="home";flow=null;render();
 }
-function lookup(name,localOnly){
-  if(tokMode()&&!localOnly)return srvLookup(name,true);
+function lookup(name,localOnly,needSur){
+  if(tokMode()&&!localOnly)return srvLookup(name,!needSur,{needSurIfNew:!!needSur});
   const K=NK(name),all_=users().filter(u=>NK(u.name)===K),ok=all_.filter(approved);
   if(ok.length===1){if(!ok[0].pinH&&ok[0].hasPin&&!tokMode()&&navigator.onLine&&!localOnly)return srvLookup(name,true);if((tokMode()||ok[0].hasPin)&&!ok[0].pinH){flow={s:"net",name:name};return render()}  // token phones only hold their own PIN hash
     flow={s:ok[0].pinH?"pin":"set",u:ok[0],name:name};return render()}
@@ -403,6 +546,8 @@ function lookup(name,localOnly){
     if(all_.some(u=>u.status==="rejected")){flow={s:"rej",name:name};return render()}
     if(!hasAdmin()&&K===ADMIN_KEY){flow={s:"set",setup:true,u:{id:"u"+Date.now(),name:C.ADMIN_NAME,status:"active",admin:1,dev:dev,at:new Date().toISOString()},name:name};return render()}
   }
+  // a brand-new one-word name is not a join request — ask for the surname. Existing one-word names and Admin aliases still match.
+  if(needSur&&isOneWord(name)&&K!==ADMIN_KEY&&!users().some(u=>NK(u.name)===K))return needSurBack();
   // no single approved match (none, or 2+ sharing the key): a normal approval request
   if(tokMode()){flow={s:"net",name:name};return render()}  // token phones register on the server only
   const own=users().find(u=>u.status==="pending"&&NK(u.name)===K&&(ok.length<2||(u.dev===dev&&clean(u.name).toLowerCase()===name.toLowerCase())));
@@ -434,19 +579,19 @@ async function setPin(){
 function viewHTML(u){
   if(tab==="work")return workHTML(u);
   if(tab==="users")return usersHTML(u);
-  if(tab==="settings")return settingsHTML(u);
+  if(tab==="settings")return shareQr?shareQrHTML():syncScr?syncHTML(u):settingsHTML(u);
   if(tab==="stock")return stockHTML(u);
   if(tab==="reports")return repScreenHTML(u);
   if(tab==="can")return canHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
-  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
+  return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":lang==="af"?"af-ZA":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
   <div class="tiles">${tabsOf(u).filter(x=>x[0]!=="home").map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`).join("")}</div>`;
 }
 /* ---- REPORT: green company table (CONFIG REPORT_COLOR). rows=[[label,value],...] ---- */
 function reportHTML(title,rows){const tot=rows.reduce((a,r)=>a+(+r[1]||0),0);return `<div class="repH">📊 ${esc(title)}</div><table class="rep"><thead><tr><th>${esc(t("rpItem"))}</th><th>${esc(t("rpQty"))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td>${tot}</td></tr></tfoot></table>`}
 window.TMC.reportHTML=reportHTML;
 /* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 /* ==== STANDARD REPORTS SCREEN (every app) ====
    TMC.addReport({id, title:{en,fr,ar}|"key", cols:[{key,label:{en,fr,ar}|"key",num:true,d:0,sum:true}], rows:(from,to)=>[{key:value}], totalLabel?})
@@ -456,7 +601,7 @@ const REPORTS=[];let rp={id:null,p:"today",from:"",to:""};
 function addReport(d){const i=REPORTS.findIndex(r=>r.id===d.id);if(i>=0)REPORTS[i]=d;else REPORTS.push(d);return d}
 const tx=v=>v==null?"":typeof v==="object"?(v[lang]||v.en||""):t(v);
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function rpRange(){const n=new Date(),td=ymd(n);if(rp.p==="month")return [td.slice(0,8)+"01",ymd(new Date(n.getFullYear(),n.getMonth()+1,0))];if(rp.p==="pick"){let f=rp.from||td,to=rp.to||f;if(to<f){const x=f;f=to;to=x}return [f,to]}return [td,td]}
+function rpRange(){const n=new Date(),td=ymd(n);if(rp.p==="month")return [td.slice(0,8)+"01",ymd(new Date(n.getFullYear(),n.getMonth()+1,0))];if(rp.p==="week")return weekSpan(td);if(rp.p==="year")return [td.slice(0,4)+"-01-01",td.slice(0,4)+"-12-31"];if(rp.p==="pick"){let f=rp.from||td,to=rp.to||f;if(to<f){const x=f;f=to;to=x}return [f,to]}return [td,td]}
 function rpData(def){const [f,to]=rpRange(),rows=(def.rows?def.rows(f,to)||[]:[]),tot={};def.cols.forEach(c=>{if(c.sum)tot[c.key]=rows.reduce((a,r)=>a+(+r[c.key]||0),0)});return {f:f,to:to,rows:rows,tot:tot}}
 const fmtN=(v,d)=>v==null||v===""?"":(+v).toFixed(d||0);
 /* table in the company green (same look as TMC.reportHTML) */
@@ -472,12 +617,12 @@ function repXlsx(def,D){const cs=def.cols,R=[],a=5,b=4+Math.max(D.rows.length,1)
 function repScreenHTML(u){
  if(!repOk(u))return `<div class="box"><p>${esc(t("noAccess"))}</p></div>`;
  const def=REPORTS.length===1?REPORTS[0]:REPORTS.find(r=>r.id===rp.id);
- if(!def)return `<div class="box rpList" id="rpList"><h2>📊 ${esc(t("reports"))}</h2><p class="hint">${esc(t("rpPick"))}</p>${REPORTS.map(r=>`<button type="button" class="sec" data-rp="${esc(r.id)}">📊 ${esc(tx(r.title))}</button>`).join("")}</div><div class="rpAct noPr"><button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button></div>`;
+ if(!def)return `<div class="box rpList" id="rpList"><h2>📊 ${esc(t("reports"))}</h2><p class="hint">${esc(t("rpPick"))}</p>${REPORTS.map(r=>`<button type="button" class="sec" data-rp="${esc(r.id)}">📊 ${esc(tx(r.title))}</button>`).join("")}</div><div class="rpAct noPr"></div>`;
  const D=rpData(def),[f,to]=[D.f,D.to];
- return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["month","rpMonth"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
+ return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["week","rpWeek"],["month","rpMonth"],["year","rpYear"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
  ${rp.p==="pick"?`<div class="rpDates"><div><label for="rpF">${esc(t("rpFrom"))}</label><input type="date" id="rpF" value="${esc(f)}"></div><div><label for="rpT">${esc(t("rpTo"))}</label><input type="date" id="rpT" value="${esc(to)}"></div></div><button type="button" id="rpGo">${esc(t("rpShow"))}</button>`:""}</div>
  <div class="box" id="rpOut">${def.html?def.html(D):repTable(def,D)}</div>
- <div class="rpAct noPr">${canXlsU(u)&&(!def.has||def.has(D))?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button><button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button></div>`}
+ <div class="rpAct noPr">${canXlsU(u)&&(!def.has||def.has(D))?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button><button type="button" class="rpXls" id="rpPdf">${esc(t("rpPdf"))}</button><button type="button" class="rpWa" id="rpWa">${esc(t("rpWa"))}</button><button type="button" class="rpMail" id="rpMail">${esc(t("rpMail"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button></div>`}
 function canXlsU(u){return repOk(u)}
 function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{rp.id=b.dataset.rp;render()});
@@ -485,6 +630,8 @@ function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  on("rpGo",()=>{rp.from=$("rpF").value;rp.to=$("rpT").value;render()});
  const cur=()=>REPORTS.length===1?REPORTS[0]:REPORTS.find(r=>r.id===rp.id);
  on("rpXls",()=>{const d=cur();if(!d)return;const D=rpData(d);try{sendXls(d.xlsx?d.xlsx(D):repXlsx(d,D))}catch(e){alert(t("pXlsF"))}});
+ on("rpPdf",()=>{const d=cur();if(!d)return;const F=repFiles(d,rpData(d));if(F.p)sendXls(F.p);else alert(t("rpPdfF"))});
+ on("rpWa",()=>{const d=cur();if(d)shareRep("wa",d,rpData(d))});on("rpMail",()=>{const d=cur();if(d)shareRep("mail",d,rpData(d))});
  on("rpPrint",()=>window.print());
  on("rpBack",()=>{if(REPORTS.length>1&&rp.id){rp.id=null}else tab="home";render()})}
 Object.assign(window.TMC,{addReport:addReport,REPORTS:REPORTS,repXlsx:repXlsx,rpData:rpData,repOk:repOk,rp:()=>rp});
@@ -508,94 +655,242 @@ Object.assign(T.fr,{pTrH:"heures",pTrMn:"minutes",pTravE:"Trajet",pHrsH:"Heures 
 Object.assign(T.ar,{pXls:"📥 تنزيل Excel",pMonTot:"مجموع الشهر",pXlsF:"تعذّر إنشاء ملف Excel"});
 Object.assign(T.ar,{pTrH:"ساعات",pTrMn:"دقائق",pTravE:"التنقل",pHrsH:"ساعات العمل (س)",pTravM:"الذهاب والعودة لموقع المنجم (س)",pDigH:"الحفر (س)",pTotX:"المجموع",pNew:"➕ يوم جديد",pDays:"📅 الأيام",pMonth:"📊 الشهر",pNotes:"📝 ملاحظات الموقع",pDate:"التاريخ",pExc:"حفارة",pFuel:"من سجل الوقود",pNoF:"⚠️ لا توجد قراءة وقود بعد",pAdmT:"المسؤول: أدخل القراءة",pRef:"🔄 تحديث من الوقود",pPrev:"آخر قراءة",pToday:"قراءة اليوم",pTrav:"الذهاب والعودة لموقع المنجم",pHrs:"ساعات العمل",pDig:"ساعات الحفر",pCru:"ساعات الكسارة المتنقلة",pOre:"خام إلى المخزن (طن)",pGr:"متوسط نسبة الأنتيمون (%)",pSb:"الأنتيمون المحتوى (طن)",pNote:"ملاحظات / توقف",pNext:"التالي ⬅️",pBack:"➡️ رجوع",pSave:"💾 حفظ اليوم",pSaved:"✅ تم الحفظ",pDone:"هذا اليوم محفوظ. اطلب من المسؤول التصحيح.",pBad:"القراءة أقل من آخر قراءة.",pNone:"لا توجد أيام.",pPrint:"🖨️ طباعة",pRep:"📄 تقرير",pTot:"مجموع الشهر",pSig:"توقيع المشرف:",pBy:"أعده",pTitleD:"تقرير العمليات اليومي للموقع",pTitleM:"عمليات التعدين | تقرير الإنتاج اليومي",pTotE:"مجموع الحفارات (س)",pTotT:"مجموع التنقل (س)",pTravH:"تنقل (س)",pRem:"ملاحظات / توقف",pMetric:"المؤشر",pVal:"القيمة",pUnit:"الوحدة",pIdn:"رقم التعريف",pModel:"الطراز",pAtt:"الملحق",pNotesH:"ملاحظات العمليات / التوقف / أساس أخذ العينات",pStep:"خطوة",pFuelFrom:"من الوقود",pFuelFill:"تعبئة",pFuelDay:"يومي",pFuelAdm:"المسؤول",pFuelOff:"غير متصل، آخر قيمة معروفة",pFuelGo:"🔄 تحديث"});
 T.en.work="Production";T.fr.work="Production";T.ar.work="الإنتاج";
-T.en.stock="Stock";T.fr.stock="Stock";T.ar.stock="المخزون";
+T.en.stock="Stock";T.fr.stock="Stock";T.ar.stock="المخزون";T.af.stock="Voorraad";T.af.work="Produksie";
 Object.assign(T.en,{bgAdd:"➕ Add bag",bgNo:"Bag number",bgKg:"Weight (kg)",bgBy:"Filled by",bgTime:"Time",bgSave:"💾 Save bag",bgNone:"No bags this day.",bgN:"Bags",bgTotKg:"Total (kg)",bgPrev:"Day before",bgNext:"Day after",bgDel:"🗑️ Delete",bgDelQ:"Delete bag %n?",bgNeedKg:"Type the weight in kg.",bgRep:"Bags report",bgDayT:"Day",bgWeek:"Week",bgYear:"Year",bgMonthT:"Month"});
 Object.assign(T.fr,{bgAdd:"➕ Ajouter un sac",bgNo:"N° de sac",bgKg:"Poids (kg)",bgBy:"Rempli par",bgTime:"Heure",bgSave:"💾 Enregistrer le sac",bgNone:"Aucun sac ce jour.",bgN:"Sacs",bgTotKg:"Total (kg)",bgPrev:"Jour précédent",bgNext:"Jour suivant",bgDel:"🗑️ Supprimer",bgDelQ:"Supprimer le sac %n ?",bgNeedKg:"Saisissez le poids en kg.",bgRep:"Rapport des sacs",bgDayT:"Jour",bgWeek:"Semaine",bgYear:"Année",bgMonthT:"Mois"});
 Object.assign(T.ar,{bgAdd:"➕ إضافة كيس",bgNo:"رقم الكيس",bgKg:"الوزن (كغ)",bgBy:"عبأه",bgTime:"الوقت",bgSave:"💾 حفظ الكيس",bgNone:"لا توجد أكياس في هذا اليوم.",bgN:"الأكياس",bgTotKg:"المجموع (كغ)",bgPrev:"اليوم السابق",bgNext:"اليوم التالي",bgDel:"🗑️ حذف",bgDelQ:"حذف الكيس %n؟",bgNeedKg:"أدخل الوزن بالكيلوغرام.",bgRep:"تقرير الأكياس",bgDayT:"اليوم",bgWeek:"الأسبوع",bgYear:"السنة",bgMonthT:"الشهر"});
+/* v1.12.0 texts: Stock (Ore, Mobile Crusher, Geology), reports, share. EN / FR / AR / AF */
+Object.assign(T.en,{stOre:"Ore",stMc:"Mobile Crusher",stMc2:"Crushed & Bagged",stBucket:"Bucket weight",stPile:"Ore stockpile",stPileH:"Buckets in, less what was crushed",stPt:"Point",stPtN:"Point %n",stPtNew:"new",stPtNext:"next",stPtNeed:"Pick or type a Point number.",stBkSave:"💾 Save bucket",stBkNone:"No buckets this day.",stBkN:"Buckets",
+ stCrush:"Crushed",stCrushH:"Pick a Point. All of its ore comes off the stockpile.",stCrushNone:"No Point has ore on the stockpile.",stCrushQ:"Are you sure? Crush all ore at %p (%k kg)?",stCrushYes:"Yes, crush it",stCrushNo:"No",stCrLine:"Crushed: %p, %k kg, by %w",
+ cvN:"Conveyor %n",cvNone:"No conveyor",cvSet:"🔀 Conveyor",cvT:"Conveyor",stAll:"All bags",
+ geoT:"Waiting for Geology",geoCnt:"%n bags waiting",geoNone:"All bags have an Sb grade.",geoSb:"Average Sb grade (%)",geoSave:"💾 Save Sb grade",geoNeed:"Type the Sb grade (0 to 100 %).",geoHas:"This bag already has an Sb grade. Ask the Admin to fix it.",geoWait:"Waiting for Geology",geoLater:"Geology adds the Sb grade later.",
+ repWait:"Waiting",repSb:"Avg Sb %",repConv:"Per conveyor",repPer:"Day, week, month, year",repSbDay:"Average Sb per day",repMore:"Also",repSbNote:"Average Sb is weighted by bag weight (kg). Bags still waiting for Geology are not in the average.",
+ repPileOpen:"Stockpile at start",repPileIn:"Buckets in",repPileCr:"Crushed",repPileClose:"Stockpile at end",repOre:"Ore report",repPerPt:"Per Point",repDaily:"Per day",saved:"✅ Saved",stSvPt:"✅ Saved · %p · %k kg",stSvBag:"✅ Saved · %n · %k kg",stSvSb:"✅ Saved · %n · Sb %v %",
+ rpWeek:"This week",rpYear:"This year",rpPdf:"📄 PDF",rpWa:"💬 WhatsApp",rpMail:"✉️ Email",rpMailTx:"Hello, here is the %n (PDF and Excel).",rpShDl:"The file is saved on this phone. Open WhatsApp or Email and attach it.",rpPdfF:"Could not make the PDF file"});
+Object.assign(T.fr,{stOre:"Minerai",stMc:"Concasseur mobile",stMc2:"Concassé et ensaché",stBucket:"Poids du godet",stPile:"Stock de minerai",stPileH:"Godets entrés, moins le minerai concassé",stPt:"Point",stPtN:"Point %n",stPtNew:"nouveau",stPtNext:"suivant",stPtNeed:"Choisissez ou tapez un numéro de Point.",stBkSave:"💾 Enregistrer le godet",stBkNone:"Aucun godet ce jour.",stBkN:"Godets",
+ stCrush:"Concassé",stCrushH:"Choisissez un Point. Tout son minerai est retiré du stock.",stCrushNone:"Aucun Point n'a de minerai sur le stock.",stCrushQ:"Vous êtes sûr ? Concassage de tout le minerai du %p (%k kg) ?",stCrushYes:"Oui, concasser",stCrushNo:"Non",stCrLine:"Concassé : %p, %k kg, par %w",
+ cvN:"Convoyeur %n",cvNone:"Sans convoyeur",cvSet:"🔀 Convoyeur",cvT:"Convoyeur",stAll:"Tous les sacs",
+ geoT:"En attente de Géologie",geoCnt:"%n sacs en attente",geoNone:"Tous les sacs ont une teneur Sb.",geoSb:"Teneur moyenne Sb (%)",geoSave:"💾 Enregistrer la teneur",geoNeed:"Tapez la teneur Sb (0 à 100 %).",geoHas:"Ce sac a déjà une teneur Sb. Demandez à l'Admin de corriger.",geoWait:"En attente de Géologie",geoLater:"La Géologie ajoute la teneur Sb plus tard.",
+ repWait:"En attente",repSb:"Sb moy. %",repConv:"Par convoyeur",repPer:"Jour, semaine, mois, année",repSbDay:"Sb moyen par jour",repMore:"Aussi",repSbNote:"Le Sb moyen est pondéré par le poids des sacs (kg). Les sacs en attente de Géologie ne comptent pas.",
+ repPileOpen:"Stock au début",repPileIn:"Godets entrés",repPileCr:"Concassé",repPileClose:"Stock à la fin",repOre:"Rapport du minerai",repPerPt:"Par Point",repDaily:"Par jour",saved:"✅ Enregistré",stSvPt:"✅ Enregistré · %p · %k kg",stSvBag:"✅ Enregistré · %n · %k kg",stSvSb:"✅ Enregistré · %n · Sb %v %",
+ rpWeek:"Cette semaine",rpYear:"Cette année",rpPdf:"📄 PDF",rpWa:"💬 WhatsApp",rpMail:"✉️ E-mail",rpMailTx:"Bonjour, voici le %n (PDF et Excel).",rpShDl:"Le fichier est enregistré sur ce téléphone. Ouvrez WhatsApp ou l'e-mail et joignez-le.",rpPdfF:"Impossible de créer le fichier PDF"});
+Object.assign(T.ar,{stOre:"الخام",stMc:"الكسارة المتنقلة",stMc2:"مكسّر ومعبأ",stBucket:"وزن الدلو",stPile:"مخزون الخام",stPileH:"الدلاء الداخلة ناقص ما تم كسره",stPt:"النقطة",stPtN:"نقطة %n",stPtNew:"جديدة",stPtNext:"التالية",stPtNeed:"اختر أو اكتب رقم النقطة.",stBkSave:"💾 حفظ الدلو",stBkNone:"لا توجد دلاء في هذا اليوم.",stBkN:"الدلاء",
+ stCrush:"مكسّر",stCrushH:"اختر نقطة. يخرج كل خامها من المخزون.",stCrushNone:"لا توجد نقطة لها خام في المخزون.",stCrushQ:"هل أنت متأكد؟ كسر كل خام %p (%k كغ)؟",stCrushYes:"نعم، اكسره",stCrushNo:"لا",stCrLine:"المكسّر: %p، %k كغ، بواسطة %w",
+ cvN:"السير %n",cvNone:"بدون سير",cvSet:"🔀 السير",cvT:"السير",stAll:"كل الأكياس",
+ geoT:"بانتظار الجيولوجيا",geoCnt:"%n كيس بالانتظار",geoNone:"كل الأكياس لها نسبة أنتيمون.",geoSb:"متوسط نسبة الأنتيمون (%)",geoSave:"💾 حفظ النسبة",geoNeed:"اكتب نسبة الأنتيمون (0 إلى 100 %).",geoHas:"لهذا الكيس نسبة. اطلب من المسؤول التصحيح.",geoWait:"بانتظار الجيولوجيا",geoLater:"تضيف الجيولوجيا النسبة لاحقا.",
+ repWait:"بالانتظار",repSb:"متوسط Sb %",repConv:"حسب السير",repPer:"يوم، أسبوع، شهر، سنة",repSbDay:"متوسط Sb لكل يوم",repMore:"أيضا",repSbNote:"متوسط Sb موزون بوزن الكيس (كغ). الأكياس بانتظار الجيولوجيا لا تدخل في المتوسط.",
+ repPileOpen:"المخزون في البداية",repPileIn:"الدلاء الداخلة",repPileCr:"المكسّر",repPileClose:"المخزون في النهاية",repOre:"تقرير الخام",repPerPt:"حسب النقطة",repDaily:"لكل يوم",saved:"✅ تم الحفظ",stSvPt:"✅ تم الحفظ · %p · %k كغ",stSvBag:"✅ تم الحفظ · %n · %k كغ",stSvSb:"✅ تم الحفظ · %n · Sb %v ٪",
+ rpWeek:"هذا الأسبوع",rpYear:"هذه السنة",rpPdf:"📄 PDF",rpWa:"💬 واتساب",rpMail:"✉️ البريد",rpMailTx:"مرحبا، هذا %n (PDF و Excel).",rpShDl:"تم حفظ الملف على هذا الهاتف. افتح واتساب أو البريد وأرفقه.",rpPdfF:"تعذّر إنشاء ملف PDF"});
+/* AF = Afrikaans, plain everyday words (Johan, 28 Nov 2026). Base words come from the TMC Base af table. */
+Object.assign(T.af,{pXls:"📥 Laai Excel af",pMonTot:"MAAND TOTAAL",pXlsF:"Kon nie die Excel-lêer maak nie",pTrH:"ure",pTrMn:"minute",pTravE:"Ry",pHrsH:"Ure gewerk (h)",pTravM:"Ry na en van die myn (h)",pDigH:"Grawe (h)",pTotX:"TOTAAL",pNew:"➕ Nuwe dag",pDays:"📅 Dae",pMonth:"📊 Maand",pNotes:"📝 Terrein-notas",pDate:"Datum",pExc:"Graafmasjien",pFuel:"uit die Brandstof-log",pNoF:"⚠️ Nog geen Brandstof-lesing nie",pAdmT:"Admin: tik die lesing",pRef:"🔄 Haal weer uit Brandstof",pPrev:"Laaste lesing",pToday:"Lesing vandag",pTrav:"Ry na en van die myn",pHrs:"Ure gewerk",pDig:"Grawe-ure",pCru:"Mobiele breker-ure",pOre:"Erts na stoor (ton)",pGr:"Gemiddelde Sb-graad (%)",pSb:"Sb daarin (t)",pNote:"Notas / staantyd",pNext:"Volgende ➡️",pBack:"⬅️ Terug",pSave:"💾 Stoor dag",pSaved:"✅ Gestoor",pDone:"Die dag is klaar gestoor. Vra die Admin om dit reg te maak.",pBad:"Die lesing is laer as die laaste lesing.",pNone:"Nog geen dae nie.",pPrint:"🖨️ Druk",pRep:"📄 Verslag",pTot:"MAAND TOTAAL",pSig:"Toesighouer se handtekening:",pBy:"Opgestel deur",pTitleD:"DAAGLIKSE TERREIN-VERSLAG",pTitleM:"MYNWERK | DAAGLIKSE PRODUKSIE-VERSLAG",pTotE:"Totaal graafmasjiene (h)",pTotT:"Totaal ry (h)",pTravH:"Ry (h)",pRem:"Notas / staantyd",pMetric:"WERK / PRODUKSIE",pVal:"WAARDE",pUnit:"EENHEID",pIdn:"ID-NOMMER",pModel:"MODEL",pAtt:"TOEBEHORE",pNotesH:"WERK-NOTAS / STAANTYD / HOE DIE ERTS-GRAAD GEMEET IS",pStep:"Stap",pFuelFrom:"Uit Brandstof",pFuelFill:"volmaak",pFuelDay:"daagliks",pFuelAdm:"admin",pFuelOff:"af-lyn, laaste bekende",pFuelGo:"🔄 Haal weer",
+ bgAdd:"➕ Voeg sak by",bgNo:"Saknommer",bgKg:"Gewig (kg)",bgBy:"Gevul deur",bgTime:"Tyd",bgSave:"💾 Stoor sak",bgNone:"Geen sakke hierdie dag nie.",bgN:"Sakke",bgTotKg:"Totaal (kg)",bgPrev:"Dag voor",bgNext:"Dag na",bgDel:"🗑️ Vee uit",bgDelQ:"Vee sak %n uit?",bgNeedKg:"Tik die gewig in kg.",bgRep:"Sakke-verslag",bgDayT:"Dag",bgWeek:"Week",bgYear:"Jaar",bgMonthT:"Maand",
+ stOre:"Erts",stMc:"Mobiele breker",stMc2:"Gebreek en gesak",stBucket:"Bak-gewig",stPile:"Erts-hoop",stPileH:"Bakke in, min wat gebreek is",stPt:"Punt",stPtN:"Punt %n",stPtNew:"nuut",stPtNext:"volgende",stPtNeed:"Kies of tik 'n Punt-nommer.",stBkSave:"💾 Stoor bak",stBkNone:"Geen bakke hierdie dag nie.",stBkN:"Bakke",
+ stCrush:"Gebreek",stCrushH:"Kies 'n Punt. Al sy erts kom van die hoop af.",stCrushNone:"Geen Punt het erts op die hoop nie.",stCrushQ:"Is jy seker? Breek al die erts by %p (%k kg)?",stCrushYes:"Ja, breek dit",stCrushNo:"Nee",stCrLine:"Gebreek: %p, %k kg, deur %w",
+ cvN:"Band %n",cvNone:"Geen band",cvSet:"🔀 Band",cvT:"Band",stAll:"Al die sakke",
+ geoT:"Wag vir Geologie",geoCnt:"%n sakke wag",geoNone:"Al die sakke het 'n Sb-graad.",geoSb:"Gemiddelde Sb-graad (%)",geoSave:"💾 Stoor Sb-graad",geoNeed:"Tik die Sb-graad (0 tot 100 %).",geoHas:"Die sak het klaar 'n Sb-graad. Vra die Admin om dit reg te maak.",geoWait:"Wag vir Geologie",geoLater:"Geologie sit die Sb-graad later by.",
+ repWait:"Wag",repSb:"Gem. Sb %",repConv:"Per band",repPer:"Dag, week, maand, jaar",repSbDay:"Gemiddelde Sb per dag",repMore:"Ook",repSbNote:"Gemiddelde Sb word volgens die sak se gewig (kg) bereken. Sakke wat nog vir Geologie wag, tel nie.",
+ repPileOpen:"Hoop aan die begin",repPileIn:"Bakke in",repPileCr:"Gebreek",repPileClose:"Hoop aan die einde",repOre:"Erts-verslag",repPerPt:"Per Punt",repDaily:"Per dag",saved:"✅ Gestoor",stSvPt:"✅ Gestoor · %p · %k kg",stSvBag:"✅ Gestoor · %n · %k kg",stSvSb:"✅ Gestoor · %n · Sb %v %",
+ rpWeek:"Hierdie week",rpYear:"Hierdie jaar",rpPdf:"📄 PDF",rpWa:"💬 WhatsApp",rpMail:"✉️ E-pos",rpMailTx:"Hallo, hier is die %n (PDF en Excel).",rpShDl:"Die lêer is op hierdie foon gestoor. Maak WhatsApp of E-pos oop en heg dit aan.",rpPdfF:"Kon nie die PDF-lêer maak nie"});
 
 let PV={v:"menu",step:0,day:null,mon:null};
 const num=v=>{if(v===""||v==null)return null;const n=Number(String(v).replace(",","."));return isFinite(n)?n:null};
 const f1=(v,d)=>v==null||v===""?"":(+v).toFixed(d==null?1:d);
 /* VER 9: "today" is always Chad time (Africa/Ndjamena = UTC+1 all year, no summer time), whatever the phone clock zone is */
 const today=()=>new Date(Date.now()+36e5).toISOString().slice(0,10);
-/* Bags (kind "b"): number = DDMM-NNN in Chad time, restarts each work day. Phone storage only for now (tmcprod_ recs). */
-let BG={day:null,v:"list"};
-function bagCode(date){const p=String(date||today()).split("-");return (p[2]||"")+ (p[1]||"");}
-function bags(){return all("b").filter(b=>b&&b.date&&b.no).sort((a,c)=>String(a.date+a.no).localeCompare(String(c.date+c.no)))}
+/* v1.12.0 STOCK (Johan, 28 Nov 2026): Stock = ORE (bucket weights at a Point, running stockpile) + MOBILE CRUSHER (5 conveyors, bags).
+   Kinds: b = bag {id,no,date,time,kg,by,at,cv}   (id = date-NNN as before; cv = conveyor 1-5, missing = "No conveyor")
+          k = bucket {id,date,time,kg,pt,by,at}    p = Point {id,n,by,at} (remembered Point numbers)
+          s = Sb grade of one bag {id(=bag id),bag,no,sb,by,at}  (entered LATER by Geology or Admin)
+          c = crushed Point {id,date,time,pt,kg,by,at}  (Admin or Stock add right; all that Point's remaining ore comes off the stockpile that day)
+   Bag number = MMDD-NNN (month, day, running number). Old DDMM bags keep their numbers; the running number counts both. */
+const CONV=[{n:1,en:"Rubble",fr:"Gravats",ar:"ركام",af:"Rommel"},{n:2,en:"Big Stones",fr:"Grosses pierres",ar:"حجارة كبيرة",af:"Groot klippe"},{n:3,en:"Mid Size",fr:"Taille moyenne",ar:"حجم متوسط",af:"Middelgroot"},{n:4,en:"Small Stones",fr:"Petites pierres",ar:"حجارة صغيرة",af:"Klein klippe"},{n:5,en:"Stibnite",fr:"Stibine",ar:"ستيبنيت",af:"Stibniet"}];
+function cvOf(n){return CONV.find(c=>c.n===+n)||null}
+function cvName(n){const c=cvOf(n);return c?(c[lang]||c.en):t("cvNone")}
+function cvLab(n){const c=cvOf(n);return c?t("cvN").replace("%n",c.n)+" "+(c[lang]||c.en):t("cvNone")}
+let BG={day:null,v:"menu",cv:null,bag:null};
+function bagCode(date){const p=String(date||today()).split("-");return (p[1]||"")+(p[2]||"")}
+function bagSeq(b){const a=/-(\d+)$/.exec(String(b&&b.no||"")),c=/-(\d{3})$/.exec(String(b&&b.id||""));return Math.max(a?+a[1]:0,c?+c[1]:0)}
+function bags(){return all("b").filter(b=>b&&b.date&&b.no).sort((a,c)=>String(a.date).localeCompare(String(c.date))||bagSeq(a)-bagSeq(c)||String(a.no).localeCompare(String(c.no)))}
 function bagsOn(date){return bags().filter(b=>b.date===date)}
-function nextBagNo(date){const pre=bagCode(date)+"-";let m=0;bagsOn(date).forEach(b=>{const n=String(b.no||"");if(n.indexOf(pre)===0){const k=+n.slice(pre.length);if(k>m)m=k}});return pre+String(m+1).padStart(3,"0")}
-function bagTot(date,f,to){const list=(f&&to)?bags().filter(b=>b.date>=f&&b.date<=to):bagsOn(date);return {n:list.length,kg:list.reduce((a,b)=>a+(num(b.kg)||0),0)}}
+/* running number for a day: highest of old DDMM and new MMDD bags of that day, and of deleted ids (an id is never reused) */
+function nextBagNo(date){const pre="b:"+date+"-";let m=0;Object.keys(R).forEach(k=>{if(k.indexOf(pre)===0){const s=k.slice(pre.length);if(/^\d+$/.test(s))m=Math.max(m,+s)}});bagsOn(date).forEach(b=>{m=Math.max(m,bagSeq(b))});return bagCode(date)+"-"+String(m+1).padStart(3,"0")}
+function sbRec(id){const r=R["s:"+id];return r&&!r.del?r.data:null}
+function sbOf(b){const s=b&&sbRec(b.id);return s?num(s.sb):null}
+/* Average Sb is WEIGHTED by bag weight: sum(kg x Sb) / sum(kg) over bags that have an Sb grade */
+function sumBags(list){let kg=0,w=0,wk=0,ns=0;list.forEach(b=>{const k=num(b.kg)||0,s=sbOf(b);kg+=k;if(s!=null){ns++;w+=k*s;wk+=k}});return {n:list.length,kg:kg,sb:wk>0?w/wk:null,sbN:ns,wait:list.length-ns}}
+function bagList(f,to,cv){return bags().filter(b=>b.date>=f&&b.date<=to&&(cv==null||(cv===0?!cvOf(b.cv):+b.cv===cv)))}
+function bagTot(date,f,to){return sumBags((f&&to)?bagList(f,to):bagsOn(date))}
 function chadHm(){return new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Ndjamena",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}
-function weekSpan(date){const [y,m,d]=String(date).split("-").map(Number),dt=new Date(Date.UTC(y,m-1,d)),off=(dt.getUTCDay()+6)%7;const mon=new Date(dt);mon.setUTCDate(dt.getUTCDate()-off);const sun=new Date(mon);sun.setUTCDate(mon.getUTCDate()+6);const z=x=>x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0");return [z(mon),z(sun)]}
-function bgDelBtn(id,no){return canFix()?`<button type="button" class="sec bgDelB" data-i="${esc(id)}" data-n="${esc(no)}">${esc(t("bgDel"))}</button>`:""}
+function dayAdd(d,n){const [y,m,dd]=String(d).split("-").map(Number),x=new Date(Date.UTC(y,m-1,dd+n));return x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0")}
+function weekSpan(date){const [y,m,d]=String(date).split("-").map(Number),off=(new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7,mon=dayAdd(date,-off);return [mon,dayAdd(mon,6)]}
+/* ---- ORE: buckets, Points, crush-by-Point, stockpile (kg) ---- */
+function buckets(){return all("k").filter(x=>x&&x.date).sort((a,b)=>String(a.date+(a.time||"")+a.id).localeCompare(String(b.date+(b.time||"")+b.id)))}
+function bucketsIn(f,to){return buckets().filter(x=>x.date>=f&&x.date<=to)}
+function points(){const s=new Set();all("p").forEach(p=>{const n=parseInt(p&&(p.n!=null?p.n:p.id),10);if(n>0)s.add(n)});buckets().forEach(x=>{const n=parseInt(x.pt,10);if(n>0)s.add(n)});return [...s].sort((a,b)=>a-b)}
+function nextPoint(){const p=points();return p.length?p[p.length-1]+1:1}
+function ptLab(n){return t("stPtN").replace("%n",n)}
+function crushes(){return all("c").filter(c=>c&&c.date!=null&&c.pt!=null).sort((a,b)=>String(a.date+(a.time||"")+a.id).localeCompare(String(b.date+(b.time||"")+b.id)))}
+function ptIn(pt,date){return buckets().filter(x=>+x.pt===+pt&&(!date||x.date<=date)).reduce((a,x)=>a+(num(x.kg)||0),0)}
+function ptOut(pt,date){return crushes().filter(c=>+c.pt===+pt&&(!date||c.date<=date)).reduce((a,c)=>a+(num(c.kg)||0),0)}
+function ptLeft(pt,date){return ptIn(pt,date)-ptOut(pt,date)}
+function pilePts(date){return points().map(n=>({n,kg:ptLeft(n,date)})).filter(p=>p.kg>0)}
+function stockAt(date){const inn=buckets().filter(x=>x.date<=date).reduce((a,x)=>a+(num(x.kg)||0),0),out=crushes().filter(c=>c.date<=date).reduce((a,c)=>a+(num(c.kg)||0),0);return {in:inn,out:out,kg:inn-out}}
+function oreSum(f,to){const open=stockAt(dayAdd(f,-1)).kg,list=bucketsIn(f,to),inn=list.reduce((a,x)=>a+(num(x.kg)||0),0),crL=crushes().filter(c=>c.date>=f&&c.date<=to),cr=crL.reduce((a,c)=>a+(num(c.kg)||0),0);return {open:open,n:list.length,in:inn,crush:cr,close:open+inn-cr,list:list,crList:crL}}
+function dayOreT(date){return bucketsIn(date,date).reduce((a,x)=>a+(num(x.kg)||0),0)/1000}
+function kgSp(v){const n=Math.round((+v||0)*100)/100,s=n.toFixed(Number.isInteger(n)?0:2),p=s.split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ")+(p[1]?"."+p[1]:"")}
+function crushOn(date){return crushes().filter(c=>c.date===date)}
+function crushTxt(c){return t("stCrLine").replace("%p",ptLab(c.pt)).replace("%k",kgSp(c.kg)).replace("%w",c.by||"")}
+function crushLines(date){const L=crushOn(date);return L.length?`<div class="rCrL" id="pCrL">${L.map(c=>`<p class="pres">${esc(crushTxt(c))}</p>`).join("")}</div>`:""}
+function crushRows(date){return crushOn(date).map(crushTxt)}
+function canGeo(u){u=u||me();return !!u&&(!!u.admin||can("geology",u))}
+const kgT=v=>f1((v||0)/1000,2);
+function showErr(id,m){const e=$(id);if(e){e.textContent=m;e.style.display=m?"block":"none"}}
+function bgDelBtn(kind,id,no){return canFix()?`<button type="button" class="sec bgDelB" data-k="${esc(kind)}" data-i="${esc(id)}" data-n="${esc(no)}">${esc(t("bgDel"))}</button>`:""}
+const dayNav=day=>`<div class="bgNav"><input type="date" id="bgDay" data-nodirty value="${esc(day)}" aria-label="${esc(t("pDate"))}"><button type="button" class="sec" id="bgPrev" aria-label="${esc(t("bgPrev"))}">◀ ${esc(t("bgPrev"))}</button><button type="button" class="sec" id="bgNext" aria-label="${esc(t("bgNext"))}">${esc(t("bgNext"))} ▶</button></div>`;
+const noAcc=()=>`<div class="box"><p>${esc(t("noAccess"))}</p></div>`;
+const meta=(a,b,c)=>`<span class="bgMeta"><bdi dir="ltr">${a}</bdi><span class="bgBy">${esc(b||"")}</span><bdi dir="ltr">${esc(c||"")}</bdi></span>`;
+const facts=rows=>rows.map(([l,v,id])=>`<p class="plab">${esc(l)}</p><p class="pres"${id?` id="${id}"`:""}><b>${v}</b></p>`).join("");
+function fxL(h,u){return h.replace(/<\/button>$/," "+u+"</button>")}
+function bagRow(b,showCv){const s=sbOf(b),adm=canFix();
+  return `<div class="urow bgRow" data-bag="${esc(b.id)}"><span class="n"><bdi dir="ltr">${esc(b.no)}</bdi></span>${meta(f1(b.kg,2)+" kg",b.by,b.time)}${showCv?`<span class="bgCv">${esc(cvLab(b.cv))}</span>`:""}<span class="bgSb${s==null?" wait":""}">${s==null?"🧪 "+esc(t("geoWait")):`Sb <bdi dir="ltr">${f1(s,2)} %</bdi>`}</span>
+  <div class="bgBtns">${fxL(fixBtn("b",b.id,"kg"),"kg")}${adm?`<button type="button" class="fixB cvSetB" data-i="${esc(b.id)}">${esc(t("cvSet"))}</button>`:""}${adm&&s!=null?fxL(fixBtn("s",b.id,"sb"),"Sb"):""}${bgDelBtn("b",b.id,b.no)}</div>${fixedNote(b)}</div>`}
 function stockHTML(u){
-  if(!canKind("b","view",u))return `<div class="box"><p>${esc(t("noAccess"))}</p></div>`;
-  const day=BG.day||today();BG.day=day;
-  if(BG.v==="add"){
-    if(!canKind("b","add",u))return `<div class="box"><p>${esc(t("noAccess"))}</p></div>`;
-    const no=nextBagNo(today()),tm=chadHm(),who=u.name;
-    return `<div class="box" id="bgAddBox"><h2>📦 ${esc(t("bgAdd")).replace("➕ ","")}</h2>
-      <p class="plab">${esc(t("bgNo"))}</p><p class="pres" id="bgNo"><b>${esc(no)}</b></p>
-      <p class="plab">${esc(t("pDate"))}</p><p class="pres">${esc(today())}</p>
-      <p class="plab">${esc(t("bgTime"))}</p><p class="pres">${esc(tm)}</p>
-      <p class="plab">${esc(t("bgBy"))}</p><p class="pres">${esc(who)}</p>
-      ${inp("bgKg",t("bgKg"),"","decimal")}
-      <p class="err" id="bgErr"></p>
-      <button type="button" id="bgSave">${esc(t("bgSave"))}</button>
-      <button type="button" class="sec" id="bgBk">${esc(t("pBack"))}</button></div>`}
-  const list=bagsOn(day),tot=bagTot(day);
-  const row=b=>`<div class="urow bgRow"><span class="n">${esc(b.no)}</span><span class="bgMeta"><bdi dir="ltr">${f1(b.kg,2)} kg</bdi><span class="bgBy">${esc(b.by||"")}</span><bdi dir="ltr">${esc(b.time||"")}</bdi></span><div class="bgBtns">${fixBtn("b",b.id,"kg")}${bgDelBtn(b.id,b.no)}</div>${fixedNote(b)}</div>`;
-  return `<div class="box" id="bgList"><h2>📦 ${esc(t("stock"))}</h2>
-    <div class="bgNav"><input type="date" id="bgDay" value="${esc(day)}" aria-label="${esc(t("pDate"))}">
-      <button type="button" class="sec" id="bgPrev" aria-label="${esc(t("bgPrev"))}">◀ ${esc(t("bgPrev"))}</button>
-      <button type="button" class="sec" id="bgNext" aria-label="${esc(t("bgNext"))}">${esc(t("bgNext"))} ▶</button></div>
-    ${list.length?list.map(row).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`}
-    <p class="pres bgSum">${esc(t("bgN"))}: <b id="bgCount">${tot.n}</b> · ${esc(t("bgTotKg"))}: <b id="bgKgTot">${f1(tot.kg,2)}</b></p>
-    ${canKind("b","add",u)?`<button type="button" id="bgGoAdd">${esc(t("bgAdd"))}</button>`:""}
-  </div>`}
+  const vB=canKind("b","view",u),vK=canKind("k","view",u),geo=canGeo(u),v=BG.v,day=BG.day||(BG.day=today());
+  if(!vB&&!vK&&!geo)return noAcc();
+  if(v==="ore"){if(!vK)return noAcc();const list=bucketsIn(day,day),tot=list.reduce((a,x)=>a+(num(x.kg)||0),0),pile=stockAt(today());
+    return `<div class="box" id="stOre"><h2>⛰️ ${esc(t("stOre"))}</h2>
+    <div class="pile" id="stPile"><span>${esc(t("stPile"))}</span><b><bdi dir="ltr" id="stPileT">${kgT(pile.kg)} t</bdi></b><small>${esc(t("stPileH"))}</small></div>
+    ${canKind("k","add",u)?`<button type="button" class="stBig" id="stGoBucket"><b>⚖️</b><span class="l1">${esc(t("stBucket"))}</span></button>`:""}
+    ${dayNav(day)}
+    ${list.length?list.map(x=>`<div class="urow bgRow"><span class="n">${esc(ptLab(x.pt))}</span>${meta(f1(x.kg,2)+" kg",x.by,x.time)}<div class="bgBtns">${fixBtn("k",x.id,"kg")}${fixBtn("k",x.id,"pt")}${bgDelBtn("k",x.id,ptLab(x.pt)+" "+f1(x.kg,2)+" kg")}</div>${fixedNote(x)}</div>`).join(""):`<p class="hint">${esc(t("stBkNone"))}</p>`}
+    <p class="pres bgSum">${esc(t("stBkN"))}: <b id="bkCount">${list.length}</b> · ${esc(t("bgTotKg"))}: <b id="bkKgTot">${f1(tot,2)}</b></p>
+    ${canKind("c","add",u)?`<button type="button" class="stBig" id="stGoCrush"><b>🏭</b><span class="l1">${esc(t("stCrush"))}</span></button>`:""}</div>`}
+  if(v==="bucket"){if(!canKind("k","add",u))return noAcc();
+    return `<div class="box" id="bkForm"><h2>⚖️ ${esc(t("stBucket"))}</h2>
+    ${facts([[t("pDate"),`<bdi dir="ltr">${esc(today())}</bdi>`],[t("bgTime"),`<bdi dir="ltr">${esc(chadHm())}</bdi>`],[t("bgBy"),esc(u.name)]])}
+    <label class="plab" for="bkPt">${esc(t("stPt"))}</label><div class="pick"><input id="bkPt" type="text" inputmode="numeric" autocomplete="off" data-nospell placeholder="${esc(ptLab(nextPoint()))}"><div class="sug" id="bkSug" role="listbox"></div></div>
+    ${inp("bkKg",t("bgKg"),"","decimal")}<p class="err" id="bkErr"></p>
+    <button type="button" id="bkSave">${esc(t("stBkSave"))}</button></div>`}
+  if(v==="crush"){if(!canKind("c","add",u))return noAcc();const pts=pilePts(),cs=crushes().slice().reverse();
+    return `<div class="box" id="crForm"><h2>🏭 ${esc(t("stCrush"))}</h2><p class="hint">${esc(t("stCrushH"))}</p>
+    ${pts.length?`<div id="crPts">${pts.map(p=>`<button type="button" class="stBig crPick" data-n="${p.n}" data-kg="${p.kg}"><span class="l1">${esc(ptLab(p.n))}</span><span class="l2"><bdi dir="ltr">${esc(kgSp(p.kg))} kg</bdi></span></button>`).join("")}</div>`:`<p class="hint" id="crNone">${esc(t("stCrushNone"))}</p>`}
+    ${cs.length?cs.map(c=>`<div class="urow bgRow"><span class="n">${esc(ptLab(c.pt))}</span>${meta(kgSp(c.kg)+" kg",c.by,c.time)}<div class="bgBtns">${fixBtn("c",c.id,"kg")}${bgDelBtn("c",c.id,ptLab(c.pt)+" "+kgSp(c.kg)+" kg")}</div>${fixedNote(c)}</div>`).join(""):""}</div>`}
+  if(v==="mc"){if(!vB)return noAcc();
+    return `<div class="box" id="stMc"><h2>⚙️ ${esc(t("stMc"))}</h2><p class="hint">${esc(t("stMc2"))}</p>
+    <div class="cvGrid">${CONV.map(c=>`<button type="button" class="stBig cv" data-cv="${c.n}"><span class="l1">${esc(t("cvN").replace("%n",c.n))}</span><span class="l2">${esc(c[lang]||c.en)}</span></button>`).join("")}</div>
+    <button type="button" class="sec" id="stGoAll">📋 ${esc(t("stAll"))}</button></div>`}
+  if(v==="conv"){if(!vB)return noAcc();const c=cvOf(BG.cv)||CONV[0];const list=bagsOn(day).filter(b=>+b.cv===c.n),tot=sumBags(list);
+    return `<div class="box" id="bgList"><h2 class="cvH"><span>${esc(t("cvN").replace("%n",c.n))}</span><span>${esc(c[lang]||c.en)}</span></h2>
+    ${canKind("b","add",u)?`<button type="button" class="stBig" id="bgGoAdd"><b>➕</b><span class="l1">${esc(t("bgAdd").replace("➕ ",""))}</span></button>`:""}
+    ${dayNav(day)}${list.length?list.map(b=>bagRow(b,false)).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`}
+    <p class="pres bgSum">${esc(t("bgN"))}: <b id="bgCount">${tot.n}</b> · ${esc(t("bgTotKg"))}: <b id="bgKgTot">${f1(tot.kg,2)}</b></p></div>`}
+  if(v==="bagadd"){if(!canKind("b","add",u))return noAcc();const c=cvOf(BG.cv)||CONV[0];
+    return `<div class="box" id="bgAddBox"><h2>📦 ${esc(t("bgAdd").replace("➕ ",""))}</h2>
+    ${facts([[t("cvT"),esc(cvLab(c.n)),"bgCvF"],[t("bgNo"),`<bdi dir="ltr">${esc(nextBagNo(today()))}</bdi>`,"bgNo"],[t("pDate"),`<bdi dir="ltr">${esc(today())}</bdi>`],[t("bgTime"),`<bdi dir="ltr">${esc(chadHm())}</bdi>`],[t("bgBy"),esc(u.name)]])}
+    ${inp("bgKg",t("bgKg"),"","decimal")}<p class="hint">🧪 ${esc(t("geoLater"))}</p><p class="err" id="bgErr"></p>
+    <button type="button" id="bgSave">${esc(t("bgSave"))}</button></div>`}
+  if(v==="all"){if(!vB)return noAcc();const list=bagsOn(day),tot=sumBags(list);
+    return `<div class="box" id="bgAll"><h2>📋 ${esc(t("stAll"))}</h2>${dayNav(day)}
+    ${list.length?list.map(b=>bagRow(b,true)).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`}
+    <p class="pres bgSum">${esc(t("bgN"))}: <b id="bgCount">${tot.n}</b> · ${esc(t("bgTotKg"))}: <b id="bgKgTot">${f1(tot.kg,2)}</b></p></div>`}
+  if(v==="geo"){if(!geo)return noAcc();const w=bags().filter(b=>sbOf(b)==null);
+    return `<div class="box" id="geoList"><h2>🧪 ${esc(t("geoT"))}</h2><p class="hint" id="geoN">${esc(t("geoCnt").replace("%n",w.length))}</p>
+    ${w.length?w.map(b=>`<button type="button" class="uli geoB" data-bag="${esc(b.id)}"><span class="ui">🧪</span><span class="ut"><bdi dir="ltr">${esc(b.no)}</bdi><small><bdi dir="ltr">${esc(b.date)}</bdi> · ${esc(cvLab(b.cv))} · <bdi dir="ltr">${f1(b.kg,2)} kg</bdi></small></span><span class="ch">›</span></button>`).join(""):`<p class="hint">${esc(t("geoNone"))}</p>`}</div>`}
+  if(v==="sb"){if(!geo)return noAcc();const b=bags().find(x=>x.id===BG.bag);if(!b){BG.v="geo";return stockHTML(u)}
+    return `<div class="box" id="sbForm"><h2>🧪 ${esc(t("geoSb"))}</h2>
+    ${facts([[t("bgNo"),`<bdi dir="ltr">${esc(b.no)}</bdi>`],[t("pDate"),`<bdi dir="ltr">${esc(b.date)}</bdi>`],[t("cvT"),esc(cvLab(b.cv))],[t("bgKg"),`<bdi dir="ltr">${f1(b.kg,2)}</bdi>`],[t("bgBy"),esc(b.by||"")]])}
+    ${inp("sbV",t("geoSb"),"","decimal")}<p class="err" id="sbErr"></p><button type="button" id="sbSave">${esc(t("geoSave"))}</button></div>`}
+  /* menu */
+  const nW=geo?bags().filter(b=>sbOf(b)==null).length:0;
+  return `<div class="box" id="stMenu"><h2>📦 ${esc(t("stock"))}</h2>
+  ${vK?`<button type="button" class="stBig" id="stGoOre"><b>⛰️</b><span class="l1">${esc(t("stOre"))}</span></button>`:""}
+  ${vB?`<button type="button" class="stBig" id="stGoMc"><b>⚙️</b><span class="l1">${esc(t("stMc"))}</span><span class="l2">${esc(t("stMc2"))}</span></button>`:""}
+  ${geo?`<button type="button" class="stBig geo" id="stGoGeo"><b>🧪</b><span class="l1">${esc(t("geoT"))}</span><span class="l2" id="geoCnt">${esc(t("geoCnt").replace("%n",nW))}</span></button>`:""}</div>`}
+function ptSug(){const i=$("bkPt"),s=$("bkSug");if(!i||!s)return;const q=String(i.value).replace(/\D/g,""),P=points(),nx=nextPoint();
+  const m=P.filter(n=>!q||String(n).indexOf(q)===0).slice(-30).reverse(),items=m.map(n=>`<div data-n="${n}"><span>${esc(ptLab(n))}</span><small>✓</small></div>`);
+  const nw=q&&+q>0&&P.indexOf(+q)<0?+q:(P.indexOf(nx)<0&&(!q||String(nx).indexOf(q)===0)?nx:null);
+  if(nw!=null)items.unshift(`<div data-n="${nw}" class="sugNew"><span>➕ ${esc(ptLab(nw))}</span><small>${esc(nw===nx?t("stPtNext"):t("stPtNew"))}</small></div>`);
+  s.innerHTML=items.join("");s.style.display=items.length?"block":"none"}
 function bindStock(u){
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-  const go=d=>{BG.day=d;BG.v="list";render()};
-  const shift=n=>{const [y,m,d]=(BG.day||today()).split("-").map(Number),x=new Date(Date.UTC(y,m-1,d+n));go(x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0"))};
-  on("bgPrev",()=>shift(-1));on("bgNext",()=>shift(1));
-  const di=$("bgDay");if(di)di.onchange=()=>go(di.value||today());
-  on("bgGoAdd",()=>{BG.v="add";render()});on("bgBk",()=>{BG.v="list";BG.day=today();render()});
-  on("bgSave",()=>{const kg=num($("bgKg")&&$("bgKg").value),err=$("bgErr");if(kg==null||kg<=0){if(err)err.textContent=t("bgNeedKg");return}
-    const date=today(),no=nextBagNo(date),id=date+"-"+no.slice(-3),rec={id:id,no:no,date:date,time:chadHm(),kg:kg,by:u.name,at:new Date().toISOString()};
-    if(put("b",id,rec)!==false){BG.v="list";BG.day=date;render()}});
-  document.querySelectorAll(".bgDelB").forEach(b=>b.onclick=()=>{if(!canFix())return;if(!confirm(t("bgDelQ").replace("%n",b.dataset.n||"")))return;remove("b",b.dataset.i);render()});
-  bindFix();
+  const go=(v,o)=>{BG.v=v;Object.assign(BG,o||{});render();try{scrollTo(0,0)}catch(e){}};
+  const up={ore:"menu",mc:"menu",geo:"menu",bucket:"ore",crush:"ore",conv:"mc",all:"mc",bagadd:"conv",sb:"geo"};
+  on("stGoOre",()=>go("ore",{day:today()}));on("stGoMc",()=>go("mc"));on("stGoGeo",()=>go("geo"));
+  on("stGoBucket",()=>go("bucket"));on("stGoCrush",()=>go("crush"));on("stGoAll",()=>go("all",{day:today()}));on("bgGoAdd",()=>go("bagadd"));
+  document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>go("conv",{cv:+b.dataset.cv,day:today()}));
+  document.querySelectorAll(".geoB").forEach(b=>b.onclick=()=>go("sb",{bag:b.dataset.bag}));
+  on("bgPrev",()=>go(BG.v,{day:dayAdd(BG.day||today(),-1)}));on("bgNext",()=>go(BG.v,{day:dayAdd(BG.day||today(),1)}));
+  const di=$("bgDay");if(di)di.onchange=()=>go(BG.v,{day:di.value||today()});
+  const pi=$("bkPt"),ps=$("bkSug");if(pi&&ps){pi.onfocus=pi.oninput=ptSug;pi.onblur=()=>setTimeout(()=>{ps.style.display="none"},200);
+    ps.onmousedown=ev=>{const d=ev.target.closest("[data-n]");if(d){ev.preventDefault();pi.value=d.dataset.n;ps.style.display="none";const k=$("bkKg");if(k)k.focus()}}}
+  on("bkSave",()=>{const pt=parseInt(String($("bkPt").value).replace(/\D/g,""),10),kg=num($("bkKg").value);
+    if(!(pt>0&&pt<100000)){showErr("bkErr",t("stPtNeed"));return}if(kg==null||kg<=0){showErr("bkErr",t("bgNeedKg"));return}
+    const date=today(),at=new Date().toISOString(),id=date+"-k"+Date.now().toString(36);
+    if(points().indexOf(pt)<0&&!R["p:"+pt])put("p",String(pt),{id:String(pt),n:pt,by:u.name,at:at});
+    if(put("k",id,{id:id,date:date,time:chadHm(),kg:kg,pt:pt,by:u.name,at:at})!==false){toast(t("stSvPt").replace("%p",ptLab(pt)).replace("%k",f1(kg,2)));go("ore",{day:date})}});
+  document.querySelectorAll(".crPick").forEach(b=>b.onclick=()=>{if(!canKind("c","add",u))return;const n=+b.dataset.n,kg=ptLeft(n);if(!(kg>0))return;
+    const m=document.createElement("div");m.className="modal";m.id="crAsk";
+    m.innerHTML=`<div class="card"><h2>${esc(t("stCrushQ").replace("%p",ptLab(n)).replace("%k",kgSp(kg)))}</h2><button type="button" id="crYes">${esc(t("stCrushYes"))}</button><button type="button" class="sec" id="crNo">${esc(t("stCrushNo"))}</button></div>`;
+    document.body.appendChild(m);const x=()=>m.remove();$("crNo").onclick=x;m.onclick=e=>{if(e.target===m)x()};
+    $("crYes").onclick=()=>{const left=ptLeft(n);if(!(left>0)){x();return}const date=today(),id=date+"-c"+Date.now().toString(36);
+      if(put("c",id,{id:id,date:date,time:chadHm(),pt:n,kg:left,by:u.name,at:new Date().toISOString()})!==false){toast(t("stSvPt").replace("%p",ptLab(n)).replace("%k",kgSp(left)));x();go("ore",{day:date})}}});
+  on("bgSave",()=>{const kg=num($("bgKg")&&$("bgKg").value);if(kg==null||kg<=0){showErr("bgErr",t("bgNeedKg"));return}
+    const c=cvOf(BG.cv)||CONV[0],date=today(),no=nextBagNo(date),id=date+"-"+no.slice(-3),rec={id:id,no:no,date:date,time:chadHm(),kg:kg,by:u.name,at:new Date().toISOString(),cv:c.n};
+    if(put("b",id,rec)!==false){toast(t("stSvBag").replace("%n",no).replace("%k",f1(kg,2)));go("conv",{day:date})}});
+  on("sbSave",()=>{const v=num($("sbV").value),b=bags().find(x=>x.id===BG.bag);if(!b)return;if(v==null||v<0||v>100){showErr("sbErr",t("geoNeed"));return}
+    if(sbRec(b.id)){showErr("sbErr",t("geoHas"));return}
+    if(put("s",b.id,{id:b.id,bag:b.id,no:b.no,sb:v,by:u.name,at:new Date().toISOString()})!==false){toast(t("stSvSb").replace("%n",b.no).replace("%v",f1(v,2)));go("geo")}});
+  bindFix(); // first: the conveyor button below shares the Fix style and keeps its own click
+  document.querySelectorAll(".bgDelB").forEach(b=>b.onclick=()=>{if(!canFix())return;if(!confirm(t("bgDelQ").replace("%n",b.dataset.n||"")))return;remove(b.dataset.k||"b",b.dataset.i);render()});
+  document.querySelectorAll(".cvSetB").forEach(b=>b.onclick=()=>{if(!canFix())return;const id=b.dataset.i,m=document.createElement("div");m.className="modal";m.id="cvModal";
+    m.innerHTML=`<div class="card"><h2>${esc(t("cvSet"))}</h2>${CONV.map(c=>`<button type="button" class="cvPick" data-n="${c.n}">${esc(cvLab(c.n))}</button>`).join("")}<button type="button" class="sec cvPick" data-n="0">${esc(t("cvNone"))}</button><button type="button" class="sec" id="cvX">${esc(t("close"))}</button></div>`;
+    document.body.appendChild(m);const x=()=>m.remove();$("cvX").onclick=x;m.onclick=e=>{if(e.target===m)x()};
+    m.querySelectorAll(".cvPick").forEach(p=>p.onclick=()=>{fix("b",id,"cv",+p.dataset.n);x();render()})});
 }
-function bagRepHTML(D){
-  const anc=D.f===D.to?D.f:D.to,w=weekSpan(anc),mo=anc.slice(0,7),yr=anc.slice(0,4);
-  const day=bagTot(anc),wk=bagTot(null,w[0],w[1]),mon=bagTot(null,mo+"-01",mo+"-31"),year=bagTot(null,yr+"-01-01",yr+"-12-31");
-  const ltr=s=>`<div dir="ltr">${esc(s)}</div>`;
-  const line=(lab,sub,tot)=>`<tr><td>${esc(lab)}${sub?ltr(sub):""}</td><td class="nm">${tot.n}</td><td class="nm">${f1(tot.kg,2)}</td></tr>`;
-  const rows=D.rows.length?D.rows.map(r=>`<tr><td dir="ltr">${esc(r.no)}</td><td class="nm">${f1(r.kg,2)}</td><td>${esc(r.by)}</td><td dir="ltr">${esc(r.time)}</td></tr>`).join(""):`<tr><td colspan="4">${esc(t("rpNone"))}</td></tr>`;
-  return `<div class="repH">📦 ${esc(t("bgRep"))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: <span dir="ltr">${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</span></p>
-    <table class="rep rBag"><thead><tr><th>${esc(t("bgNo"))}</th><th>${esc(t("bgKg"))}</th><th>${esc(t("bgBy"))}</th><th>${esc(t("bgTime"))}</th></tr></thead>
-    <tbody>${rows}</tbody></table>
-    <table class="rep rBagSum"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup><thead><tr><th></th><th>${esc(t("bgN"))}</th><th>${esc(t("bgTotKg"))}</th></tr></thead>
-    <tbody>${line(t("bgDayT"),anc,day)}${line(t("bgWeek"),w[0]+" → "+w[1],wk)}${line(t("bgMonthT"),mo,mon)}${line(t("bgYear"),yr,year)}</tbody></table>`}
-function bagXlsx(D){
-  const anc=D.f===D.to?D.f:D.to,w=weekSpan(anc),mo=anc.slice(0,7),yr=anc.slice(0,4);
-  const R=[],N=(v,d,s)=>({v:+(+v).toFixed(d),d:d,s:s});
-  R.push([{v:t("bgRep"),s:"title"}],[t("rpPeriod"),{v:D.f===D.to?D.f:D.f+" → "+D.to,s:"bold"}],[]);
-  R.push([t("bgNo"),t("bgKg"),t("bgBy"),t("bgTime")].map(v=>({v:v,s:"h"})));
-  if(!D.rows.length)R.push([t("rpNone")]);
-  D.rows.forEach((r,i)=>{const s=i%2?"a":"b";R.push([{v:r.no,s:s},N(r.kg,2,s),{v:r.by,s:s},{v:r.time,s:s}])});
-  const a=5,b=4+Math.max(D.rows.length,1);
-  R.push([{v:t("pTotX"),s:"t"},{v:D.tot.kg||0,d:2,s:"t",f:`SUM(B${a}:B${b})`},{v:"",s:"t"},{v:"",s:"t"}]);
-  const pack=k=>bagTot(null,...k); const sums=[[t("bgDayT")+" · "+anc,bagTot(anc)],[t("bgWeek"),pack(w)],[t("bgMonthT")+" · "+mo,pack([mo+"-01",mo+"-31"])],[t("bgYear")+" · "+yr,pack([yr+"-01-01",yr+"-12-31"])]];
-  R.push([]);R.push([t("bgN"),t("bgTotKg")].map(v=>({v:v,s:"h"})));
-  sums.forEach((r,i)=>{const s=i%2?"a":"b";R.push([{v:r[0],s:s},{v:r[1].n,d:0,s:s},N(r[1].kg,2,s)])});
-  const nm=(C.SHORT+" "+t("bgRep")+" "+(D.f===D.to?D.f:D.f+" to "+D.to)).replace(/[\\\/:*?"<>|]/g," ");
-  return {name:nm+".xlsx",blob:XL.book(t("bgRep"),R,[18,14,22,12,22],C.REPORT_COLOR)}}
-addReport({id:"bags",title:{en:"Bags report",fr:"Rapport des sacs",ar:"تقرير الأكياس"},
-  cols:[{key:"no",label:{en:"Bag number",fr:"N° de sac",ar:"رقم الكيس"}},{key:"kg",label:{en:"Weight (kg)",fr:"Poids (kg)",ar:"الوزن (كغ)"},num:true,d:2,sum:true},{key:"by",label:{en:"Filled by",fr:"Rempli par",ar:"عبأه"}},{key:"time",label:{en:"Time",fr:"Heure",ar:"الوقت"}}],
-  rows:(f,to)=>bags().filter(b=>b.date>=f&&b.date<=to).map(b=>({no:b.no,kg:num(b.kg),by:b.by||"",time:(b.date===f&&f===to?b.time:(b.date+" "+(b.time||"")))})),
-  html:D=>bagRepHTML(D),xlsx:D=>bagXlsx(D)});
-window.TMC.BG=BG;window.TMC.nextBagNo=nextBagNo;window.TMC.bagCode=bagCode;window.TMC.bags=bags;window.TMC.bagsOn=bagsOn;window.TMC.bagTot=bagTot;window.TMC.weekSpan=weekSpan;window.TMC.stockHTML=u=>stockHTML(u);
+/* ---- REPORTS: sections -> HTML table(s) and Excel (same content); PDF is drawn from the shown report ---- */
+function secHTML(title,D,S){const lock=s=>String(s).replace(/\d{4}-\d{2}-\d{2}(?:[ \u00a0]\d{1,2}:\d{2})?|\d{4}-\d{2}(?!\d)|\d{1,2}:\d{2}/g,m=>`<bdi dir="ltr" style="white-space:nowrap">${m}</bdi>`);const cell=(c,i,s,foot)=>{const num=s.num&&s.num[i],ltr=!!(num||(s.ltr&&s.ltr[i])),raw=num&&c!=null&&c!==""&&isFinite(+c)?f1(c,s.d[i]):c,t1=lock(esc(raw==null?"":raw));return `<td${num?' class="nm"':""}${ltr?' dir="ltr"':""}>${num?`<bdi dir="ltr">${t1}</bdi>`:t1}</td>`};
+  return `<div class="repH">${esc(title)}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: <span dir="ltr">${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</span></p>`+
+  S.map(s=>`${s.t?`<h3 class="repS">${esc(s.t)}</h3>`:""}${s.note?`<p class="hint repNote">${esc(s.note)}</p>`:""}${s.head?`<div class="rScr"><table class="rep ${s.cls||""}"><thead><tr>${s.head.map((h,i)=>`<th${s.num&&s.num[i]?' class="nm"':""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.length?s.rows.map(r=>`<tr>${r.map((c,i)=>cell(c,i,s,0)).join("")}</tr>`).join(""):`<tr><td colspan="${s.head.length}">${esc(t("rpNone"))}</td></tr>`}</tbody>${s.foot?`<tfoot><tr>${s.foot.map((c,i)=>cell(c,i,s,1)).join("")}</tr></tfoot>`:""}</table></div>`:""}`).join("")}
+function secXlsx(title,D,S,widths,fname){const R=[],N=(v,d,s)=>v==null||v===""||!isFinite(+v)?{v:v==null?"":String(v),s:s}:{v:+(+v).toFixed(d),d:d,s:s};
+  R.push([{v:title,s:"title"}],[t("rpPeriod"),{v:D.f===D.to?D.f:D.f+" → "+D.to,s:"bold"}],[]);
+  S.forEach(s=>{if(s.t)R.push([{v:s.t,s:"bold"}]);if(s.note)R.push([s.note]);if(!s.head)return;R.push(s.head.map(h=>({v:h,s:"h"})));
+    if(!s.rows.length)R.push([{v:t("rpNone"),s:"b"}]);s.rows.forEach((r,i)=>{const st=i%2?"a":"b";R.push(r.map((c,j)=>s.num&&s.num[j]?N(c,s.d[j],st):{v:c==null?"":String(c),s:st}))});
+    if(s.foot)R.push(s.foot.map((c,j)=>s.num&&s.num[j]?N(c,s.d[j],"t"):{v:c==null?"":String(c),s:"t"}));R.push([])});
+  return {name:fname,blob:XL.book(title,R,widths,C.REPORT_COLOR)}}
+const repName=(title,D)=>(C.SHORT+" "+title+" "+(D.f===D.to?D.f:D.f+" to "+D.to)).replace(/[\\\/:*?"<>|]/g," ")+".xlsx";
+function bagSecs(D){const list=bagList(D.f,D.to),all_=sumBags(list),anc=D.to,w=weekSpan(anc),mo=anc.slice(0,7),yr=anc.slice(0,4),sb=v=>v==null?"":v;
+  const one=D.f===D.to,S=[];
+  S.push({cls:"rBag",head:[t("bgNo"),t("cvT"),t("bgKg"),t("repSb"),t("bgBy")],num:[0,0,1,1,0],d:[0,0,2,2,0],ltr:[1,0,0,0,0],
+    rows:list.map(b=>{const s=sbOf(b);return [b.no,cvLab(b.cv),num(b.kg),s==null?t("repWait"):s,(b.by||"")+" · "+(one?"":b.date+" ")+(b.time||"")]}),
+    foot:[t("pTotX"),all_.n+" "+t("bgN"),all_.kg,sb(all_.sb),""]});
+  const cvRows=CONV.map(c=>{const s=sumBags(list.filter(b=>+b.cv===c.n));return [cvLab(c.n),s.n,s.kg,sb(s.sb)]});const none=sumBags(list.filter(b=>!cvOf(b.cv)));if(none.n)cvRows.push([t("cvNone"),none.n,none.kg,sb(none.sb)]);
+  S.push({t:t("repConv"),cls:"rConv",head:[t("cvT"),t("bgN"),t("bgTotKg"),t("repSb")],num:[0,1,1,1],d:[0,0,2,2],rows:cvRows,foot:[t("pTotX"),all_.n,all_.kg,sb(all_.sb)]});
+  const P=(lab,sub,s)=>[lab+" · "+sub,s.n,s.kg,sb(s.sb)];
+  S.push({t:t("repPer"),cls:"rBagSum",head:["",t("bgN"),t("bgTotKg"),t("repSb")],num:[0,1,1,1],d:[0,0,2,2],
+    rows:[P(t("bgDayT"),anc,bagTot(anc)),P(t("bgWeek"),w[0]+" → "+w[1],bagTot(null,w[0],w[1])),P(t("bgMonthT"),mo,bagTot(null,mo+"-01",lastDay(mo))),P(t("bgYear"),yr,bagTot(null,yr+"-01-01",yr+"-12-31"))]});
+  const days_=[...new Set(list.map(b=>b.date))];
+  if(days_.length>1)S.push({t:t("repSbDay"),cls:"rSbDay",head:[t("pDate"),t("bgN"),t("bgTotKg"),t("repSb")],num:[0,1,1,1],d:[0,0,2,2],ltr:[1,0,0,0],rows:days_.map(d=>{const s=sumBags(list.filter(b=>b.date===d));return [d,s.n,s.kg,sb(s.sb)]})});
+  const o=oreSum(D.f,D.to);
+  S.push({t:t("repMore"),cls:"rBagX",head:["",""],num:[0,1],d:[0,2],rows:[[t("geoT"),all_.wait],[t("stPile")+" (t)",(o.close/1000)]]});
+  S.push({note:t("repSbNote")});return S}
+function oreSecs(D){const o=oreSum(D.f,D.to),one=D.f===D.to,S=[];
+  S.push({t:t("stPile"),cls:"rPile",head:["","t"],num:[0,1],d:[0,2],rows:[[t("repPileOpen"),o.open/1000],[t("repPileIn"),o.in/1000],[t("repPileCr"),-o.crush/1000]],foot:[t("repPileClose"),o.close/1000]});
+  if(!one){const ds=[];for(let d=D.f;d<=D.to&&ds.length<400;d=dayAdd(d,1))ds.push(d);const rows=ds.map(d=>{const l=bucketsIn(d,d);return [d,l.length,l.reduce((a,x)=>a+(num(x.kg)||0),0)/1000,stockAt(d).kg/1000]}).filter(r=>r[1]||r[0]===D.to||crushes().some(c=>c.date===r[0]));
+    S.push({t:t("repDaily"),cls:"rOreDay",head:[t("pDate"),t("stBkN"),t("repPileIn")+" (t)",t("repPileClose")+" (t)"],num:[0,1,1,1],d:[0,0,2,2],ltr:[1,0,0,0],rows:rows})}
+  const pts=[...new Set(o.list.map(x=>+x.pt))].sort((a,b)=>a-b);
+  S.push({t:t("repPerPt"),cls:"rPt",head:[t("stPt"),t("stBkN"),t("bgTotKg")],num:[0,1,1],d:[0,0,2],rows:pts.map(p=>{const l=o.list.filter(x=>+x.pt===p);return [ptLab(p),l.length,l.reduce((a,x)=>a+(num(x.kg)||0),0)]}),foot:[t("pTotX"),o.n,o.in]});
+  S.push({t:t("stBkN"),cls:"rBk",head:[t("bgTime"),t("stPt"),t("bgKg"),t("bgBy")],num:[0,0,1,0],d:[0,0,2,0],ltr:[1,0,0,0],rows:o.list.map(x=>[(one?"":x.date+" ")+(x.time||""),ptLab(x.pt),num(x.kg),x.by||""])});
+  const cr=o.crList||crushes().filter(c=>c.date>=D.f&&c.date<=D.to);if(cr.length)S.push({t:t("stCrush"),cls:"rCr",head:[t("pDate"),t("bgTime"),t("stPt"),t("bgKg"),t("bgBy")],num:[0,0,0,1,0],d:[0,0,0,2,0],ltr:[1,1,0,0,0],rows:cr.map(c=>[c.date,c.time||"",ptLab(c.pt),num(c.kg),c.by||""])});
+  return S}
+addReport({id:"bags",title:{en:"Bags report",fr:"Rapport des sacs",ar:"تقرير الأكياس",af:"Sakke-verslag"},cols:[{key:"kg",label:"bgKg",num:true,d:2,sum:true}],
+  rows:(f,to)=>bagList(f,to).map(b=>({kg:num(b.kg)})),
+  html:D=>secHTML("📦 "+t("bgRep"),D,bagSecs(D)),xlsx:D=>secXlsx(t("bgRep"),D,bagSecs(D),[24,22,14,12,26],repName(t("bgRep"),D))});
+addReport({id:"ore",title:{en:"Ore report",fr:"Rapport du minerai",ar:"تقرير الخام",af:"Erts-verslag"},cols:[{key:"kg",label:"bgKg",num:true,d:2,sum:true}],
+  rows:(f,to)=>bucketsIn(f,to).map(x=>({kg:num(x.kg)})),
+  html:D=>secHTML("⛰️ "+t("repOre"),D,oreSecs(D)),xlsx:D=>secXlsx(t("repOre"),D,oreSecs(D),[26,16,18,22],repName(t("repOre"),D))});
+Object.assign(window.TMC,{BG:BG,nextBagNo:nextBagNo,bagCode:bagCode,bags:bags,bagsOn:bagsOn,bagTot:bagTot,sumBags:sumBags,weekSpan:weekSpan,stockHTML:u=>stockHTML(u),
+  CONV:CONV,cvLab:cvLab,buckets:buckets,points:points,nextPoint:nextPoint,crushes:crushes,stockAt:stockAt,oreSum:oreSum,pilePts:pilePts,ptLeft:ptLeft,dayOreT:dayOreT,kgSp:kgSp,crushLines:crushLines,crushRows:crushRows,crushTxt:crushTxt,sbOf:sbOf,canGeo:canGeo,bagSecs:bagSecs,oreSecs:oreSecs,dayAdd:dayAdd,fix:fix});
+
 function days(){return all("d").filter(d=>d&&d.date).sort((a,b)=>a.date.localeCompare(b.date))}
 function fuelMatch(x,n){const e=excBy(n);return !!(x&&(+x.n===(e?e.n:n)||(e&&x.id===e.id)))}
 function fuelSrcKey(x){const s=String((x&&(x.source||x.src))||"").toLowerCase();if(/fill/.test(s))return "fill";if(s==="admin")return "admin";return "daily"}
@@ -610,7 +905,7 @@ function prevRead(n,date){const e=excBy(n);const fs=all("f").filter(x=>fuelMatch
  const a=fs.length?fs[fs.length-1]:null,b=ds.length?ds[ds.length-1]:null;if(a&&(!b||a.date>=b.date))return num(a.reading);return b?num(excVal(b,"r",e||{n:n,id:""})):null}
 window.TMC.EXC=EXC;window.TMC.excBy=excBy;window.TMC.excLab=excLab;window.TMC.excVal=excVal;window.TMC.excSet=excSet;window.TMC.excNorm=excNorm;window.TMC.calc=calc;window.TMC.fuelR=fuelR;window.TMC.dayRep=d=>dayRep(d);window.TMC.monRep=m=>monRep(m);window.TMC.stepAt=(u,st,date)=>{const o=PV.step,g=localStorage.getItem(P+"nd");PV.step=st;ndSet({date:date});const h=stepHTML(u);PV.step=o;if(g==null)localStorage.removeItem(P+"nd");else localStorage.setItem(P+"nd",g);return h};window.TMC.prevRead=prevRead;window.TMC.today=today;window.TMC.ndGet=ndGet;
 function calc(d){d=excNorm(Object.assign({},d));const o={};let te=0,tt=0,any=0;EXC.forEach(e=>{const p=num(excVal(d,"p",e)),r=num(excVal(d,"r",e)),tr=num(excVal(d,"t",e));const h=p!=null&&r!=null?Math.max(0,r-p):null;o["h"+e.n]=h;o["th"+e.n]=tr!=null?tr/60:null;o["g"+e.n]=h!=null?Math.max(0,h-(tr||0)/60):null;if(h!=null){te+=h;any=1}if(tr!=null)tt+=tr/60});
- o.te=any?te:null;o.tt=tt;o.dig=any?Math.max(0,te-tt):null;o.cru=num(d.cru);o.ore=num(d.ore);o.gr=num(d.gr);o.sb=o.ore!=null&&o.gr!=null?o.ore*o.gr/100:null;return o}
+ o.te=any?te:null;o.tt=tt;o.dig=any?Math.max(0,te-tt):null;o.cru=num(d.cru);o.ore=(typeof dayOreT==="function"?dayOreT(d.date):typeof bucketsIn==="function"?bucketsIn(d.date,d.date).reduce((a,x)=>a+(num(x.kg)||0),0)/1000:num(d.ore));o.gr=num(d.gr);o.sb=o.ore!=null&&o.gr!=null?o.ore*o.gr/100:null;return o}
 /* New-entry draft. "mk" = the Chad day the draft was last touched. A draft from an earlier day is never reopened:
    start fresh on today, keep only the typed note (readings, travel, crusher, ore, grade belong to that old day).
    A same-day draft is kept as it is, including a date picked by hand. */
@@ -629,12 +924,12 @@ function stepHTML(u){const d=ndGet(),s=PV.step,N=EXC.length+3;let h=`<div class=
    h+=u.admin?`<p class="hint">${esc(t("pAdmT"))}</p>${pv!=null?`<p class="plab">${esc(t("pPrev"))}: <b>${f1(pv)}</b></p><input type="hidden" id="pP" value="${pv}">`:inp("pP",t("pPrev"),excVal(d,"p",e))}${inp("pR",t("pToday"),excVal(d,"r",e))}`:`<input type="hidden" id="pP" value=""><input type="hidden" id="pR" value="">`}
   {const tv=num(excVal(d,"t",e));h+=`<p class="plab">${esc(t("pTrav"))}</p><div class="ptw"><div>${inp("pTh",t("pTrH"),tv==null?"":Math.floor(tv/60),"numeric")}</div><div>${inp("pTm",t("pTrMn"),tv==null?"":Math.round(tv%60),"numeric")}</div></div><input type="hidden" id="pT" value="${tv==null?"":tv}"><p class="pres" id="pOut"></p>`}
   h+=`<p class="hint" id="pFuelLine">${esc(fuelLine(fuelRec(d.date,e.n)))}</p><button type="button" class="sec" id="pFuelGo">${esc(t("pFuelGo"))}</button>`}
- else if(s===EXC.length+1)h+=inp("pCru",t("pCru"),d.cru)+inp("pOre",t("pOre"),d.ore)+inp("pGr",t("pGr"),d.gr)+`<p class="pres" id="pOut"></p>`;
+ else if(s===EXC.length+1)h+=inp("pCru",t("pCru"),d.cru)+`<p class="plab">${esc(t("pOre"))}</p><p class="pres" id="pOreShow"><bdi dir="ltr">${esc(f1(typeof dayOreT==="function"?dayOreT(d.date):0,2))}</bdi> t</p>`+inp("pGr",t("pGr"),d.gr)+`<p class="pres" id="pOut"></p>`;
  else{const c=calc(d);h+=`<label class="plab" for="pNo">${esc(t("pNote"))}</label><textarea id="pNo" rows="3" spellcheck="true" autocorrect="on" autocapitalize="sentences">${esc(d.note||"")}</textarea>
   <p class="pres">${esc(t("pDate"))}: <b>${esc(d.date)}</b><br>${EXC.map(e=>`🚜 ${esc(excLab(e))}: ${f1(c["h"+e.n])} h · ⛏️ ${f1(c["g"+e.n])} h`).join("<br>")}<br>${esc(t("pCru"))}: ${f1(c.cru)}<br>${esc(t("pOre"))}: ${f1(c.ore,2)} · ${f1(c.gr)}%<br>${esc(t("pSb"))}: <b>${f1(c.sb,3)}</b></p>
   <p class="err" id="pErr"></p><button type="button" id="pSave">${esc(t("pSave"))}</button>`}
  if(s<N-1)h+=`<p class="err" id="pErr"></p><button type="button" id="pNx">${esc(t("pNext"))}</button>`;
- return h+`<button type="button" class="sec" id="pBk">${esc(t("pBack"))}</button></div>`}
+ return h+`</div>`}
 /* ---- EXCEL (.xlsx) built on the phone, offline: tiny OOXML writer + stored ZIP (no library, no CDN) ---- */
 const XL=(()=>{const CT=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}
  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
@@ -670,6 +965,7 @@ function xlsDay(d){const c=calc(d),R=[],N=(v,dd,s)=>{const n=rd(v,dd);return n==
  const f0=5,f1_=4+EXC.length;R.push([{v:t("pTotX"),s:"t"},Object.assign(N(c.te,1,"t"),{f:`SUM(B${f0}:B${f1_})`}),Object.assign(N(c.tt,2,"t"),{f:`SUM(C${f0}:C${f1_})`}),Object.assign(N(c.dig,1,"t"),{f:`SUM(D${f0}:D${f1_})`}),{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"}],[]);
  R.push([t("pMetric"),t("pVal"),t("pUnit")].map(v=>({v:v,s:"h"})));
  [[t("pCru"),c.cru,1,"h"],[t("pOre"),c.ore,2,"t"],[t("pGr"),c.gr,1,"Sb %"],[t("pSb"),c.sb,3,"t"]].forEach((r,i)=>{const s=i%2?"a":"b";R.push([{v:r[0],s:s},N(r[1],r[2],s),{v:r[3],s:s}])});
+ (typeof crushRows==="function"?crushRows(d.date):[]).forEach(line=>R.push([line]));
  R.push([],[{v:t("pNotesH"),s:"bold"}],[d.note||""],[],[{v:t("pSig")+" ______________________",s:"bold"}]);
  const [y,m,dd]=d.date.split("-");return {name:`TMC Production SD ${dd}${m}.xlsx`,blob:XL.book("SD "+dd+m,R,[34,18,34,14,14,22,14],C.REPORT_COLOR)}}
 function xlsMon(m){const [y,mm]=m.split("-");return xlsMonR(m+"-01",m+"-31",m,`TMC Production Daily Log ${MON3[+mm-1]} ${y}.xlsx`,"Daily Log "+MON3[+mm-1]+" "+y)}
@@ -686,7 +982,7 @@ function canXls(){const u=me();return !!u&&(!!u.admin||can("reports")||can("expo
 /* PRODUCTION REPORT in the standard Reports screen: one day = Single Day Form; a full month = Daily Log (month file); other ranges = Daily Log table for those dates */
 function lastDay(m){const [y,mm]=m.split("-");return ymd(new Date(+y,+mm,0))}
 function isMon(f,to){return f.slice(8)==="01"&&f.slice(0,7)===to.slice(0,7)&&to===lastDay(f.slice(0,7))}
-addReport({id:"prod",title:{en:"Production report",fr:"Rapport de production",ar:"تقرير الإنتاج"},cols:[],
+addReport({id:"prod",title:{en:"Production report",fr:"Rapport de production",ar:"تقرير الإنتاج",af:"Produksie-verslag"},cols:[],
  has:D=>D.f===D.to?!!days().find(x=>x.date===D.f):days().some(d=>d.date>=D.f&&d.date<=D.to),
  html:D=>{const per=`<p class="hint" id="rpPer">${esc(t("rpPeriod"))}: ${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</p>`;if(D.f===D.to){const d=days().find(x=>x.date===D.f);return per+(d?dayRep(d):`<p>${esc(t("rpNone"))}</p>`)}
   return per+(days().some(d=>d.date>=D.f&&d.date<=D.to)?monRepR(D.f,D.to,isMon(D.f,D.to)?D.f.slice(0,7):D.f+" → "+D.to):`<p>${esc(t("rpNone"))}</p>`)},
@@ -695,20 +991,20 @@ function sendXls(o){const f=typeof File==="function"?new File([o.blob],o.name,{t
  if(f&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:o.name}).catch(e=>{if(!e||e.name!=="AbortError")dlXls(o)});return Promise.resolve(dlXls(o))}
 function dlXls(o){const u=URL.createObjectURL(o.blob),a=document.createElement("a");a.href=u;a.download=o.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 window.TMC.xlsDay=xlsDay;window.TMC.xlsMon=xlsMon;window.TMC.XL=XL;window.TMC.sendXls=sendXls;window.TMC.canXls=canXls;
-function dayRep(d){const c=calc(d),n=(v,k)=>`<td class="nm">${v}</td>`,r=(a,v,un)=>`<tr><td>${esc(a)}</td><td class="nm">${v}</td><td>${un}</td></tr>`;let tm=0,anyT=0;EXC.forEach(e=>{const x=num(excVal(d,"t",e));if(x!=null){tm+=x;anyT=1}});
- return `<div class="prep"><h3>${esc(t("pTitleD"))}</h3><p>${esc(t("pDate"))}: <b>${esc(d.date)}</b> · ${esc(t("pBy"))}: <b>${esc(d.by||"")}</b></p><table class="rep rExc"><thead><tr><th>${esc(t("pExc"))}</th><th>${esc(t("pHrsH"))}</th><th>${esc(t("pTravM"))}</th><th>${esc(t("pDigH"))}</th><th>${esc(t("pIdn"))}</th><th>${esc(t("pModel"))}</th><th>${esc(t("pAtt"))}</th></tr></thead><tbody>
- ${EXC.map(e=>`<tr class="rE${e.n}"><td>${esc(excLab(e))}</td>${n(f1(c["h"+e.n]))}${n(f1(c["th"+e.n],2))}${n(f1(c["g"+e.n]))}<td>${esc(e.id)}</td><td>${esc(e.m)}</td><td>${esc(e.a)}</td></tr>`).join("")}</tbody><tfoot><tr class="tot"><td>${esc(t("pTotX"))}</td>${n(f1(c.te))}${n(anyT?f1(c.tt,2):"")}${n(f1(c.dig))}<td></td><td></td><td></td></tr></tfoot></table>
- <table class="rep rOth"><thead><tr><th>${esc(t("pMetric"))}</th><th>${esc(t("pVal"))}</th><th>${esc(t("pUnit"))}</th></tr></thead><tbody>${r(t("pCru"),f1(c.cru),"h")}${r(t("pOre"),f1(c.ore,2),"t")}${r(t("pGr"),f1(c.gr),"Sb %")}${r(t("pSb"),f1(c.sb,3),"t")}</tbody></table>
- <p><b>${esc(t("pNotesH"))}</b></p><p class="rnote">${esc(d.note||"")}</p><p class="sig">${esc(t("pSig"))} ______________________</p></div>`}
+function dayRep(d){const c=calc(d),n=(v,k)=>`<td class="nm"><bdi dir="ltr">${v}</bdi></td>`,r=(a,v,un)=>`<tr><td>${esc(a)}</td><td class="nm"><bdi dir="ltr">${v}</bdi></td><td>${un}</td></tr>`;let tm=0,anyT=0;EXC.forEach(e=>{const x=num(excVal(d,"t",e));if(x!=null){tm+=x;anyT=1}});
+ return `<div class="prep"><h3>${esc(t("pTitleD"))}</h3><p>${esc(t("pDate"))}: <b>${esc(d.date)}</b> · ${esc(t("pBy"))}: <b>${esc(d.by||"")}</b></p><div class="rScr"><table class="rep rExc"><thead><tr><th>${esc(t("pExc"))}</th><th>${esc(t("pHrsH"))}</th><th>${esc(t("pTravM"))}</th><th>${esc(t("pDigH"))}</th><th>${esc(t("pIdn"))}</th><th>${esc(t("pModel"))}</th><th>${esc(t("pAtt"))}</th></tr></thead><tbody>
+ ${EXC.map(e=>`<tr class="rE${e.n}"><td>${esc(excLab(e))}</td>${n(f1(c["h"+e.n]))}${n(f1(c["th"+e.n],2))}${n(f1(c["g"+e.n]))}<td>${esc(e.id)}</td><td>${esc(e.m)}</td><td>${esc(e.a)}</td></tr>`).join("")}</tbody><tfoot><tr class="tot"><td>${esc(t("pTotX"))}</td>${n(f1(c.te))}${n(anyT?f1(c.tt,2):"")}${n(f1(c.dig))}<td></td><td></td><td></td></tr></tfoot></table></div>
+ <div class="rScr"><table class="rep rOth"><thead><tr><th>${esc(t("pMetric"))}</th><th>${esc(t("pVal"))}</th><th>${esc(t("pUnit"))}</th></tr></thead><tbody>${r(t("pCru"),f1(c.cru),"h")}${r(t("pOre"),f1(c.ore,2),"t")}${r(t("pGr"),f1(c.gr),"Sb %")}${r(t("pSb"),f1(c.sb,3),"t")}</tbody></table></div>
+ ${(typeof crushLines==="function"?crushLines(d.date):"")}<p><b>${esc(t("pNotesH"))}</b></p><p class="rnote">${esc(d.note||"")}</p><p class="sig">${esc(t("pSig"))} ______________________</p></div>`}
 function monRep(m){return monRepR(m+"-01",m+"-31",m)}
 function monRepR(f,to,lab){const ds=days().filter(d=>d.date>=f&&d.date<=to),S={};let w=0;
  const k=["h1","h2","h3","te","th1","th2","th3","tt","dig","cru","ore","sb"];k.forEach(x=>S[x]=0);
  const rows=ds.map(d=>{const c=calc(d);k.forEach(x=>S[x]+=c[x]||0);if(c.ore!=null&&c.gr!=null)w+=c.ore;
-  return `<tr><td>${esc(d.date)}</td>${["h1","h2","h3","te"].map(x=>`<td class="nm">${f1(c[x])}</td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm">${f1(c[x],2)}</td>`).join("")}<td class="nm">${f1(c.dig)}</td><td class="nm">${f1(c.cru)}</td><td class="nm">${f1(c.ore,2)}</td><td class="nm">${f1(c.gr)}</td><td class="nm">${f1(c.sb,3)}</td><td>${esc(d.note||"")}</td></tr>`}).join("");
+  return `<tr><td dir="ltr"><bdi dir="ltr">${esc(d.date)}</bdi></td>${["h1","h2","h3","te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x])}</bdi></td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(c.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.gr)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.sb,3)}</bdi></td><td>${esc(d.note||"")}</td></tr>`}).join("");
  const wg=w?S.sb/w*100:null;
  return `<div class="prep wide"><h3>${esc(t("pTitleM"))} · ${esc(lab)}</h3><div class="scr"><table class="rep rMon"><thead><tr><th>${esc(t("pDate"))}</th>${EXC.map(e=>`<th>${esc(excLab(e))} (h) ${e.id}</th>`).join("")}<th>${esc(t("pTotE"))}</th>${EXC.map(e=>`<th>${esc(t("pTravH"))} ${esc(excLab(e))}</th>`).join("")}<th>${esc(t("pTotT"))}</th><th>${esc(t("pDig"))}</th><th>${esc(t("pCru"))}</th><th>${esc(t("pOre"))}</th><th>${esc(t("pGr"))}</th><th>${esc(t("pSb"))}</th><th>${esc(t("pRem"))}</th></tr></thead><tbody>${rows}</tbody><tfoot>
- <tr class="tot"><td>${esc(t("pTot"))}</td>${["h1","h2","h3","te"].map(x=>`<td class="nm">${f1(S[x])}</td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm">${f1(S[x],2)}</td>`).join("")}<td class="nm">${f1(S.dig)}</td><td class="nm">${f1(S.cru)}</td><td class="nm">${f1(S.ore,2)}</td><td class="nm">${f1(wg)}</td><td class="nm">${f1(S.sb,3)}</td><td></td></tr></tfoot></table></div></div>`}
-function workHTML(u){const tools=[can("reports")?`<button type="button" class="sec" id="exRep">${esc(t("repT"))}</button>`:"",can("export")?`<button type="button" class="sec" id="exExp">${esc(t("expT"))}</button>`:""].join("");const notes=all("x").sort((a,b)=>String(b.at).localeCompare(String(a.at)));const back=`<button type="button" class="sec" id="pBk">${esc(t("pBack"))}</button>`;
+ <tr class="tot"><td>${esc(t("pTot"))}</td>${["h1","h2","h3","te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x])}</bdi></td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(S.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(wg)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.sb,3)}</bdi></td><td></td></tr></tfoot></table></div></div>`}
+function workHTML(u){const tools=[can("reports")?`<button type="button" class="sec" id="exRep">${esc(t("repT"))}</button>`:"",can("export")?`<button type="button" class="sec" id="exExp">${esc(t("expT"))}</button>`:""].join("");const notes=all("x").sort((a,b)=>String(b.at).localeCompare(String(a.at)));const back="";
  if(PV.v==="new")return stepHTML(u);
  if(PV.v==="days"){const ds=days().reverse();return `<div class="box"><h3>${esc(t("pDays"))}</h3>${ds.length?ds.map(d=>{const c=calc(d);return `<div class="urow"><span class="n">${esc(d.date)}</span><span class="hint">⛏️ ${f1(c.dig)} h · ${f1(c.ore,2)} t</span>${u.admin?`<button type="button" class="sec pRepB" data-d="${esc(d.date)}">${esc(t("pRep"))}</button>`:""}${fixBtn("d",d.id,"r1")}${fixBtn("d",d.id,"r2")}${fixBtn("d",d.id,"r3")}${fixBtn("d",d.id,"note")}${fixBtn("d",d.id,"ore")}${fixBtn("d",d.id,"gr")}${fixedNote(d)}</div>`}).join(""):`<p class="hint">${esc(t("pNone"))}</p>`}${back}</div>`}
  if(PV.v==="day"){const d=days().find(x=>x.date===PV.day);return `<div class="box">${d?dayRep(d):""}${canXls()?`<button type="button" class="xlsB" id="pXls">${esc(t("pXls"))}</button>`:""}<button type="button" id="pPr">${esc(t("pPrint"))}</button>${back}</div>`}
@@ -735,14 +1031,70 @@ function bindWork(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const go=
   document.querySelectorAll(".box input,.box textarea").forEach(i=>i.oninput=show);show();
   if(e){on("pFuelGo",()=>fuelAsk(e));fuelAsk(e)}
   const bad=()=>{if(s===0&&days().some(x=>x.date===d.date))return t("pDone");if(e){const p=num(excVal(d,"p",e)),r=num(excVal(d,"r",e));if(p!=null&&r!=null&&r<p)return t("pBad")}return ""};
+  window.TMC.prodKeep=keep;
   on("pNx",()=>{keep();const b=bad();if(b){$("pErr").textContent=b;return}PV.step++;render()});
   on("pBk",()=>{keep();if(PV.step>0){PV.step--;render()}else go("menu")});
   on("pSave",()=>{keep();if(days().some(x=>x.date===d.date)){$("pErr").textContent=t("pDone");return}const at=new Date().toISOString(),rec=excNorm(Object.assign({},d,{id:d.date,by:u.name,at:at}));EXC.forEach(e=>{const fr=fuelR(d.date,e.n),pv=prevRead(e.n,d.date);if(fr!=null){excSet(rec,"r",e,String(fr));excSet(rec,"p",e,pv==null?"":String(pv));excSet(rec,"s",e,"fuel")}else if(!u.admin){excSet(rec,"r",e,"");excSet(rec,"p",e,"");excSet(rec,"s",e,"")}else excSet(rec,"s",e,excVal(rec,"r",e)?"admin":"")});if(put("d",d.date,rec)!==false){localStorage.removeItem(P+"nd");PV.v="days";render()}});
  }else on("pBk",()=>go("menu"));
  bindFix();
 }
+/* v1.12.0 PDF on the phone (no server, works offline): the shown report is drawn page by page on a canvas
+   (the phone draws EN/FR/AF and Arabic right-to-left itself), each page becomes a JPEG inside a small PDF file. */
+const PDF=(()=>{
+ const FONT='system-ui,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic",Arial,sans-serif';
+ const txt=n=>String(n.innerText||n.textContent||"").replace(/\s+/g," ").trim();
+ function blocks(el){const out=[];el.querySelectorAll(".repH,h3,p,table").forEach(n=>{if(n.tagName!=="TABLE"&&n.closest("table"))return;
+   if(n.tagName==="TABLE"){const rows=[];n.querySelectorAll("tr").forEach(tr=>{const sec=tr.parentNode.tagName;rows.push({h:sec==="THEAD",f:sec==="TFOOT",c:[...tr.children].map(c=>({t:txt(c),n:c.classList.contains("nm"),span:+c.colSpan||1}))})});if(rows.length)out.push({tb:rows})}
+   else{const s=txt(n);if(s)out.push({tx:s,big:n.classList.contains("repH")||n.tagName==="H3",h1:n.classList.contains("repH")})}});return out}
+ function pages(bl,rtl){const wide=bl.some(b=>b.tb&&b.tb.some(r=>r.c.reduce((a,c)=>a+c.span,0)>8)),W=wide?1754:1240,H=wide?1240:1754,M=64,CW=W-2*M,rc=C.REPORT_COLOR||"#1B7F3B",out=[];let cv,cx,y;
+  const np=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,W,H);try{cx.direction=rtl?"rtl":"ltr"}catch(e){}cx.textBaseline="top";out.push(cv);y=M;
+    cx.font="16px "+FONT;cx.fillStyle="#64748b";cx.textAlign=rtl?"left":"right";cx.fillText(C.SHORT+" · "+out.length,rtl?M:W-M,H-M+24)};
+  const wrap=(s,w)=>{let s2=String(s);while(/(\d) (\d{3})\b/.test(s2))s2=s2.replace(/(\d) (\d{3})\b/g,"$1\u00a0$2");const L=[];let cur="";s2.split(" ").forEach(wd=>{const x=cur?cur+" "+wd:wd;if(!cur||cx.measureText(x).width<=w)cur=x;else{L.push(cur);cur=wd}});L.push(cur);return L};
+  np();
+  bl.forEach(b=>{
+   if(b.tx){const fs=b.h1?36:b.big?28:22;cx.font=(b.big?"bold ":"")+fs+"px "+FONT;const L=wrap(b.tx,CW-(b.h1?32:0)),h=L.length*fs*1.3+(b.h1?24:6);if(y+h>H-M)np();
+     if(b.h1){cx.fillStyle=rc;cx.fillRect(M,y,CW,h)}cx.fillStyle=b.h1?"#fff":b.big?rc:"#334155";cx.textAlign=rtl?"right":"left";
+     L.forEach((l,k)=>cx.fillText(l,rtl?W-M-(b.h1?16:0):M+(b.h1?16:0),y+(b.h1?12:0)+k*fs*1.3));y+=h+10;return}
+   const rows=b.tb,n=Math.max(...rows.map(r=>r.c.reduce((a,c)=>a+c.span,0))),fs=n>8?17:22;cx.font=fs+"px "+FONT;
+   const want=Array(n).fill(48);rows.forEach(r=>{let i=0;r.c.forEach(c=>{if(c.span===1)want[i]=Math.max(want[i],Math.min(cx.measureText(c.t).width+20,CW*0.42));i+=c.span})});
+   const sum=want.reduce((a,v)=>a+v,0),cw=want.map(v=>v*CW/sum),head=rows.filter(r=>r.h);
+   const draw=(r,ri,again)=>{cx.font=(r.h||r.f?"bold ":"")+fs+"px "+FONT;let i=0;
+     const cells=r.c.map(c=>{const w=cw.slice(i,i+c.span).reduce((a,v)=>a+v,0),x0=cw.slice(0,i).reduce((a,v)=>a+v,0);i+=c.span;return {c:c,w:w,x0:x0,L:wrap(c.t,w-14)}});
+     const h=Math.max(...cells.map(o=>o.L.length))*fs*1.25+16;
+     if(y+h>H-M&&!again){np();if(!r.h)head.forEach(hr=>draw(hr,-1,true))}
+     cx.fillStyle=r.h?rc:r.f?"#CDE3D4":(ri%2?"#E8F3EC":"#fff");cx.fillRect(M,y,CW,h);cx.strokeStyle="#b7cfbf";cx.lineWidth=1;
+     cells.forEach(o=>{const xl=rtl?W-M-o.x0-o.w:M+o.x0;cx.strokeRect(xl,y,o.w,h);cx.fillStyle=r.h?"#fff":r.f?"#14532d":"#0f172a";
+       const right=o.c.n?!rtl:rtl;cx.textAlign=right?"right":"left";o.L.forEach((l,k)=>cx.fillText(l,right?xl+o.w-7:xl+7,y+8+k*fs*1.25))});y+=h};
+   rows.forEach((r,ri)=>draw(r,ri,false));y+=18});
+  return {cvs:out,wide:wide}}
+ function bytes(d){const b=atob(d.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ function file(cvs,wide){const E=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const b=typeof x==="string"?E.encode(x):x;parts.push(b);len+=b.length};
+  const W=wide?842:595,H=wide?595:842,n=cvs.length,obj=(k,body)=>{offs[k]=len;push(k+" 0 obj\n");[].concat(body).forEach(push);push("\nendobj\n")};
+  push("%PDF-1.4\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Count ${n} /Kids [${cvs.map((_,i)=>(3+3*i)+" 0 R").join(" ")}] >>`);
+  cvs.forEach((cv,i)=>{const p=3+3*i,j=bytes(cv.toDataURL("image/jpeg",0.82)),cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+   obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`);
+   obj(p+1,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+   obj(p+2,[`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`,j,"\nendstream"])});
+  const tot=3+3*n,xo=len;let x=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  push(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"})}
+ function of(el,name){const P=pages(blocks(el),lang==="ar");return {name:name,blob:file(P.cvs,P.wide),pages:P.cvs.length}}
+ return {of:of,blocks:blocks}})();
+window.TMC.PDF=PDF;
+/* Reports: PDF, WhatsApp and Email. WhatsApp/Email open the phone's share sheet WITH the files (PDF + Excel) attached;
+   the person picks WhatsApp or the Email app there. No server email. If the phone can't share files, the files are saved
+   to the phone and a short message says to attach them. */
+function repFiles(def,D){let x=null,p=null;try{x=def.xlsx?def.xlsx(D):repXlsx(def,D)}catch(e){}
+  const base=(x&&x.name?x.name.replace(/\.xlsx$/,""):(C.SHORT+" "+tx(def.title)+" "+D.f+(D.f===D.to?"":" to "+D.to)).replace(/[\\\/:*?"<>|]/g," "));
+  try{const o=$("rpOut");if(o)p=PDF.of(o,base+".pdf")}catch(e){}return {x:x,p:p,base:base}}
+function fileOf(o){try{return new File([o.blob],o.name,{type:o.blob.type})}catch(e){return null}}
+function shareRep(how,def,D){const F=repFiles(def,D),list=[F.p,F.x].filter(Boolean);if(!list.length){alert(t("rpPdfF"));return Promise.resolve()}
+  const fs=list.map(fileOf),title=F.base,text=how==="mail"?t("rpMailTx").replace("%n",title):title;window.TMC.lastShare={how:how,names:list.map(o=>o.name)};
+  if(fs.every(Boolean)&&navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))return navigator.share({files:fs,title:title,text:text}).catch(e=>{if(!e||e.name!=="AbortError"){list.forEach(dlXls);toast(t("rpShDl"))}});
+  list.forEach(dlXls);toast(t("rpShDl"));return Promise.resolve()}
+window.TMC.shareRep=shareRep;window.TMC.repFiles=repFiles;
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
+  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
   if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
   return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
@@ -754,44 +1106,85 @@ function permTicks(u){
 let openU=null; // Admin users list: which person is open (list form like Purchases)
 function usersHTML(me_){
   const U=users(),lab={pending:t("pend"),active:t("act"),rejected:t("rej"),blocked:t("blk")};
-  const sum=u=>u.admin?"⭐ "+t("admin"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
+  const sum=u=>u.admin?(isMain(u)?"🛡️ ":"")+"⭐ "+t("admin"):isDep(u)?"🎖️ "+t("depT"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
   const ico={pending:"⏳",active:"🟢",rejected:"⛔",blocked:"🚫"};
   const row=u=>{const o=openU===u.id||u.status==="pending";return `<div class="urow ulr" data-uid="${esc(u.id)}" style="display:block;padding:0;border:0"><button type="button" class="uli" data-open="${esc(u.id)}"><span class="ui">${ico[u.status]||"👤"}</span><span class="ut"><span class="n">${esc(u.name)}</span> <span class="st ${esc(u.status)}">${esc(lab[u.status]||u.status)}</span><small>${esc(sum(u))}</small></span><span class="ch">${o?"⌄":"›"}</span></button>${o?`<div class="uopen"><div class="acts">
-   ${u.status==="pending"?`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button><button type="button" class="sm red" data-ua="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`:""}
-   ${u.status==="active"&&u.id!==me_.id?`<button type="button" class="sm red" data-ua="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
-   ${(u.status==="blocked"||u.status==="rejected")?`<button type="button" class="sm sec" data-ua="unblock" data-id="${esc(u.id)}">${esc(t("unblock"))}</button>`:""}
-   ${u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}</div>${permTicks(u)}</div>`:""}</div>`};
+   ${u.status==="pending"?`${isDep(me_)&&NK(u.name)===ADMIN_KEY?"":`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button><button type="button" class="sm red" data-ua="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`}`:""}
+   ${me_.admin&&u.status==="active"&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm red" data-ua="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
+   ${me_.admin&&(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm sec" data-ua="unblock" data-id="${esc(u.id)}">${esc(t("unblock"))}</button>`:""}
+   ${me_.admin&&u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}${depCtl(u,me_)}</div>${me_.admin&&!isDep(u)?permTicks(u):""}</div>`:""}</div>`};
   const pend=U.filter(u=>u.status==="pending"),rest=U.filter(u=>u.status!=="pending").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   return `<div class="box"><h3>⏳ ${esc(t("pend"))}</h3>${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box"><h3>👥 ${esc(t("users"))}</h3>${rest.map(row).join("")}</div>`;
 }
 function bindUsers(){
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.open?null:b.dataset.open;render()});
   document.querySelectorAll("[data-ua]").forEach(b=>b.onclick=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;const mm=me();if(!mm||!(mm.admin||(isDep(mm)&&(a==="approve"||a==="reject")&&u.status==="pending"&&!u.admin&&NK(u.name)!==ADMIN_KEY)))return toast(t("depNo"));
     if(a==="approve"||a==="unblock")u.status="active";if(a==="reject")u.status="rejected";if(a==="block")u.status="blocked";
     if(a==="reset"){delete u.pinH;delete u.salt;delete u.hasPin;u.pinReset=Date.now()}
     if(a==="approve"&&!Array.isArray(u.perms))u.perms=(C.PERM_DEFAULT||[]).slice();
     put("u",u.id,u);render()});
   document.querySelectorAll("input[data-pp]").forEach(b=>b.onchange=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin)return;
-    const s=new Set(permsOf(u));if(b.checked)s.add(b.dataset.pp);else s.delete(b.dataset.pp);
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin||!me()||!me().admin)return;
+    const s=new Set(permsOf(u));if(b.checked)s.add(b.dataset.pp);else s.delete(b.dataset.pp);if(s.has("geology"))s.add("view");
     u.perms=(C.PERMS||[]).map(p=>p.id).filter(id=>s.has(id));put("u",u.id,u);render()});
+  document.querySelectorAll("[data-dep]").forEach(b=>b.onclick=()=>{setDeputy(b.dataset.dep,b.dataset.on==="1");render()});
 }
-function settingsHTML(u){
+/* ==== SHARE APP + Sync screens (base VER 16 Share sample, Johan 28 Nov 2026) — Production v1.12.0.
+   appShareUrl uses the phone's own location (never C.SHARE_URL, never the team code).
+   On the live site that is https://johankirsten82.github.io/tmc-production/ (start_url ./?tmcapp=tmcprod). ==== */
+let shareQr=0,syncScr=0;
+function appShareUrl(){try{return new URL("./",location.href).href}catch(e){return String(location.href||"").split("#")[0]}}
+function shareText(){return t("shareMsg")+" "+appShareUrl()}
+function shareCopy(text){try{navigator.clipboard.writeText(text).then(()=>toast(t("copied")))}catch(e){toast(text)}}
+function shareSheet(url,text){
+  if(navigator.share)return navigator.share({title:C.NAME,text:t("shareMsg"),url:url}).catch(e=>{if(!e||e.name!=="AbortError")shareCopy(text)});
+  shareCopy(text);
+}
+function shareViaWhatsApp(){
+  const url=appShareUrl(),text=shareText(),wa="whatsapp://send?text="+encodeURIComponent(text);
+  window.TMC._lastShare={type:"whatsapp",href:wa,url:url,text:text};
+  if(typeof window.TMC._waOpen==="function"){if(window.TMC._waOpen(wa,text,url))return;shareSheet(url,text);return}
+  let left=false;
+  const mark=()=>{if(document.hidden)left=true};
+  document.addEventListener("visibilitychange",mark);
+  try{const a=document.createElement("a");a.href=wa;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(!left&&!document.hidden)shareSheet(url,text)},900);
+}
+function shareQrHTML(){
+  const url=appShareUrl();
+  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button></div>`;
+}
+function drawShareQr(){
+  const cv=$("shareQrCv"),url=appShareUrl(),out=$("shareQrUrl");
+  if(out)out.querySelector("b")&& (out.querySelector("b").textContent=url);
+  if(!cv)return;
+  if(window.TMCQR&&typeof TMCQR.draw==="function"){TMCQR.draw(cv,url);return}
+  cv.style.display="none";
+}
+function openShareQr(){shareQr=1;syncScr=0;render();scrollTo(0,0)}
+function openSyncScr(){syncScr=1;shareQr=0;render();scrollTo(0,0)}
+function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
+  return `<div class="box" id="syncScrBox"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleString()):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
+  ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-nodirty name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
+  <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-nodirty name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
+  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>`;
+}
+window.TMC.appShareUrl=appShareUrl;window.TMC.shareViaWhatsApp=shareViaWhatsApp;window.TMC.openShareQr=openShareQr;window.TMC.openSyncScr=openSyncScr;
+/* ==== SHARE APP END ==== */
+function settingsHTML(u){
   return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
-  <div class="box"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleString()):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
-  ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
-  <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
-  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>
-  <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box"><button type="button" class="sec" id="hShare">📤 ${esc(t("share"))}</button>${insHTML()}<button type="button" class="red" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
+  <div class="box"><h3>ℹ️ ${esc(t("ver"))} <bdi dir="ltr" id="sVer">${esc(verLabel())}</bdi></h3>${u.admin?`<button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p>`:""}</div>
+  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
+  <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
 function bindMain(u){
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shareQr=0;syncScr=0;if(tab==="stock"&&window.TMC&&TMC.BG)TMC.BG.v="menu";render()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hShare",shareModal);
+  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();
   on("sSave",()=>{L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
@@ -847,7 +1240,7 @@ function onData(){const u=me();if(flow&&flow.s==="wait"&&!u){/* stay */}if(!u&&L
 
 /* ---------------- Auto-update (service worker) ---------------- */
 let reg=null,updReady=false;
-function paintUpd(){const w=$("updW");if(!w)return;w.style.display=updReady?"block":"none";if(updReady){w.innerHTML=`${esc(t("updT"))}<button type="button" id="updB">${esc(t("updB"))}</button>`;$("updB").onclick=applyUpdate}}
+function paintUpd(){const w=$("updW");if(!w)return;w.style.display=(updReady&&me()&&!isDep(me()))?"block":"none";if(updReady){w.innerHTML=`${esc(t("updT"))}<button type="button" id="updB">${esc(t("updB"))}</button>`;$("updB").onclick=applyUpdate}}
 function applyUpdate(){if(reg&&reg.waiting)reg.waiting.postMessage("skip");else location.reload()}
 function checkUpdate(manual){if(!reg)return;reg.update().then(()=>{if(manual){const m=$("uMsg");if(m)m.textContent=reg.waiting||reg.installing?t("updT"):t("updNone")}}).catch(()=>{})}
 window.TMC.checkUpdate=checkUpdate;
@@ -872,9 +1265,14 @@ const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 function insHTML(){if(standalone())return "";if(bip)return `<button type="button" class="insB">${esc(t("insBtn"))}</button>`;if(isIos())return `<div class="insH">${esc(t("insIos"))}</div>`;return ""}
 function bindIns(){document.querySelectorAll(".insB").forEach(b=>b.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;render()})}
 
+/* VER 15 (Base): small plain message at the bottom, always above the bottom menu, never covers it */
+function toast(m){let w=$("tmcToast");if(!w){w=document.createElement("div");w.id="tmcToast";w.setAttribute("role","status");w.style.cssText="background:#7c2d12;color:#fff;padding:14px 16px;border-radius:12px;font-size:17px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center";document.body.appendChild(w)}w.textContent=m;w.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>{w.style.display="none"},7000)}
+window.TMC.toast=toast;
+if(navigator.webdriver)window.TMC.popupTest={share:()=>shareModal(),toast:m=>toast(m),
+  bar:(cls,html)=>{let w=$(cls==="bkBar"?"bkBar":"drNoteBar");if(w)w.remove();w=document.createElement("div");w.id=cls==="bkBar"?"bkBar":"drNoteBar";w.className=cls;w.innerHTML=html;document.body.appendChild(w);return w}};
 /* ---------------- Share app + QR ---------------- */
 function shareModal(){
-  const url=C.SHARE_URL||new URL("./",location.href).href;
+  const url=appShareUrl();
   const m=document.createElement("div");m.className="modal";
   m.innerHTML=`<div class="card"><h2>📤 ${esc(t("share"))}</h2>${C.SHARE_URL?`<img class="qr" src="icons/qr.png" alt="QR">`:""}<p class="hint">${esc(t("shareH"))}</p><p style="word-break:break-all"><b>${esc(url)}</b></p>
   ${navigator.share?`<button type="button" id="shS">${esc(t("shareB"))}</button>`:""}<button type="button" class="sec" id="shC">${esc(t("copy"))}</button><button type="button" class="sec" id="shX">${esc(t("close"))}</button></div>`;
@@ -883,6 +1281,93 @@ function shareModal(){
   if($("shS"))$("shS").onclick=()=>navigator.share({title:C.NAME,url:url}).catch(()=>{});
   $("shC").onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>{$("shC").textContent=t("copied")})}catch(e){}};
 }
+
+/* VER 10 BACK: a big "← Back" bar at the TOP of every screen except Home (staff-friendly).
+   Copied from tmc-base/index.html (VER 10 BACK block). Order: 1) one level up inside the screen
+   (report → report list, app hooks), 2) the previous screen, 3) Home. A half-filled form asks
+   "Leave without saving?" Yes / No first. Bottom tabs are unchanged. Apps extend window.TMC.nav. */
+Object.assign(T.en,{navBack:"← Back",navLeave:"Leave without saving?",navYes:"Yes",navNo:"No"});
+Object.assign(T.fr,{navBack:"← Retour",navLeave:"Quitter sans enregistrer ?",navYes:"Oui",navNo:"Non"});
+if(T.ar)Object.assign(T.ar,{navBack:"← رجوع",navLeave:"خروج بدون حفظ؟",navYes:"نعم",navNo:"لا"});
+if(T.af)Object.assign(T.af,{navBack:"← Terug",navLeave:"Gaan weg sonder om te stoor?",navYes:"Ja",navNo:"Nee"});
+let formDirty=0;document.addEventListener("input",e=>{const el=e.target;if(el&&el.closest&&el.closest("#app")&&!el.dataset.nodirty&&el.id!=="langSel"&&el.id!=="hLang"&&el.id!=="bgDay"&&el.id!=="pMon"&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))formDirty=1},true);
+window.TMC.formDirty=()=>formDirty;
+const NAV={st:[],last:"",up:0,skip:0,pass:0,sticky:0,saved:0,keys:[],sets:[],ups:[],sel:[],dirty:[],clear:[]};
+NAV.ups.push(()=>{if(tab==="reports"&&typeof rp!=="undefined"&&rp.id&&REPORTS.length>1){rp.id=null;return true}return false});
+function navKey(){let o={t:tab};NAV.keys.forEach(f=>{o=f(o)||o});return JSON.stringify(o)}
+function navTyped(){return [...document.querySelectorAll("#view input,#view textarea")].some(el=>{const ty=(el.type||"").toLowerCase();if(el.disabled||el.readOnly||/^(button|submit|reset|hidden|checkbox|radio|range|color)$/.test(ty))return false;if(el.dataset.nodirty)return false;if(ty==="file")return !!(el.files&&el.files.length);const v=(el.value||"").trim();if(!v)return false;return /^(date|time|datetime-local|month|week)$/.test(ty)?el.value!==el.defaultValue:true})}
+function navDirty(){if(tab==="work"&&typeof PV!=="undefined"&&PV.v==="new"&&PV.step>0)return false;return NAV.dirty.some(f=>{try{return !!f()}catch(e){return false}})||((!!formDirty||!!NAV.sticky)&&navTyped())}
+function navGoBack(){
+  if(NAV.ups.some(f=>{try{return f()}catch(e){return false}})){NAV.skip=1;render();scrollTo(0,0);return}
+  const cur=NAV.last;for(;;){let k=null;while(NAV.st.length){k=NAV.st.pop();if(k!==NAV.last&&k!==cur)break;k=null}
+  const o=k?JSON.parse(k):{t:"home"};tab=o.t;NAV.sets.forEach(f=>f(o));NAV.skip=1;render();if(!k||NAV.last!==cur)break}scrollTo(0,0);
+}
+function navAsk(yes){
+  const m=document.createElement("div");m.className="modal navAsk";m.id="navAsk";
+  m.innerHTML=`<div class="card"><h2>${esc(t("navLeave"))}</h2><button type="button" class="red" id="navYes">${esc(t("navYes"))}</button><button type="button" class="sec" id="navNo">${esc(t("navNo"))}</button></div>`;
+  document.body.appendChild(m);$("navNo").onclick=()=>m.remove();$("navYes").onclick=()=>{m.remove();yes()};
+}
+function navClear(){const u=me();if(u)document.querySelectorAll("#view [data-draft]").forEach(el=>L.del(dKey(u,el.dataset.draft)));NAV.clear.forEach(f=>{try{f()}catch(e){}});formDirty=0;NAV.sticky=0}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".navBack");if(!b)return;if(NAV.pass||!navDirty()){NAV.up=1;return}
+  e.preventDefault();e.stopImmediatePropagation();navAsk(()=>{navClear();NAV.pass=1;try{b.click()}finally{NAV.pass=0}})},true);
+function navAfter(){
+  const V=$("view");if(!V||!me())return;
+  const k=navKey();
+  if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
+  NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
+  if(tab==="home"){NAV.st=[];return}
+  V.insertAdjacentHTML("afterbegin",`<button type="button" class="navBack" id="navBack">${esc(t("navBack"))}</button>`);$("navBack").onclick=navGoBack;
+}
+/* typing stays "unsaved" across redraws of the SAME screen until a save or a screen change */
+{const r0=render;render=function(){const was=formDirty,k0=NAV.last;formDirty=0;r0.apply(this,arguments);navAfter();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
+{const p0=put;put=function(){NAV.sticky=0;NAV.saved=1;return p0.apply(this,arguments)}}
+{const m0=remove;remove=function(){NAV.sticky=0;NAV.saved=1;return m0.apply(this,arguments)}}
+/* VER 12 SAVE-CLOSE (Johan, 5 Nov 2026): after a SUCCESSFUL Save, close the form and
+   return to the previous screen (same as the grey ← Back). Failures stay on the form.
+   Apps: after put(...)!==false call TMC.afterSave(true) instead of render(); on
+   validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
+function afterSave(ok){if(ok===false)return false;navClear();NAV.saved=1;navGoBack();return true}
+window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
+/* Production hooks: one step back inside Stock, Work (new-day steps, days, reports), Users, Reports, Settings */
+NAV.keys.push(o=>{
+  if(tab==="stock"&&window.TMC&&TMC.BG){o.sv=TMC.BG.v;o.sd=TMC.BG.day;o.cv=TMC.BG.cv;o.bag=TMC.BG.bag}
+  if(tab==="work"&&typeof PV!=="undefined"){o.pv=PV.v;o.ps=PV.step;o.pd=PV.day;o.pm=PV.mon}
+  if(tab==="users"&&typeof openU!=="undefined")o.ou=openU;
+  if(tab==="reports"&&typeof rp!=="undefined")o.rid=rp.id;
+  return o;
+});
+NAV.sets.push(o=>{
+  if(window.TMC&&TMC.BG){if(o.sv)TMC.BG.v=o.sv;if("sd"in o)TMC.BG.day=o.sd;if("cv"in o)TMC.BG.cv=o.cv;if("bag"in o)TMC.BG.bag=o.bag}
+  if(typeof PV!=="undefined"){if(o.pv)PV.v=o.pv;if("ps"in o)PV.step=o.ps;if("pd"in o)PV.day=o.pd;if("pm"in o)PV.mon=o.pm}
+  if(typeof openU!=="undefined"&&"ou"in o)openU=o.ou;
+  if(typeof rp!=="undefined"&&"rid"in o)rp.id=o.rid;
+});
+NAV.ups.unshift(()=>{
+  if(typeof shareQr!=="undefined"&&shareQr){shareQr=0;return true}
+  if(typeof syncScr!=="undefined"&&syncScr){syncScr=0;return true}
+  if(tab==="stock"&&window.TMC&&TMC.BG){
+    const up={ore:"menu",mc:"menu",geo:"menu",bucket:"ore",crush:"ore",conv:"mc",all:"mc",bagadd:"conv",sb:"geo"};
+    const p=up[TMC.BG.v];
+    if(!p){TMC.BG.v="menu";tab="home";return true}
+    TMC.BG.v=p;return true;
+  }
+  if(tab==="work"&&typeof PV!=="undefined"){
+    if(typeof window.TMC.prodKeep==="function")try{TMC.prodKeep()}catch(e){}
+    if(PV.v==="new"&&PV.step>0){PV.step--;return true}
+    if(PV.v==="day"){PV.v="days";return true}
+    if(PV.v&&PV.v!=="menu"){PV.v="menu";return true}
+    tab="home";return true;
+  }
+  if(tab==="users"&&typeof openU!=="undefined"&&openU){openU=null;return true}
+  if(tab==="reports")return false;
+  if(tab==="settings"||tab==="can"){tab="home";return true}
+  return false;
+});
+/* VER 10 BACK END + VER 12 SAVE-CLOSE */
+
+NAV.ups.push(()=>{if(typeof shareQr!=="undefined"&&shareQr){shareQr=0;return true}if(typeof syncScr!=="undefined"&&syncScr){syncScr=0;return true}return false});
+NAV.keys.push(o=>{if(typeof shareQr!=="undefined"&&shareQr)o.qr=1;if(typeof syncScr!=="undefined"&&syncScr)o.sy=1;return o});
+NAV.sets.push(o=>{if(typeof shareQr!=="undefined")shareQr=o.qr?1:0;if(typeof syncScr!=="undefined")syncScr=o.sy?1:0});
 
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
