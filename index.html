@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.12.0",
+  "VERSION": "1.13.0",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -1328,6 +1328,101 @@ function navAfter(){
    validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
 function afterSave(ok){if(ok===false)return false;navClear();NAV.saved=1;navGoBack();return true}
 window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
+/* ==== FORM DRAFTS (Johan 28 Nov 2026 · base VER 16 / TB-17 — same standard as live Fuel, Money, Service) ====
+   A half-done form is kept on this phone for the signed-in user and reopens where it was left (also after the app
+   was closed), so nobody starts a new one each time. A successful Save (or Delete) clears it. Back, the bottom tabs
+   and closing the app KEEP it (no "Leave without saving?"). "Unfinished entries" on Home lists every kept draft with
+   Continue / Discard. Keys: APP_ID_form_<user>_<formId> — local only, never synced, never shared with other apps or users.
+   Drafts older than 14 days are dropped. Apps register their forms in FDR.forms (see below). */
+function formDraftKey(formId,u){u=u||me();return u?"form_"+NK(u.name)+"_"+formId:null}
+function formDraftGet(formId,u){const k=formDraftKey(formId,u);return k?L.j(k,null):null}
+function formDraftSet(formId,data,u){const k=formDraftKey(formId,u);if(!k)return false;if(data&&typeof data==="object"){try{L.sj(k,data)}catch(e){return false}}else L.del(k);return true}
+function formDraftClear(formId,u){const k=formDraftKey(formId,u);if(k)L.del(k)}
+function formDraftCollect(formId,root){const d=Object.assign({},formDraftGet(formId)||{});(root||document).querySelectorAll("[data-f]").forEach(el=>{if(el.type==="checkbox")d[el.dataset.f]=!!el.checked;else d[el.dataset.f]=el.value});return d}
+function formDraftBind(formId,root){root=root||document.querySelector("[data-form='"+formId+"']")||document;const d=formDraftGet(formId);
+  if(d)root.querySelectorAll("[data-f]").forEach(el=>{const v=d[el.dataset.f];if(v==null)return;if(el.type==="checkbox")el.checked=!!v;else if(!el.value)el.value=v});
+  const save=()=>formDraftSet(formId,formDraftCollect(formId,root));root.querySelectorAll("[data-f]").forEach(el=>{el.addEventListener("input",save);el.addEventListener("change",save)});return d}
+function confirmReading(formId,field){const root=document.querySelector("[data-form='"+formId+"']");const d=formDraftCollect(formId,root||document);if(field&&root){const el=root.querySelector("[data-f='"+field+"']");if(el)d[field]=el.type==="checkbox"?!!el.checked:el.value}d.confirmed=1;formDraftSet(formId,d);return d}  /* stays open; draft kept */
+Object.assign(T.en,{fdrT:"📝 Unfinished entries",fdrGo:"Continue",fdrNote:"📝 Your unfinished entry was kept. Continue where you left off.",fdrDrop:"🗑️ Discard this draft",fdrDropQ:"Discard this unfinished entry? The typed values and photos will be lost."});
+Object.assign(T.fr,{fdrT:"📝 Saisies non terminées",fdrGo:"Continuer",fdrNote:"📝 Votre saisie non terminée a été gardée. Continuez là où vous vous étiez arrêté.",fdrDrop:"🗑️ Supprimer ce brouillon",fdrDropQ:"Supprimer cette saisie non terminée ? Les valeurs tapées et les photos seront perdues."});
+if(T.ar)Object.assign(T.ar,{fdrT:"📝 إدخالات غير مكتملة",fdrGo:"متابعة",fdrNote:"📝 تم الاحتفاظ بإدخالك غير المكتمل. تابع من حيث توقفت.",fdrDrop:"🗑️ حذف هذه المسودة",fdrDropQ:"حذف هذا الإدخال غير المكتمل؟ ستفقد القيم المكتوبة والصور."});
+if(T.af)Object.assign(T.af,{fdrT:"📝 Onvoltooide inskrywings",fdrGo:"Gaan voort",fdrNote:"📝 Jou onvoltooide inskrywing is gehou. Gaan voort waar jy opgehou het.",fdrDrop:"🗑️ Gooi hierdie konsep weg",fdrDropQ:"Gooi hierdie onvoltooide inskrywing weg? Die getikte waardes en foto's gaan verlore."});
+const FDR={forms:[],booted:0,shown:"",pend:"",rest:"",putFor:"",days:14,tm:0};
+const fdrDef=k=>FDR.forms.find(f=>f.k===k)||null;
+function fdrOn(){if(!me())return null;for(const f of FDR.forms){try{if(f.on())return f}catch(e){}}return null}
+function fdrVals(){const V=$("view"),o={};if(!V)return o;V.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{const ty=(el.type||"").toLowerCase();if(/^(file|button|submit|reset|search|hidden)$/.test(ty)||el.dataset.nodraft||el.closest(".modal"))return;o[el.id]=(ty==="checkbox"||ty==="radio")?(el.checked?"1":""):el.value});return o}
+/* "changed" = what the user typed/picked differs from what the form opened with (works for new and edit forms) */
+function fdrChanged(){const V=$("view");if(!V)return false;return [...V.querySelectorAll("input[id],textarea[id],select[id]")].some(el=>{const ty=(el.type||"").toLowerCase();if(/^(file|button|submit|reset|search|hidden)$/.test(ty)||el.disabled||el.dataset.nodraft||el.closest(".modal"))return false;
+  if(ty==="checkbox"||ty==="radio")return el.checked!==el.defaultChecked;if(el.tagName==="SELECT"){const i0=[...el.options].findIndex(o=>o.defaultSelected);return el.selectedIndex!==(i0<0?0:i0)}return String(el.value).trim()!==String(el.defaultValue).trim()})}
+const fdrOld=(d,f)=>{if(!d||!d._f)return true;if(d._t&&Date.now()-(+d._t)>FDR.days*864e5)return true;f=f||fdrDef(d._f);try{return !f||(f.old?!!f.old(d):false)}catch(e){return false}};
+function fdrDrop(id,u){u=u||me();if(!u||!id)return;formDraftClear(id,u);const c=formDraftGet("cur",u);if(c&&c.k===id)formDraftClear("cur",u)}
+function fdrKeep(){const u=me();if(!u)return false;const f=fdrOn();if(!f)return false;let id="",st={},v={},has=false;
+  try{id=f.id();st=f.st?f.st():{};v=f.vals?fdrVals():{};has=f.has?!!f.has(st,v):fdrChanged()}catch(e){console.warn(e);return false}
+  if(!id)return false;
+  if(!has){if(FDR.shown===id&&formDraftGet(id,u))fdrDrop(id,u);return false}   /* typed back to empty → no draft */
+  let lab="";try{lab=f.label?f.label(st):""}catch(e){}
+  if(!formDraftSet(id,{_f:f.k,_t:Date.now(),_l:lab,st:st,v:v},u)){try{delete st.ph;formDraftSet(id,{_f:f.k,_t:Date.now(),_l:lab,st:st,v:v},u)}catch(e){}}   /* phone storage full: keep without the photo */
+  formDraftSet("cur",{k:id},u);FDR.shown=id;return true}
+function fdrList(u){u=u||me();if(!u)return [];const pre=P+formDraftKey("",u),ids=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(pre)===0){const id=k.slice(pre.length);if(id&&id!=="cur")ids.push(id)}}
+  return ids.map(id=>{const d=formDraftGet(id,u);if(fdrOld(d)){fdrDrop(id,u);return null}return {id:id,d:d}}).filter(Boolean).sort((a,b)=>(+b.d._t||0)-(+a.d._t||0))}
+function fdrOpen(id){const u=me(),d=u&&formDraftGet(id,u),f=d&&fdrDef(d._f);if(!f||fdrOld(d,f))return false;try{f.open(d.st||{},d)}catch(e){console.warn(e);return false}
+  FDR.pend=id;FDR.shown=id;render();try{scrollTo(0,0)}catch(e){}return true}
+function fdrFill(d){const V=$("view");if(!V||!d||!d.v)return;Object.keys(d.v).forEach(k=>{const el=document.getElementById(k);if(!el||!V.contains(el)||el.readOnly)return;const ty=(el.type||"").toLowerCase();
+  if(ty==="checkbox"||ty==="radio")el.checked=!!d.v[k];else if(el.value!==d.v[k]){if(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===d.v[k]))return;el.value=d.v[k]}})}
+function fdrWhen(ts){const d=new Date(+ts||Date.now()),z=n=>(n<10?"0":"")+n,lg=typeof lang==="string"?lang:"en",loc=lg==="af"?"af-ZA":lg==="fr"?"fr-FR":lg==="ar"?"ar-TD":"en-GB";
+  return (d.toDateString()===new Date().toDateString()?"":d.toLocaleDateString(loc,{day:"numeric",month:"short"})+" ")+z(d.getHours())+":"+z(d.getMinutes())}
+function fdrAfter(){const u=me(),V=$("view");if(!u||!V)return;
+  if(!FDR.booted){FDR.booted=1;fdrList(u);const c=formDraftGet("cur",u);if(c&&c.k&&!fdrOn()&&fdrOpen(c.k))return}   /* app opened again → straight back into the half-done form */
+  const f=fdrOn();let id="";try{id=f?f.id():""}catch(e){}
+  if(FDR.putFor){const was=FDR.putFor;FDR.putFor="";if(id!==was)fdrDrop(was,u)}   /* the Save (or Delete) closed the form → draft done */
+  if(f&&id){const d=formDraftGet(id,u);
+    if(d&&!fdrOld(d,f)){
+      if(FDR.pend!==id&&FDR.shown!==id){FDR.pend=id;FDR.shown=id;try{f.open(d.st||{},d)}catch(e){}render();return}   /* same form opened again → its draft comes back */
+      if(FDR.pend===id){FDR.pend="";FDR.rest=id;if(f.vals)fdrFill(d);try{f.filled&&f.filled(d)}catch(e){}}
+      if(FDR.rest===id&&!$("fdrNote")){const w=document.createElement("div");w.className="box fdrNote";w.id="fdrNote";w.innerHTML=`<p class="hint" style="margin:0 0 8px">${esc(t("fdrNote"))}</p><button type="button" class="sec" id="fdrDropB">${esc(t("fdrDrop"))}</button>`;
+        const nb=V.querySelector(".navBack");if(nb&&nb.parentNode===V)nb.after(w);else V.insertBefore(w,V.firstChild);
+        $("fdrDropB").onclick=e=>{e.stopPropagation();if(!confirm(t("fdrDropQ")))return;fdrDrop(id,u);FDR.shown="";FDR.skip=1;try{f.discard&&f.discard()}catch(err){}formDirty=0;NAV.sticky=0;NAV.pass=1;try{navGoBack()}finally{NAV.pass=0;FDR.skip=0}}}
+    }else FDR.shown=id;
+    return}
+  FDR.shown="";FDR.pend="";FDR.rest="";
+  if(tab==="home"||FDR.forms.some(x=>x.tab===tab)){const list=fdrList(u);if(!list.length||$("fdrBox"))return;
+    const w=document.createElement("div");w.className="box";w.id="fdrBox";
+    w.innerHTML=`<h3 style="margin:0 0 6px">${esc(t("fdrT"))}</h3>${list.map(x=>`<div class="urow fdrRow" data-k="${esc(x.id)}"><span class="n">${esc(x.d._l||t("fdrT"))}<small class="hint" style="display:block"><bdi dir="ltr">${esc(fdrWhen(x.d._t))}</bdi></small></span><button type="button" class="fdrGo">${esc(t("fdrGo"))}</button><button type="button" class="sec fdrDel" aria-label="${esc(t("fdrDrop"))}">🗑️</button></div>`).join("")}`;
+    const nb=V.querySelector(".navBack");if(nb&&nb.parentNode===V)nb.after(w);else V.insertBefore(w,V.firstChild);
+    w.querySelectorAll(".fdrGo").forEach(b=>b.onclick=()=>fdrOpen(b.closest(".fdrRow").dataset.k));
+    w.querySelectorAll(".fdrDel").forEach(b=>b.onclick=()=>{if(!confirm(t("fdrDropQ")))return;fdrDrop(b.closest(".fdrRow").dataset.k,u);render()})}
+}
+{const r1=render;render=function(){let pre=null;try{const f=fdrOn();if(f&&f.vals&&!FDR.pend)pre={id:f.id(),v:fdrVals()}}catch(e){}
+  r1.apply(this,arguments);
+  try{if(pre){const f=fdrOn();if(f&&f.id()===pre.id)fdrFill({v:pre.v})}}catch(e){}   /* a refresh while typing (sync, clock) keeps what was typed */
+  try{fdrAfter()}catch(e){console.warn(e)}};window.TMC.render=render}
+{const p1=put;put=function(){if(!FDR.putFor){const f=fdrOn();try{FDR.putFor=f?f.id():""}catch(e){FDR.putFor=""}}return p1.apply(this,arguments)}}
+{const m1=remove;remove=function(){if(!FDR.putFor){const f=fdrOn();try{FDR.putFor=f?f.id():""}catch(e){FDR.putFor=""}}return m1.apply(this,arguments)}}
+/* keep the draft: while typing (0.3 s), before any tap in the app (Save, Back, tabs…), and when the phone leaves the app */
+document.addEventListener("input",()=>{FDR.putFor="";clearTimeout(FDR.tm);FDR.tm=setTimeout(fdrKeep,300)});
+document.addEventListener("change",()=>{clearTimeout(FDR.tm);FDR.tm=setTimeout(fdrKeep,300)});
+window.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button,[data-tab],a");if(!b||FDR.skip||b.id==="fdrDropB"||b.closest(".modal"))return;
+  FDR.putFor="";const kept=fdrKeep();if(kept&&b.classList.contains("navBack")){formDirty=0;NAV.sticky=0;NAV.pass=1;setTimeout(()=>{NAV.pass=0},0)}},true);   /* Back keeps the draft: no "Leave without saving?" */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)fdrKeep()});
+window.addEventListener("pagehide",()=>{fdrKeep()});
+Object.assign(window.TMC,{formDraftKey:formDraftKey,formDraftGet:formDraftGet,formDraftSet:formDraftSet,formDraftClear:formDraftClear,formDraftCollect:formDraftCollect,formDraftBind:formDraftBind,confirmReading:confirmReading,fdr:{list:()=>fdrList(),keep:fdrKeep,open:fdrOpen,drop:id=>fdrDrop(id),forms:FDR.forms,on:()=>{const f=fdrOn();return f?f.id():""}}});
+/* Production forms kept as drafts: the daily form (all steps, reopens on the same step), an ore bucket, a bag, a SB result. */
+FDR.forms.push({k:"day",tab:"work",
+  on:()=>tab==="work"&&PV.v==="new"&&!!$("view")&&!!$("view").querySelector("#pNx,#pSave"),
+  id:()=>"day",
+  st:()=>{try{if(window.TMC.prodKeep)window.TMC.prodKeep()}catch(e){}return {step:PV.step||0,nd:ndGet()}},
+  has:st=>{const d=st.nd||{};return Object.keys(d).some(k=>k!=="date"&&k!=="mk"&&d[k]!=null&&String(d[k]).trim()!=="")},
+  old:d=>!!(d.st&&d.st.nd&&(d.st.nd.mk||d.st.nd.date)!==today()),   /* same rule as the form itself: a new day starts clean */
+  label:st=>"📋 "+t("pNew").replace(/^\S+\s+/,"")+" · "+((st.nd&&st.nd.date)||today()),
+  open:st=>{tab="work";PV.v="new";PV.step=+st.step||0;if(st.nd&&typeof st.nd==="object")ndSet(Object.assign({},st.nd))},
+  discard:()=>{localStorage.removeItem(P+"nd");PV.v="menu";PV.step=0}});
+FDR.forms.push({k:"bucket",tab:"stock",vals:1,on:()=>tab==="stock"&&BG.v==="bucket"&&!!$("bkSave"),id:()=>"bucket",
+  label:()=>"⚖️ "+t("stBucket"),open:()=>{tab="stock";BG.v="bucket"}});
+FDR.forms.push({k:"bag",tab:"stock",vals:1,on:()=>tab==="stock"&&BG.v==="bagadd"&&!!$("bgSave"),id:()=>"bag_"+(BG.cv||""),
+  st:()=>({cv:BG.cv}),label:st=>"📦 "+t("bgAdd").replace(/^\S+\s+/,"")+" · "+cvLab((cvOf(st.cv)||CONV[0]).n),open:st=>{tab="stock";BG.v="bagadd";BG.cv=st.cv}});
+FDR.forms.push({k:"sb",tab:"stock",vals:1,on:()=>tab==="stock"&&BG.v==="sb"&&!!$("sbSave"),id:()=>"sb_"+(BG.bag||""),
+  st:()=>({bag:BG.bag}),label:st=>{const b=bags().find(x=>x.id===st.bag);return "🧪 "+t("geoSb")+(b?" · "+b.no:"")},
+  old:d=>!bags().some(x=>x.id===(d.st||{}).bag)||!!sbRec((d.st||{}).bag),open:st=>{tab="stock";BG.v="sb";BG.bag=st.bag}});
 /* Production hooks: one step back inside Stock, Work (new-day steps, days, reports), Users, Reports, Settings */
 NAV.keys.push(o=>{
   if(tab==="stock"&&window.TMC&&TMC.BG){o.sv=TMC.BG.v;o.sd=TMC.BG.day;o.cv=TMC.BG.cv;o.bag=TMC.BG.bag}
