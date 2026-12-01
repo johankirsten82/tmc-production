@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.13.0",
+  "VERSION": "1.14.0",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -456,6 +456,7 @@ function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP
 function verLabel(){const v=C.VERSION!=null&&String(C.VERSION)?String(C.VERSION):String(C.VER);return (String(v).charAt(0)==="v"?"":"v")+v}
 window.TMC.verLabel=verLabel;window.TMC.C=C;
 function render(){
+  try{excFromAssets()}catch(e){}
   applyLang();const A=$("app");
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();if(typeof paintNc==="function")paintNc();return}
@@ -642,6 +643,12 @@ Object.assign(window.TMC,{addReport:addReport,REPORTS:REPORTS,repXlsx:repXlsx,rp
    Slot n is fixed per KA id so saved days (p1/r1/t1…) and Fuel readings still match after a rename.
    Fields are also written as p_<id> (e.g. p_KA00507) and read with a slot fallback. */
 const EXC=[{n:1,id:"KA00514",name:"Excavator Bucket 1",m:"XCMG XE335C",a:"Bucket",ty:"excavator"},{n:2,id:"KA00507",name:"Bucket 2",m:"XCMG XE335C",a:"Bucket",ty:"excavator"},{n:3,id:"KA04687",name:"Bucket 3",m:"XCMG XE215i - KLC",a:"Pecker",ty:"pecker"}];
+/* Assets is the main list (Johan 1 Dec 20:14 publish). Server-only "am" records (one per Assets excavator / pecker, with a fixed slot) rename the machines here and
+   add a NEW Assets machine as the next slot. Slots 1-3 never move, so saved days (p1/r1/t1… and p_<KA>) and Fuel readings still match. No am records = as before. */
+function excFromAssets(){const A=all("am");if(!A.length)return;A.forEach(a=>{if(!a||!a.id||!(+a.slot>0))return;const id=String(a.id).toUpperCase();let e=EXC.find(x=>x.id===id);
+  if(!e){if(EXC.some(x=>x.n===+a.slot))return;e={n:+a.slot,id:id,name:"",m:"",a:/pecker|breaker/i.test(String(a.implement||a.type||""))?"Pecker":"Bucket",ty:String(a.type||"excavator").toLowerCase()==="pecker"?"pecker":"excavator"};EXC.push(e)}
+  if(a.name)e.name=String(a.name);const mm=[a.make,a.model].filter(x=>x&&String(x).trim()).join(" ");if(mm)e.m=mm;if(a.implement)e.a=/pecker|breaker/i.test(String(a.implement))?"Pecker":/bucket/i.test(String(a.implement))?"Bucket":e.a;
+  e.st=String(a.status||"")});EXC.sort((x,y)=>x.n-y.n)}
 function excBy(nOrId){return EXC.find(e=>e.n===+nOrId||e.id===String(nOrId))||null}
 function excLab(e){return (e&&e.name)||(t("pExc")+" "+((e&&e.n)||""))}
 function excVal(d,k,e){if(!d||!e)return undefined;const a=d[k+e.n],b=d[k+"_"+e.id];return (a!=null&&a!=="")?a:b}
@@ -971,7 +978,7 @@ function xlsDay(d){const c=calc(d),R=[],N=(v,dd,s)=>{const n=rd(v,dd);return n==
 function xlsMon(m){const [y,mm]=m.split("-");return xlsMonR(m+"-01",m+"-31",m,`TMC Production Daily Log ${MON3[+mm-1]} ${y}.xlsx`,"Daily Log "+MON3[+mm-1]+" "+y)}
 function xlsMonR(f,to,lab,fname,sheet){const ds=days().filter(d=>d.date>=f&&d.date<=to),R=[];
  const H=[t("pDate"),...EXC.map(e=>`${excLab(e)} (h) ${e.id}`),t("pTotE"),...EXC.map(e=>`${t("pTravH")} ${excLab(e)}`),t("pTotT"),t("pDig"),t("pCru"),t("pOre"),t("pGr"),t("pSb"),t("pRem")];
- const K=[["h1",1],["h2",1],["h3",1],["te",1],["th1",2],["th2",2],["th3",2],["tt",2],["dig",1],["cru",1],["ore",2],["gr",1],["sb",3]];
+ const K=[...EXC.map(e=>["h"+e.n,1]),["te",1],...EXC.map(e=>["th"+e.n,2]),["tt",2],["dig",1],["cru",1],["ore",2],["gr",1],["sb",3]];
  R.push([{v:t("pTitleM")+" · "+lab,s:"title"}],[]);R.push(H.map(v=>({v:v,s:"h"})));
  let w=0,S={};K.forEach(k=>S[k[0]]=0);ds.forEach((d,i)=>{const c=calc(d),s=i%2?"a":"b";K.forEach(k=>S[k[0]]+=c[k[0]]||0);if(c.ore!=null&&c.gr!=null)w+=c.ore;
   R.push([{v:d.date,s:s},...K.map(([k,dd])=>{const n=rd(c[k],dd);return n==null?{v:"",s:s}:{v:n,d:dd,s:s}}),{v:d.note||"",s:s}])});
@@ -998,15 +1005,15 @@ function dayRep(d){const c=calc(d),n=(v,k)=>`<td class="nm"><bdi dir="ltr">${v}<
  ${(typeof crushLines==="function"?crushLines(d.date):"")}<p><b>${esc(t("pNotesH"))}</b></p><p class="rnote">${esc(d.note||"")}</p><p class="sig">${esc(t("pSig"))} ______________________</p></div>`}
 function monRep(m){return monRepR(m+"-01",m+"-31",m)}
 function monRepR(f,to,lab){const ds=days().filter(d=>d.date>=f&&d.date<=to),S={};let w=0;
- const k=["h1","h2","h3","te","th1","th2","th3","tt","dig","cru","ore","sb"];k.forEach(x=>S[x]=0);
+ const k=[...EXC.map(e=>"h"+e.n),"te",...EXC.map(e=>"th"+e.n),"tt","dig","cru","ore","sb"];k.forEach(x=>S[x]=0);
  const rows=ds.map(d=>{const c=calc(d);k.forEach(x=>S[x]+=c[x]||0);if(c.ore!=null&&c.gr!=null)w+=c.ore;
-  return `<tr><td dir="ltr"><bdi dir="ltr">${esc(d.date)}</bdi></td>${["h1","h2","h3","te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x])}</bdi></td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(c.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.gr)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.sb,3)}</bdi></td><td>${esc(d.note||"")}</td></tr>`}).join("");
+  return `<tr><td dir="ltr"><bdi dir="ltr">${esc(d.date)}</bdi></td>${[...EXC.map(e=>"h"+e.n),"te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x])}</bdi></td>`).join("")}${[...EXC.map(e=>"th"+e.n),"tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(c[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(c.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.gr)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(c.sb,3)}</bdi></td><td>${esc(d.note||"")}</td></tr>`}).join("");
  const wg=w?S.sb/w*100:null;
  return `<div class="prep wide"><h3>${esc(t("pTitleM"))} · ${esc(lab)}</h3><div class="scr"><table class="rep rMon"><thead><tr><th>${esc(t("pDate"))}</th>${EXC.map(e=>`<th>${esc(excLab(e))} (h) ${e.id}</th>`).join("")}<th>${esc(t("pTotE"))}</th>${EXC.map(e=>`<th>${esc(t("pTravH"))} ${esc(excLab(e))}</th>`).join("")}<th>${esc(t("pTotT"))}</th><th>${esc(t("pDig"))}</th><th>${esc(t("pCru"))}</th><th>${esc(t("pOre"))}</th><th>${esc(t("pGr"))}</th><th>${esc(t("pSb"))}</th><th>${esc(t("pRem"))}</th></tr></thead><tbody>${rows}</tbody><tfoot>
- <tr class="tot"><td>${esc(t("pTot"))}</td>${["h1","h2","h3","te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x])}</bdi></td>`).join("")}${["th1","th2","th3","tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(S.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(wg)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.sb,3)}</bdi></td><td></td></tr></tfoot></table></div></div>`}
+ <tr class="tot"><td>${esc(t("pTot"))}</td>${[...EXC.map(e=>"h"+e.n),"te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x])}</bdi></td>`).join("")}${[...EXC.map(e=>"th"+e.n),"tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(S.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(wg)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.sb,3)}</bdi></td><td></td></tr></tfoot></table></div></div>`}
 function workHTML(u){const tools=[can("reports")?`<button type="button" class="sec" id="exRep">${esc(t("repT"))}</button>`:"",can("export")?`<button type="button" class="sec" id="exExp">${esc(t("expT"))}</button>`:""].join("");const notes=all("x").sort((a,b)=>String(b.at).localeCompare(String(a.at)));const back="";
  if(PV.v==="new")return stepHTML(u);
- if(PV.v==="days"){const ds=days().reverse();return `<div class="box"><h3>${esc(t("pDays"))}</h3>${ds.length?ds.map(d=>{const c=calc(d);return `<div class="urow"><span class="n">${esc(d.date)}</span><span class="hint">⛏️ ${f1(c.dig)} h · ${f1(c.ore,2)} t</span>${u.admin?`<button type="button" class="sec pRepB" data-d="${esc(d.date)}">${esc(t("pRep"))}</button>`:""}${fixBtn("d",d.id,"r1")}${fixBtn("d",d.id,"r2")}${fixBtn("d",d.id,"r3")}${fixBtn("d",d.id,"note")}${fixBtn("d",d.id,"ore")}${fixBtn("d",d.id,"gr")}${fixedNote(d)}</div>`}).join(""):`<p class="hint">${esc(t("pNone"))}</p>`}${back}</div>`}
+ if(PV.v==="days"){const ds=days().reverse();return `<div class="box"><h3>${esc(t("pDays"))}</h3>${ds.length?ds.map(d=>{const c=calc(d);return `<div class="urow"><span class="n">${esc(d.date)}</span><span class="hint">⛏️ ${f1(c.dig)} h · ${f1(c.ore,2)} t</span>${u.admin?`<button type="button" class="sec pRepB" data-d="${esc(d.date)}">${esc(t("pRep"))}</button>`:""}${EXC.map(e=>fixBtn("d",d.id,"r"+e.n)).join("")}${fixBtn("d",d.id,"note")}${fixBtn("d",d.id,"ore")}${fixBtn("d",d.id,"gr")}${fixedNote(d)}</div>`}).join(""):`<p class="hint">${esc(t("pNone"))}</p>`}${back}</div>`}
  if(PV.v==="day"){const d=days().find(x=>x.date===PV.day);return `<div class="box">${d?dayRep(d):""}${canXls()?`<button type="button" class="xlsB" id="pXls">${esc(t("pXls"))}</button>`:""}<button type="button" id="pPr">${esc(t("pPrint"))}</button>${back}</div>`}
  if(PV.v==="month"){const ms=[...new Set(days().map(d=>d.date.slice(0,7)))].reverse();const m=PV.mon||ms[0]||today().slice(0,7);
   return `<div class="box"><select id="pMon" aria-label="Month">${(ms.length?ms:[m]).map(x=>`<option${x===m?" selected":""}>${x}</option>`).join("")}</select>${monRep(m)}${canXls()?`<button type="button" class="xlsB" id="pXls">${esc(t("pXls"))}</button>`:""}<button type="button" id="pPr">${esc(t("pPrint"))}</button>${back}</div>`}
