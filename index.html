@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.14.0",
+  "VERSION": "1.15.0",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -70,7 +70,7 @@ label{display:block;font-size:14px;color:#475569;margin:8px 0 4px}
 .card{background:#fff;border-radius:14px;padding:14px;width:100%;max-width:440px;box-shadow:0 1px 3px #0002;text-align:center;margin-bottom:12px}
 .card h2{margin:6px 0 4px;font-size:22px}.logo{width:84px;height:84px;border-radius:14px}
 .err{color:#b91c1c;font-weight:700;display:none;margin:6px 0}.hint{color:#475569;font-size:15px}
-.langs select{text-align:center}
+.langs select{text-align:center}.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.langs button{margin:0;min-height:56px;border:3px solid #cbd5e1}.langs button.on{background:var(--c);color:#fff;border-color:var(--c)}.verL{margin:0 0 4px;font-size:17px}.shareBox{text-align:center}
 header{position:sticky;top:0;z-index:5;background:var(--c);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
 header img{width:36px;height:36px;border-radius:8px}header .t{flex:1;min-width:0;font-weight:700;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .u{font-size:15px;opacity:.9}
 header{min-height:56px;flex-wrap:nowrap}header .hS{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;direction:ltr}header .dot{border:2px solid #fff}
@@ -78,9 +78,9 @@ header .hLang{width:auto;min-height:56px;min-width:64px;margin:0;padding:0 8px;b
 @media (max-width:380px){header{gap:6px;padding:8px 10px}header img{width:30px;height:30px}header .t{font-size:17px}}
 .dot{width:14px;height:14px;border-radius:50%;background:#94a3b8;display:inline-block}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.busy{background:#f59e0b}
 main{padding:12px 12px 110px;max-width:600px;margin:0 auto}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5e1;z-index:10;padding-bottom:env(safe-area-inset-bottom);overflow:hidden;max-width:100%;box-sizing:border-box}
-nav.tabs button{flex:1 1 0;min-width:0;margin:0;border-radius:0;background:#fff;color:#475569;min-height:64px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 2px;box-sizing:border-box}
-nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);border-top:3px solid var(--c);background:#f0fdfa}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid #cbd5e1;height:calc(74px + env(safe-area-inset-bottom,0px));z-index:10;padding-bottom:env(safe-area-inset-bottom);overflow:hidden;max-width:100%;box-sizing:border-box}
+nav.tabs button{flex:1 1 0;min-width:0;margin:0;border-radius:0;background:#fff;color:#475569;min-height:72px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 2px;box-sizing:border-box}
+nav.tabs button .ticon{font-size:28px;line-height:normal}nav.tabs button.on{color:var(--c);border-top:3px solid var(--c);background:#f0fdfa}
 .badge{position:absolute;top:4px;inset-inline-end:18%;background:#dc2626;color:#fff;border-radius:9px;padding:0 5px;font-size:12px;line-height:18px;font-weight:700}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;margin:0;padding:12px 6px;background:#fff;color:#0f172a;border:2px solid #bbf7d0;border-radius:16px;box-shadow:0 2px 8px #0000000f;font-size:17px;font-weight:700}
@@ -129,7 +129,7 @@ nav.tabs button .ticon{font-size:24px}nav.tabs button.on{color:var(--c);border-t
 .loBand{width:100%;min-height:56px;margin:0 0 10px;font-size:18px;font-weight:700}
 .bgNav{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.bgNav input{grid-column:1/-1;margin:0}.bgNav button{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal}
 .bgSum{margin-top:8px}.bgRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px}.bgRow .n{font-weight:700;min-width:0}.bgMeta{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:flex-end;align-items:center;color:#64748b;font-size:14px}.bgMeta bdi,.bgMeta .bgBy{white-space:nowrap}.bgBtns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bgBtns button{margin:0;width:100%;min-height:56px}
-nav.tabs .tlab{display:block;width:100%;font-size:11px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
+nav.tabs .tlab{display:block;width:100%;font-size:13px;font-weight:700;line-height:1.1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%;word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
 .rpBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.rpBar button{margin:0;padding:6px 4px;font-size:16px}.rpBar button.on{background:var(--rc);color:#fff}
 .rpDates{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rpDates label{margin:4px 0 0}.rpDates>div{min-width:0}#rpOut .rExc,#rpOut .rMon{display:block;overflow-x:auto;max-width:100%}#rpOut .rExc th,#rpOut .rExc td,#rpOut .rMon th,#rpOut .rMon td{word-break:normal;overflow-wrap:normal;hyphens:none}.rpDates input{min-width:0;max-width:100%;box-sizing:border-box}
 .rpAct{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpAct button{margin:0}.rpAct .rpBk{grid-column:1/-1}
@@ -141,12 +141,12 @@ nav.tabs .tlab{display:block;width:100%;font-size:11px;line-height:1.2;text-alig
 .prep{font-size:13px}.prep .rep{font-size:13px;margin:0 0 10px}.prep .rep th,.prep .rep td{padding:6px 6px;border:1px solid #d1e7d8}.prep .rep .nm{text-align:end}.prep .scr{overflow-x:auto}.prep .rep th{vertical-align:bottom}.prep .rep tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.prep .rep th,.prep .rep tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.prep .rnote{white-space:pre-wrap}.prep .sig{margin-top:40px;font-weight:700}
 @media print{body *{visibility:hidden}.prep,.prep *{visibility:visible}.prep{position:absolute;left:0;top:0;width:100%}.prep .scr{overflow:visible}@page{size:landscape}}
 /* VER 15 (Base, Johan 11 Nov 2026): popups/toasts/bars stay fully on screen and never cover the bottom menu */
-:root{--tabh:84px}
+:root{--tabh:86px}
 .modal .card{box-sizing:border-box;min-width:0;width:100%;max-width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overflow-wrap:break-word;word-break:normal}
 .modal .card h2,.modal .card h3,.modal .card p,.modal .card b,.modal .card span,.modal .card label,.modal .card small,.modal .card div,.modal .card textarea,.modal .card input{overflow-wrap:break-word;word-break:normal;min-width:0;max-width:100%}
 .modal .card textarea,.modal .card input{box-sizing:border-box}
-#tmcToast{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 16px)!important;max-width:min(440px,calc(100vw - 16px))!important;max-height:calc(100vh - var(--tabh,84px) - env(safe-area-inset-bottom,0px) - 16px)!important;overflow:auto!important;overflow-wrap:break-word!important;word-break:normal!important;box-sizing:border-box!important;z-index:9999}
-.floatBar,.drnote,.bkBar{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px));z-index:15;width:calc(100vw - 16px);max-width:min(440px,calc(100vw - 16px));max-height:min(50vh,calc(100vh - var(--tabh,84px) - env(safe-area-inset-bottom,0px) - 16px));overflow:auto;overflow-wrap:break-word;word-break:normal;box-sizing:border-box;background:#fef9c3;border:1px solid #eab308;color:#713f12;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);font-weight:600}
+#tmcToast{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(var(--tabh,86px) + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 16px)!important;max-width:min(440px,calc(100vw - 16px))!important;max-height:calc(100vh - var(--tabh,86px) - env(safe-area-inset-bottom,0px) - 16px)!important;overflow:auto!important;overflow-wrap:break-word!important;word-break:normal!important;box-sizing:border-box!important;z-index:9999}
+.floatBar,.drnote,.bkBar{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--tabh,86px) + env(safe-area-inset-bottom,0px));z-index:15;width:calc(100vw - 16px);max-width:min(440px,calc(100vw - 16px));max-height:min(50vh,calc(100vh - var(--tabh,86px) - env(safe-area-inset-bottom,0px) - 16px));overflow:auto;overflow-wrap:break-word;word-break:normal;box-sizing:border-box;background:#fef9c3;border:1px solid #eab308;color:#713f12;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);font-weight:600}
 .floatBar span,.drnote span,.bkBar span{flex:1 1 12em;min-width:min(100%,10em);overflow-wrap:break-word;word-break:normal}
 .floatBar button,.drnote button,.bkBar button{flex:0 1 auto;margin:0;width:auto;max-width:100%;min-height:56px;padding:6px 10px;white-space:normal;overflow-wrap:break-word;word-break:normal}
 .bar{max-width:100%;overflow-wrap:break-word;word-break:normal}
@@ -173,7 +173,7 @@ header .hVer{display:block;font-size:10px;font-weight:400;color:#f1f5f9;-webkit-
 
 /* Tab bar stays at the very bottom; content scrolls behind it and ends above it (safe-area too) */
 nav.tabs{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:20!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
-main{padding-bottom:calc(var(--tabh,84px) + env(safe-area-inset-bottom,0px) + 24px)!important}
+main{padding-bottom:calc(var(--tabh,86px) + env(safe-area-inset-bottom,0px) + 24px)!important}
 /* VER 10 BACK: big full-width light grey Back at the top of every screen except Home and sign-in */
 .navBack{display:block!important;width:100%!important;min-height:58px!important;margin:6px 0 12px!important;padding:10px!important;font-size:18px!important;font-weight:700!important;text-align:center!important;background:#e5e7eb!important;color:#1f2937!important;border:0!important;border-radius:10px!important;box-shadow:none!important}@media print{.navBack{display:none!important}}.navAsk .card h2{font-size:24px}.navAsk .card button{min-height:60px;font-size:22px}
 .crPick .l2{font-variant-numeric:tabular-nums}#crAsk .card h2{font-size:22px;line-height:1.35}
@@ -450,7 +450,7 @@ function clearFail(k){const F=L.j("pinFail",{});delete F[k];L.sj("pinFail",F)}
 /* ---------------- Screens ---------------- */
 let tab="home",flow=null; // flow = sign-in sub-screen
 function card(inner){return `<div class="full"><div class="signin"><div class="card"><img class="logo" src="icons/icon-192.png" alt="">${inner}${insHTML()}</div><div id="ncW" class="bar ncW ncBox" style="display:none"></div></div></div>`}
-function langBtns(){return `<div class="langs"><select id="langSel" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${LNAME[l]}</option>`).join("")}</select></div>`}
+function langBtns(){return `<div class="langs">${["en","fr","af","ar"].filter(l=>LANGS.indexOf(l)>=0).map(l=>`<button type="button" class="langB${l===lang?" on":" sec"}" data-lang="${l}">${LNAME[l]}</button>`).join("")}</div>`}
 function pinInput(id,ph){return `<div class="pw"><input id="${id}" name="${C.APP_ID}-${id}-${Math.random().toString(36).slice(2,7)}" class="msk" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="${esc(ph)}"><button type="button" class="eye" data-eye="${id}">👁</button></div>`}
 /* TMC Version Standard: label under the app name on every screen, app version only, e.g. "v1.12.0" */
 function verLabel(){const v=C.VERSION!=null&&String(C.VERSION)?String(C.VERSION):String(C.VER);return (String(v).charAt(0)==="v"?"":"v")+v}
@@ -464,15 +464,18 @@ function render(){
   if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="t"><span class="tN">${esc(C.SHORT)}</span><small class="hVer" id="hVer">${esc(verLabel())}</small></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${LANGS.map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
-  <nav class="tabs">${tabsOf(u).filter(x=>x[0]!=="can").map(x=>navBtn(...x)).join("")}</nav>`;
+  <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();fitTabs();
 }
 function fitTabs(){const labs=[...document.querySelectorAll("nav.tabs .tlab")];if(!labs.length)return;labs.forEach(el=>el.style.fontSize="");let fs=parseFloat(getComputedStyle(labs[0]).fontSize)||11;const tight=()=>labs.some(el=>el.scrollWidth>el.clientWidth+0.5);while(tight()&&fs>8){fs=Math.round((fs-0.5)*10)/10;labs.forEach(el=>el.style.fontSize=fs+"px")}const n=document.querySelector("nav.tabs");if(n)document.documentElement.style.setProperty("--tabh",(n.offsetHeight+12)+"px")}
 window.TMC.fitTabs=fitTabs;
 addEventListener("resize",fitTabs);
 
+/* v1.15.0 NEW STANDARD LAYOUT (Johan, 1-2 Dec 2026): Home tiles = the work screens only (Production, Stock); the bottom bar never repeats them. */
+function tilesOf(u){return [...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[])]}
+const TABOF={work:"home",stock:"home",can:"settings",sync:"settings"};
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
-function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
+function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${(TABOF[tab]||tab)===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc((k==="home"?"🏠 ":"")+t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
 window.TMC.render=render;
 
 function signinHTML(){
@@ -580,19 +583,21 @@ async function setPin(){
 function viewHTML(u){
   if(tab==="work")return workHTML(u);
   if(tab==="users")return usersHTML(u);
-  if(tab==="settings")return shareQr?shareQrHTML():syncScr?syncHTML(u):settingsHTML(u);
+  if(tab==="settings")return settingsHTML(u);
+  if(tab==="share")return shareQrHTML();
+  if(tab==="sync")return syncHTML(u);
   if(tab==="stock")return stockHTML(u);
   if(tab==="reports")return repScreenHTML(u);
   if(tab==="can")return canHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
   return `<div class="box hhero" id="hHero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>${esc(C.NAME)}</h2><div id="hDate">${esc(new Date().toLocaleDateString(lang==="ar"?"ar-TD":lang==="fr"?"fr-FR":lang==="af"?"af-ZA":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="hhi" id="hHello">👋 ${esc(t("hello"))}, ${esc(u.name)}</div></div></div><button type="button" class="sec loBand" id="hOut">${esc(t("logout"))}</button>
-  <div class="tiles">${tabsOf(u).filter(x=>x[0]!=="home").map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"${k==="can"?' id="hCan"':""}><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`).join("")}</div>`;
+  <div class="tiles">${tilesOf(u).map(([k,ic,n])=>`<button type="button" class="tile" data-tab="${k}"><b>${ic}</b>${esc(t(k))}${n?` (${n})`:""}</button>`+(k==="work"&&workOk(u)&&canKind("d","view",u)?`<button type="button" class="tile" data-tab="work" data-pv="days" id="hDays"><b>📅</b>${esc(t("pDays").replace("📅 ",""))}</button>`:"")+(k==="work"&&u.admin?`<button type="button" class="tile" id="hRefF"><b>⛽</b>${esc(t("pRef").replace("🔄 ",""))}</button>`:"")).join("")}</div>${u.admin?`<p class="hint" id="hRefOut"></p>`:""}`;
 }
 /* ---- REPORT: green company table (CONFIG REPORT_COLOR). rows=[[label,value],...] ---- */
 function reportHTML(title,rows){const tot=rows.reduce((a,r)=>a+(+r[1]||0),0);return `<div class="repH">📊 ${esc(title)}</div><table class="rep"><thead><tr><th>${esc(t("rpItem"))}</th><th>${esc(t("rpQty"))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody><tfoot><tr><td>${esc(t("rpTot"))}</td><td>${tot}</td></tr></tfoot></table>`}
 window.TMC.reportHTML=reportHTML;
-/* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+/* v1.15.0: exactly 5 bottom tabs. */
+function tabsOf(u){return [["home","🏠"],...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["share","📲"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 /* ==== STANDARD REPORTS SCREEN (every app) ====
    TMC.addReport({id, title:{en,fr,ar}|"key", cols:[{key,label:{en,fr,ar}|"key",num:true,d:0,sum:true}], rows:(from,to)=>[{key:value}], totalLabel?})
@@ -618,7 +623,7 @@ function repXlsx(def,D){const cs=def.cols,R=[],a=5,b=4+Math.max(D.rows.length,1)
 function repScreenHTML(u){
  if(!repOk(u))return `<div class="box"><p>${esc(t("noAccess"))}</p></div>`;
  const def=REPORTS.length===1?REPORTS[0]:REPORTS.find(r=>r.id===rp.id);
- if(!def)return `<div class="box rpList" id="rpList"><h2>📊 ${esc(t("reports"))}</h2><p class="hint">${esc(t("rpPick"))}</p>${REPORTS.map(r=>`<button type="button" class="sec" data-rp="${esc(r.id)}">📊 ${esc(tx(r.title))}</button>`).join("")}</div><div class="rpAct noPr"></div>`;
+ if(!def)return `<div class="box rpList" id="rpList"><p class="hint">${esc(t("rpPick"))}</p>${REPORTS.map(r=>`<button type="button" class="sec" data-rp="${esc(r.id)}">📊 ${esc(tx(r.title))}</button>`).join("")}</div><div class="rpAct noPr"></div>`;
  const D=rpData(def),[f,to]=[D.f,D.to];
  return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["week","rpWeek"],["month","rpMonth"],["year","rpYear"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
  ${rp.p==="pick"?`<div class="rpDates"><div><label for="rpF">${esc(t("rpFrom"))}</label><input type="date" id="rpF" value="${esc(f)}"></div><div><label for="rpT">${esc(t("rpTo"))}</label><input type="date" id="rpT" value="${esc(to)}"></div></div><button type="button" id="rpGo">${esc(t("rpShow"))}</button>`:""}</div>
@@ -765,7 +770,7 @@ function stockHTML(u){
   const vB=canKind("b","view",u),vK=canKind("k","view",u),geo=canGeo(u),v=BG.v,day=BG.day||(BG.day=today());
   if(!vB&&!vK&&!geo)return noAcc();
   if(v==="ore"){if(!vK)return noAcc();const list=bucketsIn(day,day),tot=list.reduce((a,x)=>a+(num(x.kg)||0),0),pile=stockAt(today());
-    return `<div class="box" id="stOre"><h2>⛰️ ${esc(t("stOre"))}</h2>
+    return `<div class="box" id="stOre">
     <div class="pile" id="stPile"><span>${esc(t("stPile"))}</span><b><bdi dir="ltr" id="stPileT">${kgT(pile.kg)} t</bdi></b><small>${esc(t("stPileH"))}</small></div>
     ${canKind("k","add",u)?`<button type="button" class="stBig" id="stGoBucket"><b>⚖️</b><span class="l1">${esc(t("stBucket"))}</span></button>`:""}
     ${dayNav(day)}
@@ -773,17 +778,17 @@ function stockHTML(u){
     <p class="pres bgSum">${esc(t("stBkN"))}: <b id="bkCount">${list.length}</b> · ${esc(t("bgTotKg"))}: <b id="bkKgTot">${f1(tot,2)}</b></p>
     ${canKind("c","add",u)?`<button type="button" class="stBig" id="stGoCrush"><b>🏭</b><span class="l1">${esc(t("stCrush"))}</span></button>`:""}</div>`}
   if(v==="bucket"){if(!canKind("k","add",u))return noAcc();
-    return `<div class="box" id="bkForm"><h2>⚖️ ${esc(t("stBucket"))}</h2>
+    return `<div class="box" id="bkForm">
     ${facts([[t("pDate"),`<bdi dir="ltr">${esc(today())}</bdi>`],[t("bgTime"),`<bdi dir="ltr">${esc(chadHm())}</bdi>`],[t("bgBy"),esc(u.name)]])}
     <label class="plab" for="bkPt">${esc(t("stPt"))}</label><div class="pick"><input id="bkPt" type="text" inputmode="numeric" autocomplete="off" data-nospell placeholder="${esc(ptLab(nextPoint()))}"><div class="sug" id="bkSug" role="listbox"></div></div>
     ${inp("bkKg",t("bgKg"),"","decimal")}<p class="err" id="bkErr"></p>
     <button type="button" id="bkSave">${esc(t("stBkSave"))}</button></div>`}
   if(v==="crush"){if(!canKind("c","add",u))return noAcc();const pts=pilePts(),cs=crushes().slice().reverse();
-    return `<div class="box" id="crForm"><h2>🏭 ${esc(t("stCrush"))}</h2><p class="hint">${esc(t("stCrushH"))}</p>
+    return `<div class="box" id="crForm"><p class="hint">${esc(t("stCrushH"))}</p>
     ${pts.length?`<div id="crPts">${pts.map(p=>`<button type="button" class="stBig crPick" data-n="${p.n}" data-kg="${p.kg}"><span class="l1">${esc(ptLab(p.n))}</span><span class="l2"><bdi dir="ltr">${esc(kgSp(p.kg))} kg</bdi></span></button>`).join("")}</div>`:`<p class="hint" id="crNone">${esc(t("stCrushNone"))}</p>`}
     ${cs.length?cs.map(c=>`<div class="urow bgRow"><span class="n">${esc(ptLab(c.pt))}</span>${meta(kgSp(c.kg)+" kg",c.by,c.time)}<div class="bgBtns">${fixBtn("c",c.id,"kg")}${bgDelBtn("c",c.id,ptLab(c.pt)+" "+kgSp(c.kg)+" kg")}</div>${fixedNote(c)}</div>`).join(""):""}</div>`}
   if(v==="mc"){if(!vB)return noAcc();
-    return `<div class="box" id="stMc"><h2>⚙️ ${esc(t("stMc"))}</h2><p class="hint">${esc(t("stMc2"))}</p>
+    return `<div class="box" id="stMc"><p class="hint">${esc(t("stMc2"))}</p>
     <div class="cvGrid">${CONV.map(c=>`<button type="button" class="stBig cv" data-cv="${c.n}"><span class="l1">${esc(t("cvN").replace("%n",c.n))}</span><span class="l2">${esc(c[lang]||c.en)}</span></button>`).join("")}</div>
     <button type="button" class="sec" id="stGoAll">📋 ${esc(t("stAll"))}</button></div>`}
   if(v==="conv"){if(!vB)return noAcc();const c=cvOf(BG.cv)||CONV[0];const list=bagsOn(day).filter(b=>+b.cv===c.n),tot=sumBags(list);
@@ -792,24 +797,24 @@ function stockHTML(u){
     ${dayNav(day)}${list.length?list.map(b=>bagRow(b,false)).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`}
     <p class="pres bgSum">${esc(t("bgN"))}: <b id="bgCount">${tot.n}</b> · ${esc(t("bgTotKg"))}: <b id="bgKgTot">${f1(tot.kg,2)}</b></p></div>`}
   if(v==="bagadd"){if(!canKind("b","add",u))return noAcc();const c=cvOf(BG.cv)||CONV[0];
-    return `<div class="box" id="bgAddBox"><h2>📦 ${esc(t("bgAdd").replace("➕ ",""))}</h2>
+    return `<div class="box" id="bgAddBox">
     ${facts([[t("cvT"),esc(cvLab(c.n)),"bgCvF"],[t("bgNo"),`<bdi dir="ltr">${esc(nextBagNo(today()))}</bdi>`,"bgNo"],[t("pDate"),`<bdi dir="ltr">${esc(today())}</bdi>`],[t("bgTime"),`<bdi dir="ltr">${esc(chadHm())}</bdi>`],[t("bgBy"),esc(u.name)]])}
     ${inp("bgKg",t("bgKg"),"","decimal")}<p class="hint">🧪 ${esc(t("geoLater"))}</p><p class="err" id="bgErr"></p>
     <button type="button" id="bgSave">${esc(t("bgSave"))}</button></div>`}
   if(v==="all"){if(!vB)return noAcc();const list=bagsOn(day),tot=sumBags(list);
-    return `<div class="box" id="bgAll"><h2>📋 ${esc(t("stAll"))}</h2>${dayNav(day)}
+    return `<div class="box" id="bgAll">${dayNav(day)}
     ${list.length?list.map(b=>bagRow(b,true)).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`}
     <p class="pres bgSum">${esc(t("bgN"))}: <b id="bgCount">${tot.n}</b> · ${esc(t("bgTotKg"))}: <b id="bgKgTot">${f1(tot.kg,2)}</b></p></div>`}
   if(v==="geo"){if(!geo)return noAcc();const w=bags().filter(b=>sbOf(b)==null);
-    return `<div class="box" id="geoList"><h2>🧪 ${esc(t("geoT"))}</h2><p class="hint" id="geoN">${esc(t("geoCnt").replace("%n",w.length))}</p>
+    return `<div class="box" id="geoList"><p class="hint" id="geoN">${esc(t("geoCnt").replace("%n",w.length))}</p>
     ${w.length?w.map(b=>`<button type="button" class="uli geoB" data-bag="${esc(b.id)}"><span class="ui">🧪</span><span class="ut"><bdi dir="ltr">${esc(b.no)}</bdi><small><bdi dir="ltr">${esc(b.date)}</bdi> · ${esc(cvLab(b.cv))} · <bdi dir="ltr">${f1(b.kg,2)} kg</bdi></small></span><span class="ch">›</span></button>`).join(""):`<p class="hint">${esc(t("geoNone"))}</p>`}</div>`}
   if(v==="sb"){if(!geo)return noAcc();const b=bags().find(x=>x.id===BG.bag);if(!b){BG.v="geo";return stockHTML(u)}
-    return `<div class="box" id="sbForm"><h2>🧪 ${esc(t("geoSb"))}</h2>
+    return `<div class="box" id="sbForm">
     ${facts([[t("bgNo"),`<bdi dir="ltr">${esc(b.no)}</bdi>`],[t("pDate"),`<bdi dir="ltr">${esc(b.date)}</bdi>`],[t("cvT"),esc(cvLab(b.cv))],[t("bgKg"),`<bdi dir="ltr">${f1(b.kg,2)}</bdi>`],[t("bgBy"),esc(b.by||"")]])}
     ${inp("sbV",t("geoSb"),"","decimal")}<p class="err" id="sbErr"></p><button type="button" id="sbSave">${esc(t("geoSave"))}</button></div>`}
   /* menu */
   const nW=geo?bags().filter(b=>sbOf(b)==null).length:0;
-  return `<div class="box" id="stMenu"><h2>📦 ${esc(t("stock"))}</h2>
+  return `<div class="box" id="stMenu">
   ${vK?`<button type="button" class="stBig" id="stGoOre"><b>⛰️</b><span class="l1">${esc(t("stOre"))}</span></button>`:""}
   ${vB?`<button type="button" class="stBig" id="stGoMc"><b>⚙️</b><span class="l1">${esc(t("stMc"))}</span><span class="l2">${esc(t("stMc2"))}</span></button>`:""}
   ${geo?`<button type="button" class="stBig geo" id="stGoGeo"><b>🧪</b><span class="l1">${esc(t("geoT"))}</span><span class="l2" id="geoCnt">${esc(t("geoCnt").replace("%n",nW))}</span></button>`:""}</div>`}
@@ -1013,13 +1018,13 @@ function monRepR(f,to,lab){const ds=days().filter(d=>d.date>=f&&d.date<=to),S={}
  <tr class="tot"><td>${esc(t("pTot"))}</td>${[...EXC.map(e=>"h"+e.n),"te"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x])}</bdi></td>`).join("")}${[...EXC.map(e=>"th"+e.n),"tt"].map(x=>`<td class="nm"><bdi dir="ltr">${f1(S[x],2)}</bdi></td>`).join("")}<td class="nm"><bdi dir="ltr">${f1(S.dig)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.cru)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.ore,2)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(wg)}</bdi></td><td class="nm"><bdi dir="ltr">${f1(S.sb,3)}</bdi></td><td></td></tr></tfoot></table></div></div>`}
 function workHTML(u){const tools=[can("reports")?`<button type="button" class="sec" id="exRep">${esc(t("repT"))}</button>`:"",can("export")?`<button type="button" class="sec" id="exExp">${esc(t("expT"))}</button>`:""].join("");const notes=all("x").sort((a,b)=>String(b.at).localeCompare(String(a.at)));const back="";
  if(PV.v==="new")return stepHTML(u);
- if(PV.v==="days"){const ds=days().reverse();return `<div class="box"><h3>${esc(t("pDays"))}</h3>${ds.length?ds.map(d=>{const c=calc(d);return `<div class="urow"><span class="n">${esc(d.date)}</span><span class="hint">⛏️ ${f1(c.dig)} h · ${f1(c.ore,2)} t</span>${u.admin?`<button type="button" class="sec pRepB" data-d="${esc(d.date)}">${esc(t("pRep"))}</button>`:""}${EXC.map(e=>fixBtn("d",d.id,"r"+e.n)).join("")}${fixBtn("d",d.id,"note")}${fixBtn("d",d.id,"ore")}${fixBtn("d",d.id,"gr")}${fixedNote(d)}</div>`}).join(""):`<p class="hint">${esc(t("pNone"))}</p>`}${back}</div>`}
+ if(PV.v==="days"){const ds=days().reverse();return `<div class="box">${ds.length?ds.map(d=>{const c=calc(d);return `<div class="urow"><span class="n">${esc(d.date)}</span><span class="hint">⛏️ ${f1(c.dig)} h · ${f1(c.ore,2)} t</span>${u.admin?`<button type="button" class="sec pRepB" data-d="${esc(d.date)}">${esc(t("pRep"))}</button>`:""}${EXC.map(e=>fixBtn("d",d.id,"r"+e.n)).join("")}${fixBtn("d",d.id,"note")}${fixBtn("d",d.id,"ore")}${fixBtn("d",d.id,"gr")}${fixedNote(d)}</div>`}).join(""):`<p class="hint">${esc(t("pNone"))}</p>`}${back}</div>`}
  if(PV.v==="day"){const d=days().find(x=>x.date===PV.day);return `<div class="box">${d?dayRep(d):""}${canXls()?`<button type="button" class="xlsB" id="pXls">${esc(t("pXls"))}</button>`:""}<button type="button" id="pPr">${esc(t("pPrint"))}</button>${back}</div>`}
  if(PV.v==="month"){const ms=[...new Set(days().map(d=>d.date.slice(0,7)))].reverse();const m=PV.mon||ms[0]||today().slice(0,7);
   return `<div class="box"><select id="pMon" aria-label="Month">${(ms.length?ms:[m]).map(x=>`<option${x===m?" selected":""}>${x}</option>`).join("")}</select>${monRep(m)}${canXls()?`<button type="button" class="xlsB" id="pXls">${esc(t("pXls"))}</button>`:""}<button type="button" id="pPr">${esc(t("pPrint"))}</button>${back}</div>`}
  return `<div class="grid">${canKind("d","add")?`<button type="button" class="tile" id="pGoNew"><b>➕</b>${esc(t("pNew").replace("➕ ",""))}</button>`:""}
   ${canKind("d","view")?`<button type="button" class="tile sec" id="pGoDays"><b>📅</b>${esc(t("pDays").replace("📅 ",""))}</button>`:""}
-  ${u.admin?`<button type="button" class="tile sec" id="pGoMon"><b>📊</b>${esc(t("pMonth").replace("📊 ",""))}</button><button type="button" class="tile sec" id="pRefF"><b>⛽</b>${esc(t("pRef").replace("🔄 ",""))}</button>`:""}</div><p class="hint" id="pRefOut"></p>
+  </div>
   <div class="box"><h3>${esc(t("pNotes"))}</h3>
   ${canKind("x","add")?`<textarea id="exTxt" rows="3" data-draft="exTxt" autocomplete="off" spellcheck="true" autocorrect="on" autocapitalize="sentences"></textarea><p class="hint" id="drNote" style="display:none">${esc(t("draft"))}</p>
   <button type="button" id="exAdd">${esc(t("exAdd"))}</button>`:""}
@@ -1033,7 +1038,7 @@ function bindWork(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const go=
  document.querySelectorAll(".pRepB").forEach(b=>b.onclick=()=>{PV.day=b.dataset.d;go("day")});
  const ms=$("pMon");if(ms)ms.onchange=()=>{PV.mon=ms.value;render()};
  if(PV.v==="new"){const d=ndGet(),s=PV.step,e=EXC[s-1];
-  const keep=()=>{if(s===0&&$("pDate")){const nd_=$("pDate").value||today();if(nd_!==d.date){EXC.forEach(x=>excClearPR(d,x));d.date=nd_}}if(e){excSet(d,"p",e,$("pP").value);excSet(d,"r",e,$("pR").value);const th=$("pTh").value.trim(),tm=$("pTm").value.trim();const tv=(th===""&&tm==="")?"":String((num(th)||0)*60+(num(tm)||0));excSet(d,"t",e,tv);$("pT").value=d["t"+e.n]}if($("pCru")){d.cru=$("pCru").value;d.ore=$("pOre").value;d.gr=$("pGr").value}if($("pNo"))d.note=$("pNo").value;ndSet(d)};
+  const keep=()=>{if(s===0&&$("pDate")){const nd_=$("pDate").value||today();if(nd_!==d.date){EXC.forEach(x=>excClearPR(d,x));d.date=nd_}}if(e){excSet(d,"p",e,$("pP").value);excSet(d,"r",e,$("pR").value);const th=$("pTh").value.trim(),tm=$("pTm").value.trim();const tv=(th===""&&tm==="")?"":String((num(th)||0)*60+(num(tm)||0));excSet(d,"t",e,tv);$("pT").value=d["t"+e.n]}if($("pCru")){d.cru=$("pCru").value;if($("pOre"))d.ore=$("pOre").value;d.gr=$("pGr").value}if($("pNo"))d.note=$("pNo").value;ndSet(d)};
   const show=()=>{keep();const o=$("pOut");if(!o)return;const c=calc(d);if(!e){o.innerHTML=`${esc(t("pSb"))}: <b>${f1(c.sb,3)}</b>`;return}const th=c["th"+e.n];o.innerHTML=`${esc(t("pTravE"))} = <b id="pTrO">${th==null?"—":f1(th,2)}</b> h<br>${esc(t("pHrs"))}: <b>${f1(c["h"+e.n])}</b> · ${esc(t("pDig"))}: <b>${f1(c["g"+e.n])}</b>`};
   document.querySelectorAll(".box input,.box textarea").forEach(i=>i.oninput=show);show();
   if(e){on("pFuelGo",()=>fuelAsk(e));fuelAsk(e)}
@@ -1101,9 +1106,9 @@ function shareRep(how,def,D){const F=repFiles(def,D),list=[F.p,F.x].filter(Boole
 window.TMC.shareRep=shareRep;window.TMC.repFiles=repFiles;
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
-  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
-  if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
-  return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
+  if(isDep(u))return `<div class="box depBox" id="canBox"><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
+  if(u.admin)return `<div class="box"><p><b>${esc(t("canAll"))}</b></p></div>`;
+  return `<div class="box" id="canBox"><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
 function permTicks(u){
   if(u.admin||u.status!=="active"&&u.status!=="pending")return "";
@@ -1121,7 +1126,7 @@ function usersHTML(me_){
    ${me_.admin&&(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm sec" data-ua="unblock" data-id="${esc(u.id)}">${esc(t("unblock"))}</button>`:""}
    ${me_.admin&&u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}${depCtl(u,me_)}</div>${me_.admin&&!isDep(u)?permTicks(u):""}</div>`:""}</div>`};
   const pend=U.filter(u=>u.status==="pending"),rest=U.filter(u=>u.status!=="pending").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  return `<div class="box"><h3>⏳ ${esc(t("pend"))}</h3>${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box"><h3>👥 ${esc(t("users"))}</h3>${rest.map(row).join("")}</div>`;
+  return `<div class="box">${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box">${rest.map(row).join("")}</div>`;
 }
 function bindUsers(){
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.open?null:b.dataset.open;render()});
@@ -1160,7 +1165,7 @@ function shareViaWhatsApp(){
 }
 function shareQrHTML(){
   const url=appShareUrl();
-  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button></div>`;
+  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button>${insHTML()}</div>`;
 }
 function drawShareQr(){
   const cv=$("shareQrCv"),url=appShareUrl(),out=$("shareQrUrl");
@@ -1169,29 +1174,28 @@ function drawShareQr(){
   if(window.TMCQR&&typeof TMCQR.draw==="function"){TMCQR.draw(cv,url);return}
   cv.style.display="none";
 }
-function openShareQr(){shareQr=1;syncScr=0;render();scrollTo(0,0)}
-function openSyncScr(){syncScr=1;shareQr=0;render();scrollTo(0,0)}
+function openShareQr(){tab="share";shareQr=0;syncScr=0;render();scrollTo(0,0)}
+function openSyncScr(){tab="sync";shareQr=0;syncScr=0;render();scrollTo(0,0)}
 function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
-  return `<div class="box" id="syncScrBox"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleString()):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
+  return `<div class="box" id="syncScrBox"><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleString()):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
   ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-nodirty name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
   <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-nodirty name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
-  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>`;
+  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}${u.admin?`<button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button>`:""}</div>`;
 }
 window.TMC.appShareUrl=appShareUrl;window.TMC.shareViaWhatsApp=shareViaWhatsApp;window.TMC.openShareQr=openShareQr;window.TMC.openSyncScr=openSyncScr;
 /* ==== SHARE APP END ==== */
 function settingsHTML(u){
-  return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
-  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
-  <div class="box"><h3>ℹ️ ${esc(t("ver"))} <bdi dir="ltr" id="sVer">${esc(verLabel())}</bdi></h3>${u.admin?`<button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p>`:""}</div>
-  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
-  <div class="box">${insHTML()}<button type="button" class="sec loBand" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  return `<div class="box">${langBtns()}</div>
+  <div class="box"><button type="button" class="sec" id="hCan" data-tab="can">✅ ${esc(t("can"))}</button><button type="button" id="sSyncB" data-tab="sync">🔄 ${esc(t("sync"))}</button></div>
+  <div class="box"><p class="verL"><b>ℹ️ ${esc(t("ver"))} <bdi dir="ltr" id="sVer">${esc(verLabel())}</bdi></b></p>${u.admin?`<button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p>`:""}</div>`;
 }
 function bindMain(u){
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shareQr=0;syncScr=0;if(tab==="stock"&&window.TMC&&TMC.BG)TMC.BG.v="menu";render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==="work"&&b.closest(".tiles")){PV.v=b.dataset.pv||"menu";PV.fh=b.dataset.pv?1:0};shareQr=0;syncScr=0;if(tab==="stock"&&window.TMC&&TMC.BG)TMC.BG.v="menu";render()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();
+  on("hSync",()=>syncNow());on("hRefF",()=>{const o=$("hRefOut");o.textContent="…";api({action:"fuelRefresh",token:sTok()||undefined,device:"app",since:0,changes:[]}).then(j=>{o.textContent=j.ok?"✅ "+((j.fuel||{}).changed||0):t("noAccess");syncNow()}).catch(()=>{o.textContent=t("ncT")})});on("hWa",shareViaWhatsApp);if(tab==="share")drawShareQr();
+  document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;L.set("lang",lang);render()});
   on("sSave",()=>{L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
@@ -1379,7 +1383,7 @@ function fdrFill(d){const V=$("view");if(!V||!d||!d.v)return;Object.keys(d.v).fo
 function fdrWhen(ts){const d=new Date(+ts||Date.now()),z=n=>(n<10?"0":"")+n,lg=typeof lang==="string"?lang:"en",loc=lg==="af"?"af-ZA":lg==="fr"?"fr-FR":lg==="ar"?"ar-TD":"en-GB";
   return (d.toDateString()===new Date().toDateString()?"":d.toLocaleDateString(loc,{day:"numeric",month:"short"})+" ")+z(d.getHours())+":"+z(d.getMinutes())}
 function fdrAfter(){const u=me(),V=$("view");if(!u||!V)return;
-  if(!FDR.booted){FDR.booted=1;fdrList(u);const c=formDraftGet("cur",u);if(c&&c.k&&!fdrOn()&&fdrOpen(c.k))return}   /* app opened again → straight back into the half-done form */
+  if(!FDR.booted){FDR.booted=1;fdrList(u)}   /* v1.15.0: the app always opens on Home; a half-done form waits under "Unfinished entries" on Home (Continue) */
   const f=fdrOn();let id="";try{id=f?f.id():""}catch(e){}
   if(FDR.putFor){const was=FDR.putFor;FDR.putFor="";if(id!==was)fdrDrop(was,u)}   /* the Save (or Delete) closed the form → draft done */
   if(f&&id){const d=formDraftGet(id,u);
@@ -1457,12 +1461,14 @@ NAV.ups.unshift(()=>{
     if(typeof window.TMC.prodKeep==="function")try{TMC.prodKeep()}catch(e){}
     if(PV.v==="new"&&PV.step>0){PV.step--;return true}
     if(PV.v==="day"){PV.v="days";return true}
+    if(PV.v==="days"&&PV.fh){PV.fh=0;PV.v="menu";tab="home";return true}   /* Days opened from the Home tile: Back goes straight to Home */
     if(PV.v&&PV.v!=="menu"){PV.v="menu";return true}
     tab="home";return true;
   }
   if(tab==="users"&&typeof openU!=="undefined"&&openU){openU=null;return true}
-  if(tab==="reports")return false;
-  if(tab==="settings"||tab==="can"){tab="home";return true}
+  if(tab==="reports"){if(typeof rp!=="undefined"&&rp.id&&REPORTS.length>1)return false;tab="home";return true}
+  if(tab==="can"||tab==="sync"){tab="settings";return true}
+  if(tab==="settings"||tab==="share"||tab==="users"){tab="home";return true}
   return false;
 });
 /* VER 10 BACK END + VER 12 SAVE-CLOSE */
@@ -1471,6 +1477,10 @@ NAV.ups.push(()=>{if(typeof shareQr!=="undefined"&&shareQr){shareQr=0;return tru
 NAV.keys.push(o=>{if(typeof shareQr!=="undefined"&&shareQr)o.qr=1;if(typeof syncScr!=="undefined"&&syncScr)o.sy=1;return o});
 NAV.sets.push(o=>{if(typeof shareQr!=="undefined")shareQr=o.qr?1:0;if(typeof syncScr!=="undefined")syncScr=o.sy?1:0});
 
+/* v1.15.0 ALWAYS OPEN ON HOME: on start, reload and resume the app is on Home. The half-done form is kept first (see fdrKeep) and shows under "Unfinished entries". */
+{let hid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){hid=1;return}
+  if(hid&&me()&&tab!=="home"){try{fdrKeep()}catch(e){}tab="home";if(window.TMC&&TMC.BG)TMC.BG.v="menu";PV.v="menu";PV.step=0;openU=null;rp.id=null;shareQr=0;syncScr=0;NAV.st=[];NAV.skip=1;render();try{scrollTo(0,0)}catch(e){}}
+  hid=0})}
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
 })();
