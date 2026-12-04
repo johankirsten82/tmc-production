@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.15.0",
+  "VERSION": "1.15.1",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -1236,8 +1236,9 @@ function paintNc(){const w=$("ncW");if(!w)return;const off=!sUrl(),show=off||net
   w.innerHTML=`<b>${esc(t("ncT"))}</b><span>${esc(off?t("ncOff"):t("ncH"))}</span>${off?"":`<button type="button" id="ncB">${esc(t("retry"))}</button>`}`;
   const b=$("ncB");if(b)b.onclick=()=>{if(syncOn())syncNow();else api({action:"status",name:"x"}).catch(()=>{})}}
 function paintSync(){paintNc();
-  const d=$("sDot");if(d)d.className="dot "+(!syncOn()?"":sState==="busy"?"busy":sState==="err"||!navigator.onLine?"err":sState==="ok"?"ok":"");
-  const tm=$("sTime");if(tm){const lo=+(L.get("lastOk")||0),d0=new Date(lo);tm.textContent=lo?(new Date().toDateString()===d0.toDateString()?d0.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):d0.toLocaleDateString([],{day:"numeric",month:"short"})+" "+d0.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})):"—"}
+  const lo=+(L.get("lastOk")||0);   /* v1.15.1: green = connected and synced, red = anything else (never grey); time always shown, 24-hour, no date */
+  const d=$("sDot");if(d)d.className="dot "+(syncOn()&&navigator.onLine&&sState!=="err"&&(sState==="ok"||lo>0)?"ok":"err");
+  const tm=$("sTime");if(tm){const d0=lo?new Date(lo):new Date(),h24=x=>String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0");tm.textContent=h24(d0)}
   const s=$("sLine");if(s)s.textContent=!syncOn()?t("syncOff"):!navigator.onLine?t("offline"):sState==="err"?t("syncErr"):t("synced");
   const w=$("pendW");if(!w)return;const n=sUrl()?pending():0;
   if(!n){pendSince=0;w.style.display="none";return}if(!pendSince)pendSince=Date.now();
@@ -1321,12 +1322,15 @@ function navAsk(yes){
 function navClear(){const u=me();if(u)document.querySelectorAll("#view [data-draft]").forEach(el=>L.del(dKey(u,el.dataset.draft)));NAV.clear.forEach(f=>{try{f()}catch(e){}});formDirty=0;NAV.sticky=0}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".navBack");if(!b)return;if(NAV.pass||!navDirty()){NAV.up=1;return}
   e.preventDefault();e.stopImmediatePropagation();navAsk(()=>{navClear();NAV.pass=1;try{b.click()}finally{NAV.pass=0}})},true);
+function navTabRoot(){if(tab==="users")return true;if(tab==="settings")return !(typeof syncScr!=="undefined"&&syncScr);if(tab==="share")return !(typeof shareQr!=="undefined"&&shareQr);if(tab==="reports")return !(typeof rp!=="undefined"&&rp.id&&REPORTS.length>1);return false}
 function navAfter(){
   const V=$("view");if(!V||!me())return;
   const k=navKey();
   if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
   NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
   if(tab==="home"){NAV.st=[];return}
+  /* v1.15.1: the 5 bottom-tab screens have no Back (leave by tapping another tab); inner screens keep Back at the top */
+  if(navTabRoot())return;
   V.insertAdjacentHTML("afterbegin",`<button type="button" class="navBack" id="navBack">${esc(t("navBack"))}</button>`);$("navBack").onclick=navGoBack;
 }
 /* typing stays "unsaved" across redraws of the SAME screen until a save or a screen change */
