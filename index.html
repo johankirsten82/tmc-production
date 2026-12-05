@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.16.0",
+  "VERSION": "1.17.0",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -44,7 +44,7 @@
     {"id":"geology","icon":"🧪","en":"Geology","fr":"Géologie","ar":"الجيولوجيا","af":"Geologie"}
   ],
   "PERM_DEFAULT": ["view","add"],
-  "PERM_KINDS": {"x":{"view":"view","add":"add"},"d":{"view":"view","add":"add"},"f":{"view":"view","add":"adminonly"},"b":{"view":"view","add":"add"},"k":{"view":"view","add":"add"},"p":{"view":"view","add":"add"},"s":{"view":"view","add":"geology"},"c":{"view":"view","add":"add"}}
+  "PERM_KINDS": {"x":{"view":"view","add":"add"},"d":{"view":"view","add":"add"},"f":{"view":"view","add":"adminonly"},"b":{"view":"view","add":"add"},"k":{"view":"view","add":"add"},"p":{"view":"view","add":"add"},"s":{"view":"view","add":"geology"},"c":{"view":"view","add":"add"},"g":{"view":"view","add":"add"},"gp":{"view":"adminonly","add":"add"}}
 }/*END*/;</script>
 <title>TMC Production</title>
 <link rel="manifest" href="manifest.json">
@@ -201,6 +201,26 @@ main{padding-bottom:calc(var(--tabh,86px) + env(safe-area-inset-bottom,0px) + 24
 }
 
 .pAtt{display:flex;gap:10px;margin:6px 0 12px}.pAttB{flex:1;min-height:64px;font-size:20px;font-weight:700;border-radius:14px;border:3px solid #cbd5e1;background:#fff;color:#111}.pAttB.on{border-color:#16a34a;background:#dcfce7}
+/* Dispatch (GDN) — big buttons, same Production look */
+.phPick{display:flex;gap:8px}.phPick label{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:12px;font-weight:700;font-size:17px;padding:6px;margin:4px 0;cursor:pointer}.phPick label.alt{background:#fff;color:var(--c);border:2px solid var(--c)}.phPick input{display:none}
+.gdPhPrev{margin:6px 0 10px;text-align:center}.gdPhPrev img{max-width:100%;max-height:140px;border-radius:12px;border:2px solid #bbf7d0}
+.gdMode,.gdDest{display:flex;gap:10px;margin:6px 0 12px}.gdMode button,.gdDest button{flex:1;min-height:64px;margin:0;font-size:18px;font-weight:700;border-radius:14px;border:3px solid #cbd5e1;background:#fff;color:#0f172a}
+.gdMode button.on,.gdDest button.on{border-color:#16a34a;background:#dcfce7}
+.gdBag{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;margin:6px 0;padding:10px 12px;text-align:start;border:3px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:14px;font-weight:700}
+.gdBag.on{border-color:#16a34a;background:#dcfce7}.gdBag .n{flex:1}.gdBag small{display:block;font-weight:600;color:#475569}
+.gdCard{border:2px solid #bbf7d0;border-radius:14px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.gdCard .no{font-size:20px;font-weight:800;margin:0 0 6px}
+.gdCard p{margin:4px 0;font-size:16px}.gdCard .st{font-weight:800;color:#a16207}
+.gdActs{display:flex;gap:10px;margin-top:10px}.gdActs button{flex:1;min-height:64px;margin:0;font-size:20px;font-weight:800}
+.gdLabs{margin:10px 0 4px;font-weight:800;font-size:18px}
+.cvPick{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 12px}
+.cvPick button{min-height:58px;margin:0;border:3px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:14px;font-weight:700}
+.cvPick button.on{border-color:#16a34a;background:#dcfce7}
+#gdForm .gdLabs{margin:6px 0 2px}#gdForm input{margin:2px 0}#gdForm .hint{margin:4px 0 6px}#gdForm #gdSave{margin:8px 0 0}
+#gdWhatBox{max-height:88px;overflow:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
+.gdRow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gdRow2 .plab,.gdRow2 input{width:100%;margin:4px 0}
+.gdPhPrev{margin:2px 0 6px;font-weight:700;color:#065f46}.gdPhPrev img{max-height:48px;margin-top:4px}
+.gdPickN{margin:0 0 6px;font-weight:700;color:#065f46}.gdWaitL{margin:0 0 8px;font-size:16px;line-height:1.35}#rpOut .rGdnL th,#rpOut .rGdnL td{padding:8px 10px}
 </style></head><body>
 <div id="app"></div>
 <script src="shared/qr.js"></script>
@@ -473,8 +493,8 @@ window.TMC.fitTabs=fitTabs;
 addEventListener("resize",fitTabs);
 
 /* v1.15.0 NEW STANDARD LAYOUT (Johan, 1-2 Dec 2026): Home tiles = the work screens only (Production, Stock); the bottom bar never repeats them. */
-function tilesOf(u){return [...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[])]}
-const TABOF={work:"home",stock:"home",can:"settings",sync:"settings"};
+function tilesOf(u){return [...(workOk(u)?[["work","📋"]]:[]),...(canKind("b","view",u)?[["stock","📦"]]:[]),...((canKind("g","view",u)||canKind("g","add",u))?[["dispatch","🚚"]]:[])]}
+const TABOF={work:"home",stock:"home",dispatch:"home",can:"settings",sync:"settings"};
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
 function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${(TABOF[tab]||tab)===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc((k==="home"?"🏠 ":"")+t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
 window.TMC.render=render;
@@ -588,6 +608,7 @@ function viewHTML(u){
   if(tab==="share")return shareQrHTML();
   if(tab==="sync")return syncHTML(u);
   if(tab==="stock")return stockHTML(u);
+  if(tab==="dispatch")return dispatchHTML(u);
   if(tab==="reports")return repScreenHTML(u);
   if(tab==="can")return canHTML(u);
   const np=users().filter(x=>x.status==="pending").length;
@@ -905,6 +926,243 @@ addReport({id:"bags",title:{en:"Bags report",fr:"Rapport des sacs",ar:"تقري�
 addReport({id:"ore",title:{en:"Ore report",fr:"Rapport du minerai",ar:"تقرير الخام",af:"Erts-verslag"},cols:[{key:"kg",label:"bgKg",num:true,d:2,sum:true}],
   rows:(f,to)=>bucketsIn(f,to).map(x=>({kg:num(x.kg)})),
   html:D=>secHTML("⛰️ "+t("repOre"),D,oreSecs(D)),xlsx:D=>secXlsx(t("repOre"),D,oreSecs(D),[26,16,18,22],repName(t("repOre"),D))});
+
+/* ==================== DISPATCH (GDN) — Johan 5 Dec 2026 ====================
+   Kind g = one Goods Dispatch Note {id,no,date,time,mode,bags,cv,qty,dest,destName,plate,driver,waybill,photo,by,at,st}.
+   st: wait = waiting for approval (stock stays); ok = approved (bags leave stock); no = rejected (stock stays).
+   Only the main Admin (jakirsten) can approve or reject. Staff may only add. Bags stay in history; approved bags are no longer free. */
+Object.assign(T.en,{
+  dispatch:"Dispatch",gdNew:"➕ New Dispatch",gdWait:"⏳ Waiting for approval",gdWaitN:"%n waiting",gdAll:"All dispatches",
+  gdWhat:"What goes out",gdPickBags:"🎒 Pick bags",gdByType:"📦 Product type",gdQty:"How many bags",
+  gdWhere:"Where to",gdSite:"🏗️ TMC site",gdCust:"🤝 Customer",gdDest:"Name",gdPlate:"Truck plate",gdDriver:"Driver name",
+  gdWay:"Waybill no. (optional)",gdPhoto:"Photo",gdSave:"💾 Save Dispatch",gdSaved:"⏳ Saved — waiting for approval",
+  gdNeedWhat:"Pick bags, or a product and how many.",gdNeedWhere:"Pick TMC site or Customer, then the name.",
+  gdNeedTruck:"Type the truck plate and the driver name.",gdNo:"GDN number",
+  gdStWait:"⏳ Waiting for approval",gdStOk:"✅ Approved — stock out",gdStNo:"❌ Rejected",
+  gdApprove:"✅ Approve",gdReject:"❌ Reject",gdNone:"No dispatches yet.",gdNoneW:"Nothing waiting.",
+  gdOnlyAdm:"Only the main Admin can approve.",gdLeft:"What's left",gdOut:"What went out",gdRep:"Dispatch",
+  gdTo:"To",gdOkDone:"Approved. Stock is out.",gdRejDone:"Rejected. Stock stays.",
+  gdNeedStock:"Not enough bags left of that type.",gdBagUsed:"Those bags are already on another Dispatch.",
+  gdPhOk:"Photo added",
+  gdRejQ:"Reject this Dispatch? The stock stays.",gdRes:"Reserved by waiting Dispatches (still in stock)"
+});
+Object.assign(T.fr,{
+  dispatch:"Expédition",gdNew:"➕ Nouvelle expédition",gdWait:"⏳ En attente d'approbation",gdWaitN:"%n en attente",gdAll:"Toutes les expéditions",
+  gdWhat:"Ce qui sort",gdPickBags:"🎒 Choisir des sacs",gdByType:"📦 Type de produit",gdQty:"Combien de sacs",
+  gdWhere:"Destination",gdSite:"🏗️ Site TMC",gdCust:"🤝 Client",gdDest:"Nom",gdPlate:"Plaque du camion",gdDriver:"Chauffeur",
+  gdWay:"Lettre de voiture (facultatif)",gdPhoto:"Photo",gdSave:"💾 Enregistrer l'expédition",gdSaved:"⏳ Enregistré — en attente d'approbation",
+  gdNeedWhat:"Choisissez des sacs, ou un produit et le nombre.",gdNeedWhere:"Choisissez Site TMC ou Client, puis le nom.",
+  gdNeedTruck:"Saisissez la plaque du camion et le nom du chauffeur.",gdNo:"N° GDN",
+  gdStWait:"⏳ En attente d'approbation",gdStOk:"✅ Approuvé — stock sorti",gdStNo:"❌ Refusé",
+  gdApprove:"✅ Approuver",gdReject:"❌ Refuser",gdNone:"Aucune expédition.",gdNoneW:"Rien en attente.",
+  gdOnlyAdm:"Seul l'Admin principal peut approuver.",gdLeft:"Stock restant",gdOut:"Sorties",gdRep:"Expédition",
+  gdTo:"Vers",gdOkDone:"Approuvé. Le stock est sorti.",gdRejDone:"Refusé. Le stock reste.",
+  gdNeedStock:"Pas assez de sacs de ce type.",gdBagUsed:"Ces sacs sont déjà sur une autre expédition.",
+  gdPhOk:"Photo ajoutée",
+  gdRejQ:"Refuser cette expédition ? Le stock reste.",gdRes:"Réservé par des expéditions en attente (encore en stock)"
+});
+Object.assign(T.ar,{
+  dispatch:"إرسال",gdNew:"➕ إرسال جديد",gdWait:"⏳ بانتظار الموافقة",gdWaitN:"%n بانتظار الموافقة",gdAll:"كل الإرسالات",
+  gdWhat:"ما يخرج",gdPickBags:"🎒 اختيار الأكياس",gdByType:"📦 نوع المنتج",gdQty:"كم كيساً",
+  gdWhere:"إلى أين",gdSite:"🏗️ موقع TMC",gdCust:"🤝 زبون",gdDest:"الاسم",gdPlate:"لوحة الشاحنة",gdDriver:"السائق",
+  gdWay:"بوليصة الشحن (اختياري)",gdPhoto:"صورة",gdSave:"💾 حفظ الإرسال",gdSaved:"⏳ محفوظ — بانتظار الموافقة",
+  gdNeedWhat:"اختر أكياساً، أو نوعاً والعدد.",gdNeedWhere:"اختر موقع TMC أو زبوناً، ثم الاسم.",
+  gdNeedTruck:"اكتب لوحة الشاحنة واسم السائق.",gdNo:"رقم GDN",
+  gdStWait:"⏳ بانتظار الموافقة",gdStOk:"✅ موافق عليه — خرج المخزون",gdStNo:"❌ مرفوض",
+  gdApprove:"✅ موافقة",gdReject:"❌ رفض",gdNone:"لا توجد إرسالات بعد.",gdNoneW:"لا شيء بانتظار الموافقة.",
+  gdOnlyAdm:"فقط المسؤول الرئيسي يمكنه الموافقة.",gdLeft:"المتبقي",gdOut:"ما خرج",gdRep:"إرسال",
+  gdTo:"إلى",gdOkDone:"تمت الموافقة. خرج المخزون.",gdRejDone:"رُفض. المخزون يبقى.",
+  gdNeedStock:"لا توجد أكياس كافية من هذا النوع.",gdBagUsed:"هذه الأكياس على إرسال آخر بالفعل.",
+  gdPhOk:"تمت إضافة الصورة",
+  gdRejQ:"رفض هذا الإرسال؟ المخزون يبقى.",gdRes:"محجوز لإرسالات بانتظار الموافقة (ما زال في المخزون)"
+});
+Object.assign(T.af,{
+  dispatch:"Versending",gdNew:"➕ Nuwe versending",gdWait:"⏳ Wag vir goedkeuring",gdWaitN:"%n wag",gdAll:"Alle versendings",
+  gdWhat:"Wat uitgaan",gdPickBags:"🎒 Kies sakke",gdByType:"📦 Produksoort",gdQty:"Hoeveel sakke",
+  gdWhere:"Waarheen",gdSite:"🏗️ TMC-terrein",gdCust:"🤝 Kliënt",gdDest:"Naam",gdPlate:"Troknommer",gdDriver:"Bestuurder",
+  gdWay:"Vragbriefnr. (opsioneel)",gdPhoto:"Foto",gdSave:"💾 Stoor versending",gdSaved:"⏳ Gestoor — wag vir goedkeuring",
+  gdNeedWhat:"Kies sakke, of 'n produk en hoeveel.",gdNeedWhere:"Kies TMC-terrein of Kliënt, dan die naam.",
+  gdNeedTruck:"Tik die troknommer en die bestuurder se naam.",gdNo:"GDN-nommer",
+  gdStWait:"⏳ Wag vir goedkeuring",gdStOk:"✅ Goedgekeur — voorraad uit",gdStNo:"❌ Afgekeur",
+  gdApprove:"✅ Keur goed",gdReject:"❌ Keer af",gdNone:"Nog geen versendings nie.",gdNoneW:"Niks wag nie.",
+  gdOnlyAdm:"Net die hoof-Admin kan goedkeur.",gdLeft:"Wat oor is",gdOut:"Wat uitgegaan het",gdRep:"Versending",
+  gdTo:"Na",gdOkDone:"Goedgekeur. Die voorraad is uit.",gdRejDone:"Afgekeur. Die voorraad bly.",
+  gdNeedStock:"Nie genoeg sakke van daardie soort oor nie.",gdBagUsed:"Daardie sakke is al op 'n ander versending.",
+  gdPhOk:"Foto bygevoeg",
+  gdRejQ:"Keer hierdie versending af? Die voorraad bly.",gdRes:"Gereserveer deur wagende versendings (nog in voorraad)"
+});
+let DS={v:"menu",id:null,mode:"bags",dest:"",sel:{},ph:"",cv:null,qty:"",gdDest:"",gdPlate:"",gdDriver:"",gdWay:""};
+function gdTxt(id,lab,val){return `<label class="plab" for="${id}">${esc(lab)}</label><input id="${id}" type="text" value="${esc(val||"")}" autocomplete="off" spellcheck="true" autocorrect="on">`}
+function gdKeep(){["gdDest","gdPlate","gdDriver","gdWay","gdQty"].forEach(id=>{const e=$(id);if(e)DS[id]=e.value});if($("gdQty"))DS.qty=$("gdQty").value}
+function gdns(){return all("g").filter(d=>d&&d.no).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.no).localeCompare(String(a.no)))}
+function gdWaitList(){return gdns().filter(d=>d.st==="wait")}
+/* a Dispatch counts on the day it was APPROVED (Chad date); until then it only waits */
+function gdOutDay(d){if(d&&d.apAt){const t0=Date.parse(d.apAt);if(isFinite(t0))return new Date(t0+36e5).toISOString().slice(0,10)}return d&&d.date||""}
+function gdOutList(f,to){return gdns().filter(d=>d.st==="ok"&&gdOutDay(d)>=f&&gdOutDay(d)<=to)}
+function gdBusyIds(skip){const s={};gdns().forEach(d=>{if(d.st!=="wait"&&d.st!=="ok")return;if(skip&&d.id===skip)return;(d.bags||[]).forEach(b=>{if(b&&b.id)s[b.id]=d.no})});return s}
+/* in stock = every bag not on an APPROVED Dispatch (a waiting Dispatch only reserves, so the stock has not dropped) */
+function bagsStock(){const out={};gdns().forEach(d=>{if(d.st==="ok")(d.bags||[]).forEach(b=>{if(b&&b.id)out[b.id]=1})});return bags().filter(b=>!out[b.id])}
+function bagsReserved(){const r={};gdns().forEach(d=>{if(d.st==="wait")(d.bags||[]).forEach(b=>{if(b&&b.id)r[b.id]=1})});return bags().filter(b=>r[b.id])}
+function bagsFree(skip){const busy=gdBusyIds(skip);return bags().filter(b=>!busy[b.id])}
+function nextGdnNo(date){const code="GDN-"+bagCode(date||today());let m=0;gdns().forEach(d=>{const a=/-(\d+)$/.exec(String(d.no||""));if(String(d.no||"").indexOf(code)===0&&a)m=Math.max(m,+a[1])});return code+"-"+String(m+1).padStart(3,"0")}
+function gdWhatTxt(d){if(!d)return "";if(d.mode==="type"&&!(d.bags||[]).length)return cvLab(d.cv)+" × "+(d.qty||0);return (d.bags||[]).map(b=>b.no+" · "+cvLab(b.cv)+" · "+f1(b.kg,1)+" kg").join("\n")}
+function gdWhereTxt(d){return (d.dest==="cust"?t("gdCust"):t("gdSite"))+" · "+(d.destName||"")}
+function gdStTxt(d){return t(d.st==="ok"?"gdStOk":d.st==="no"?"gdStNo":"gdStWait")}
+function gdPhotoOf(d){const r=d&&R["gp:"+d.id];return r&&!r.del&&r.data&&r.data.p?r.data.p:""}
+function gdCard(d,u,acts){return `<div class="gdCard" data-gid="${esc(d.id)}"><div class="no" dir="ltr">${esc(d.no)}</div>
+  <p class="st">${esc(gdStTxt(d))}</p>
+  <p>${esc(gdWhatTxt(d)).replace(/\n/g,"<br>")}</p>
+  <p>${esc(gdWhereTxt(d))}</p>
+  <p dir="ltr">🚚 ${esc(d.plate||"")} · ${esc(d.driver||"")}${d.waybill?" · "+esc(d.waybill):""}</p>
+  <p class="hint">${esc(d.by||"")} · <bdi dir="ltr">${esc(d.date||"")} ${esc(d.time||"")}</bdi></p>
+  ${gdPhotoOf(d)?`<div class="gdPhPrev"><img src="${gdPhotoOf(d)}" alt=""></div>`:(d.photo?`<p class="hint">📷 ✔</p>`:"")}
+  ${acts&&isMain(u)&&d.st==="wait"?`<div class="gdActs"><button type="button" data-gdok="${esc(d.id)}">${esc(t("gdApprove"))}</button><button type="button" class="red" data-gdno="${esc(d.id)}">${esc(t("gdReject"))}</button></div>`:""}
+  </div>`}
+function gdPhotoHTML(){return `<div class="phPick" id="gdPh"><label class="phCam"><input type="file" accept="image/*" capture="environment" id="gdPhCam">${esc(t("phTake"))}</label><label class="alt phGal"><input type="file" accept="image/*" id="gdPhGal">${esc(t("phPick"))}</label></div><div class="gdPhPrev" id="gdPhPrev">${DS.ph?esc(t("gdPhOk")):""}</div>`}
+function dispatchHTML(u){
+  if(!(canKind("g","view",u)||canKind("g","add",u)))return noAcc();
+  const v=DS.v||"menu";
+  if(v==="new"){
+    if(!canKind("g","add",u))return noAcc();
+    const free=bagsFree(),ordered=free.filter(b=>DS.sel[b.id]).concat(free.filter(b=>!DS.sel[b.id]));
+    const bagsBlock=ordered.length?ordered.map(b=>`<button type="button" class="gdBag${DS.sel[b.id]?" on":""}" data-bid="${esc(b.id)}"><span class="n" dir="ltr">${esc(b.no)}<small>${esc(cvLab(b.cv))} · ${esc(f1(b.kg,1))} kg${sbOf(b)!=null?" · Sb "+f1(sbOf(b),1)+"%":""}</small></span></button>`).join(""):`<p class="hint">${esc(t("bgNone"))}</p>`;
+    const typeBlock=`<div class="cvPick">${CONV.map(c=>`<button type="button" data-cv="${c.n}" class="${+DS.cv===c.n?"on":""}">${esc(t("cvN").replace("%n",c.n)+" "+(c[lang]||c.en))}</button>`).join("")}</div>
+      ${inp("gdQty",t("gdQty"),DS.qty||"","numeric")}`;
+    return `<div class="box" id="gdForm" data-form="gdn">
+      <p class="gdLabs">${esc(t("gdWhat"))}</p>
+      <div class="gdMode"><button type="button" id="gdModeBags" class="${DS.mode!=="type"?"on":""}">${esc(t("gdPickBags"))}</button><button type="button" id="gdModeType" class="${DS.mode==="type"?"on":""}">${esc(t("gdByType"))}</button></div>
+      <div id="gdWhatBox">${DS.mode==="type"?typeBlock:bagsBlock}</div>
+      <p class="gdLabs">${esc(t("gdWhere"))}</p>
+      <div class="gdDest"><button type="button" id="gdSite" class="${DS.dest==="site"?"on":""}">${esc(t("gdSite"))}</button><button type="button" id="gdCust" class="${DS.dest==="cust"?"on":""}">${esc(t("gdCust"))}</button></div>
+      ${gdTxt("gdDest",t("gdDest"),DS.gdDest)}
+      <div class="gdRow2"><div>${gdTxt("gdPlate",t("gdPlate"),DS.gdPlate)}</div><div>${gdTxt("gdDriver",t("gdDriver"),DS.gdDriver)}</div></div>
+      ${gdTxt("gdWay",t("gdWay"),DS.gdWay)}
+      <p class="gdLabs">${esc(t("gdPhoto"))}</p>
+      ${gdPhotoHTML()}
+      <p class="hint">${esc(u.name)} · <bdi dir="ltr">${esc(today())} ${esc(chadHm())}</bdi></p>
+      <p class="err" id="gdErr"></p>
+      <button type="button" id="gdSave">${esc(t("gdSave"))}</button>
+    </div>`;
+  }
+  if(v==="wait"){
+    const list=gdWaitList();
+    return `<div class="box" id="gdWait"><p class="gdLabs">⏳ ${esc(t("gdWait"))}</p>
+      ${list.length?list.map(d=>gdCard(d,u,true)).join(""):`<p class="hint">${esc(t("gdNoneW"))}</p>`}
+      ${!isMain(u)?`<p class="hint">${esc(t("gdOnlyAdm"))}</p>`:""}</div>`;
+  }
+  const wait=gdWaitList(),list=gdns();
+  return `<div class="box" id="gdMenu">
+    ${canKind("g","add",u)?`<button type="button" class="stBig" id="gdGoNew"><b>🚚</b><span class="l1">${esc(t("gdNew").replace("➕ ",""))}</span></button>`:""}
+    ${isMain(u)||wait.length?`<button type="button" class="stBig" id="gdGoWait"><b>⏳</b><span class="l1">${esc(t("gdWait"))}</span><span class="l2">${esc(t("gdWaitN").replace("%n",wait.length))}</span></button>`:""}
+    ${list.length?list.slice(0,30).map(d=>gdCard(d,u,false)).join(""):`<p class="hint">${esc(t("gdNone"))}</p>`}
+  </div>`;
+}
+/* Photo is shrunk so it fits one Sheet cell (under 38,000 characters) and is saved as its own record (kind gp, id = the GDN id). Only Admin phones download it. */
+function gdReadPhoto(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let out="";for(const px of [640,560,480,400,320,260]){for(const q of [0.7,0.55,0.4]){const m=px/Math.max(im.width,im.height,1),w=Math.max(1,Math.round(im.width*Math.min(1,m))),h=Math.max(1,Math.round(im.height*Math.min(1,m))),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);out=c.toDataURL("image/jpeg",q);if(out.length<=38000){cb(out);return}}}cb(out.length<=45000?out:"")};im.onerror=()=>cb("");im.src=r.result};r.readAsDataURL(file)}
+function gdBindPhoto(){const show=src=>{DS.ph=src;const p=$("gdPhPrev");if(p)p.textContent=src?t("gdPhOk"):""};["gdPhCam","gdPhGal"].forEach(id=>{const e=$(id);if(e)e.onchange=()=>{const f=e.files&&e.files[0];if(f)gdReadPhoto(f,show)}}) }
+function gdErr(m){const e=$("gdErr");if(!e)return;e.textContent=m;e.style.display=m?"block":"none"}
+function gdSave(u){
+  gdKeep();
+  if(!canKind("g","add",u))return;
+  let bagsSel=[],cv=null,qty=null,mode=DS.mode==="type"?"type":"bags";
+  if(mode==="type"){
+    cv=cvOf(DS.cv)?+DS.cv:null;qty=Math.round(+(($("gdQty")||{}).value||DS.qty||0));
+    if(!cv||!(qty>0))return gdErr(t("gdNeedWhat"));
+    const pool=bagsFree().filter(b=>+b.cv===cv);
+    if(pool.length<qty)return gdErr(t("gdNeedStock"));
+    bagsSel=pool.slice(0,qty).map(b=>({id:b.id,no:b.no,kg:num(b.kg),cv:+b.cv}));
+  }else{
+    bagsSel=bagsFree().filter(b=>DS.sel[b.id]).map(b=>({id:b.id,no:b.no,kg:num(b.kg),cv:+b.cv}));
+    if(!bagsSel.length)return gdErr(t("gdNeedWhat"));
+  }
+  const dest=DS.dest==="cust"?"cust":DS.dest==="site"?"site":"";
+  const destName=clean(($("gdDest")||{}).value);
+  if(!dest||!destName)return gdErr(t("gdNeedWhere"));
+  const plate=clean(($("gdPlate")||{}).value),driver=clean(($("gdDriver")||{}).value);
+  if(!plate||!driver)return gdErr(t("gdNeedTruck"));
+  const date=today(),no=nextGdnNo(date),id=date+"-"+((/(\d+)$/.exec(no)||[])[1]||"001");
+  const d={id:id,no:no,date:date,time:chadHm(),mode:mode,bags:bagsSel,cv:cv,qty:mode==="type"?qty:bagsSel.length,
+    dest:dest,destName:destName,plate:plate,driver:driver,waybill:clean(($("gdWay")||{}).value),photo:DS.ph?1:0,
+    by:u.name,at:new Date().toISOString(),st:"wait"};
+  if(DS.ph&&put("gp",id,{id:id,p:DS.ph,by:u.name,at:d.at})===false)return;
+  if(put("g",id,d)===false)return;
+  DS.v="menu";DS.sel={};DS.ph="";DS.cv=null;DS.qty="";DS.dest="";DS.gdDest=DS.gdPlate=DS.gdDriver=DS.gdWay="";
+  toast(t("gdSaved"));afterSave(true);
+}
+function gdApprove(id){
+  const u=me();if(!isMain(u)){toast(t("gdOnlyAdm"));return}
+  const r=R["g:"+id];if(!r||r.del||!r.data||r.data.st!=="wait")return;
+  const d=Object.assign({},r.data);
+  const busy=gdBusyIds(id);
+  if((d.bags||[]).some(b=>busy[b.id])){toast(t("gdBagUsed"));return}
+  if(d.mode==="type"&&(!(d.bags||[]).length)){
+    const pool=bagsFree(id).filter(b=>+b.cv===+d.cv);
+    if(pool.length<(+d.qty||0)){toast(t("gdNeedStock"));return}
+    d.bags=pool.slice(0,+d.qty).map(b=>({id:b.id,no:b.no,kg:num(b.kg),cv:+b.cv}));
+  }
+  d.st="ok";d.apBy=u.name;d.apAt=new Date().toISOString();
+  if(put("g",id,d)===false)return;toast(t("gdOkDone"));render();
+}
+function gdReject(id){
+  const u=me();if(!isMain(u)){toast(t("gdOnlyAdm"));return}
+  if(!confirm(t("gdRejQ")))return;
+  const r=R["g:"+id];if(!r||r.del||!r.data||r.data.st!=="wait")return;
+  const d=Object.assign({},r.data,{st:"no",apBy:u.name,apAt:new Date().toISOString()});
+  if(put("g",id,d)===false)return;toast(t("gdRejDone"));render();
+}
+function bindDispatch(u){
+  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  const go=fn=>{gdKeep();fn();render()};
+  on("gdGoNew",()=>{DS.v="new";DS.mode="bags";DS.dest="";DS.sel={};DS.ph="";DS.cv=null;DS.qty="";DS.gdDest=DS.gdPlate=DS.gdDriver=DS.gdWay="";render()});
+  on("gdGoWait",()=>{DS.v="wait";render()});
+  on("gdModeBags",()=>go(()=>{DS.mode="bags"}));
+  on("gdModeType",()=>go(()=>{DS.mode="type"}));
+  on("gdSite",()=>go(()=>{DS.dest="site"}));
+  on("gdCust",()=>go(()=>{DS.dest="cust"}));
+  document.querySelectorAll("[data-bid]").forEach(b=>b.onclick=()=>go(()=>{const id=b.dataset.bid;if(DS.sel[id])delete DS.sel[id];else DS.sel[id]=1}));
+  document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>go(()=>{DS.cv=+b.dataset.cv}));
+  const q=$("gdQty");if(q)q.addEventListener("input",()=>{DS.qty=q.value});
+  gdBindPhoto();
+  on("gdSave",()=>gdSave(u));
+  document.querySelectorAll("[data-gdok]").forEach(b=>b.onclick=()=>gdApprove(b.dataset.gdok));
+  document.querySelectorAll("[data-gdno]").forEach(b=>b.onclick=()=>gdReject(b.dataset.gdno));
+  bindFix();
+}
+function gdSecs(D){
+  const out=gdOutList(D.f,D.to);
+  const wait=gdns().filter(d=>d.st==="wait"&&d.date>=D.f&&d.date<=D.to);
+  const kg=d=>(d.bags||[]).reduce((a,b)=>a+(num(b.kg)||0),0),n=d=>(d.bags||[]).length||(+d.qty||0);
+  const S=[];
+  S.push({t:t("gdOut"),cls:"rGdn",head:[t("gdNo"),t("gdWhat"),t("gdTo"),t("bgN"),t("bgTotKg")],num:[0,0,0,1,1],d:[0,0,0,0,1],ltr:[1,0,0,0,0],
+    rows:out.map(d=>[d.no,gdWhatTxt(d).replace(/\n/g, "; "),gdWhereTxt(d),n(d),kg(d)]),
+    foot:out.length?[t("pTotX"),"", "",out.reduce((a,d)=>a+n(d),0),out.reduce((a,d)=>a+kg(d),0)]:null});
+  if(wait.length)S.push({t:t("gdWait"),cls:"rGdnW",head:[t("gdNo"),t("gdWhat"),t("gdTo"),t("bgN"),t("bgTotKg")],num:[0,0,0,1,1],d:[0,0,0,0,1],ltr:[1,0,0,0,0],
+    rows:wait.map(d=>[d.no,gdWhatTxt(d).replace(/\n/g, "; "),gdWhereTxt(d),n(d),kg(d)])});
+  const free=bagsStock(),all_=sumBags(free),res_=sumBags(bagsReserved());
+  const cvRows=CONV.map(c=>{const s=sumBags(free.filter(b=>+b.cv===c.n));return [cvLab(c.n),s.n,s.kg]});
+  S.push({t:t("gdLeft"),cls:"rGdnL",head:[t("cvT"),t("bgN"),t("bgTotKg")],num:[0,1,1],d:[0,0,1],rows:cvRows,foot:[t("pTotX"),all_.n,all_.kg]});
+  if(res_.n)S.push({t:t("gdRes"),cls:"rGdnR",head:[t("bgN"),t("bgTotKg")],num:[1,1],d:[0,1],rows:[[res_.n,res_.kg]]});
+  return S;
+}
+function gdShort(d){const bags=d.bags||[];if(!bags.length)return cvLab(d.cv)+" × "+(d.qty||0);const cvs=[...new Set(bags.map(b=>cvLab(b.cv)))];const kg=bags.reduce((a,b)=>a+(num(b.kg)||0),0);return bags.map(b=>b.no).join(", ")+" · "+cvs.join(", ")+" · "+f1(kg,1)+" kg"}
+function gdScreenHTML(D){
+  const out=gdOutList(D.f,D.to);
+  const wait=gdns().filter(d=>d.st==="wait"&&d.date>=D.f&&d.date<=D.to);
+  const free=bagsStock(),all_=sumBags(free),res_=sumBags(bagsReserved());
+  const card=d=>`<div class="gdCard"><div class="no" dir="ltr">${esc(d.no)}</div><p>${esc(gdShort(d))}</p><p>${esc(gdWhereTxt(d))}</p></div>`;
+  const left=CONV.map(c=>{const s=sumBags(free.filter(b=>+b.cv===c.n));return `<tr><td>${esc(cvLab(c.n))}</td><td class="nm" dir="ltr">${s.n}</td><td class="nm" dir="ltr">${esc(f1(s.kg,1))}</td></tr>`}).join("");
+  return `<div class="repH">🚚 ${esc(t("gdRep"))}</div><p class="hint" id="rpPer">${esc(t("rpPeriod"))}: <span dir="ltr">${esc(D.f===D.to?D.f:D.f+" → "+D.to)}</span></p>
+    <h3 class="repS">${esc(t("gdOut"))}</h3>${out.length?out.map(card).join(""):`<p class="hint">${esc(t("rpNone"))}</p>`}
+    ${wait.length?`<h3 class="repS">${esc(t("gdWait"))}</h3>`+wait.map(d=>`<p class="gdWaitL"><b dir="ltr">${esc(d.no)}</b> · ${esc(gdShort(d))}<br>${esc(gdWhereTxt(d))}</p>`).join(""):""}
+    <h3 class="repS">${esc(t("gdLeft"))}</h3>
+    <div class="rScr"><table class="rep rGdnL" style="font-size:15px"><thead><tr><th>${esc(t("cvT"))}</th><th class="nm">${esc(t("bgN"))}</th><th class="nm">${esc(t("bgTotKg"))}</th></tr></thead>
+    <tbody>${left}</tbody><tfoot><tr><td>${esc(t("pTotX"))}</td><td class="nm" dir="ltr">${all_.n}</td><td class="nm" dir="ltr">${esc(f1(all_.kg,1))}</td></tr></tfoot></table></div>${res_.n?`<p class="gdWaitL">⏳ ${esc(t("gdRes"))}: <b dir="ltr">${res_.n}</b> · <b dir="ltr">${esc(f1(res_.kg,1))} kg</b></p>`:""}`;
+}
+addReport({id:"gdn",title:{en:"Dispatch",fr:"Expédition",ar:"إرسال",af:"Versending"},cols:[{key:"kg",label:"bgKg",num:true,d:1,sum:true}],
+  rows:(f,to)=>gdOutList(f,to).map(d=>({kg:(d.bags||[]).reduce((a,b)=>a+(num(b.kg)||0),0)})),
+  html:D=>gdScreenHTML(D),xlsx:D=>secXlsx(t("gdRep"),D,gdSecs(D),[22,36,28,10,12],repName(t("gdRep"),D))});
+Object.assign(window.TMC,{DS:DS,gdns:gdns,bagsFree:bagsFree,bagsStock:bagsStock,bagsReserved:bagsReserved,nextGdnNo:nextGdnNo,dispatchHTML:dispatchHTML,bindDispatch:bindDispatch,gdApprove:gdApprove,gdReject:gdReject});
+
 Object.assign(window.TMC,{BG:BG,nextBagNo:nextBagNo,bagCode:bagCode,bags:bags,bagsOn:bagsOn,bagTot:bagTot,sumBags:sumBags,weekSpan:weekSpan,stockHTML:u=>stockHTML(u),
   CONV:CONV,cvLab:cvLab,buckets:buckets,points:points,nextPoint:nextPoint,crushes:crushes,stockAt:stockAt,oreSum:oreSum,pilePts:pilePts,ptLeft:ptLeft,dayOreT:dayOreT,kgSp:kgSp,crushLines:crushLines,crushRows:crushRows,crushTxt:crushTxt,sbOf:sbOf,canGeo:canGeo,bagSecs:bagSecs,oreSecs:oreSecs,dayAdd:dayAdd,fix:fix});
 
@@ -1198,7 +1456,7 @@ function settingsHTML(u){
 }
 function bindMain(u){
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==="work"&&b.closest(".tiles")){PV.v=b.dataset.pv||"menu";PV.fh=b.dataset.pv?1:0};shareQr=0;syncScr=0;if(tab==="stock"&&window.TMC&&TMC.BG)TMC.BG.v="menu";render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==="work"&&b.closest(".tiles")){PV.v=b.dataset.pv||"menu";PV.fh=b.dataset.pv?1:0};shareQr=0;syncScr=0;if(tab==="stock"&&window.TMC&&TMC.BG)TMC.BG.v="menu";if(tab==="dispatch"){if(b.closest(".tiles"))DS.v="menu"};render()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("hSync",()=>syncNow());on("hRefF",()=>{const o=$("hRefOut");o.textContent="…";api({action:"fuelRefresh",token:sTok()||undefined,device:"app",since:0,changes:[]}).then(j=>{o.textContent=j.ok?"✅ "+((j.fuel||{}).changed||0):t("noAccess");syncNow()}).catch(()=>{o.textContent=t("ncT")})});on("hWa",shareViaWhatsApp);if(tab==="share")drawShareQr();
   document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;L.set("lang",lang);render()});
@@ -1206,7 +1464,7 @@ function bindMain(u){
   on("uChk",()=>checkUpdate(true));
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
   on("sOut",logout);on("hOut",logout);on("sWipe",wipe);
-  if(tab==="work")bindWork(u);if(tab==="stock")bindStock(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
+  if(tab==="work")bindWork(u);if(tab==="stock")bindStock(u);if(tab==="dispatch")bindDispatch(u);if(tab==="reports")bindRep(u);if(tab==="users")bindUsers();
   draftBind(u);
 }
 async function logout(){
@@ -1238,7 +1496,8 @@ window.TMC.draftClear=draftClear;
 
 /* ---------------- Sync status + unsynced warning ---------------- */
 let pendSince=0;
-function paintNc(){const w=$("ncW");if(!w)return;const off=!sUrl(),show=off||netBad;w.style.display=show?"block":"none";if(!show)return;
+function paintNc(){const w=$("ncW");if(!w)return;
+  const off=!sUrl(),show=off||netBad;w.style.display=show?"block":"none";if(!show)return;
   w.innerHTML=`<b>${esc(t("ncT"))}</b><span>${esc(off?t("ncOff"):t("ncH"))}</span>${off?"":`<button type="button" id="ncB">${esc(t("retry"))}</button>`}`;
   const b=$("ncB");if(b)b.onclick=()=>{if(syncOn())syncNow();else api({action:"status",name:"x"}).catch(()=>{})}}
 function paintSync(){paintNc();
@@ -1447,6 +1706,7 @@ FDR.forms.push({k:"sb",tab:"stock",vals:1,on:()=>tab==="stock"&&BG.v==="sb"&&!!$
 /* Production hooks: one step back inside Stock, Work (new-day steps, days, reports), Users, Reports, Settings */
 NAV.keys.push(o=>{
   if(tab==="stock"&&window.TMC&&TMC.BG){o.sv=TMC.BG.v;o.sd=TMC.BG.day;o.cv=TMC.BG.cv;o.bag=TMC.BG.bag}
+  if(tab==="dispatch"){o.dv=DS.v;o.did=DS.id;o.dm=DS.mode;o.dd=DS.dest}
   if(tab==="work"&&typeof PV!=="undefined"){o.pv=PV.v;o.ps=PV.step;o.pd=PV.day;o.pm=PV.mon}
   if(tab==="users"&&typeof openU!=="undefined")o.ou=openU;
   if(tab==="reports"&&typeof rp!=="undefined")o.rid=rp.id;
@@ -1454,6 +1714,7 @@ NAV.keys.push(o=>{
 });
 NAV.sets.push(o=>{
   if(window.TMC&&TMC.BG){if(o.sv)TMC.BG.v=o.sv;if("sd"in o)TMC.BG.day=o.sd;if("cv"in o)TMC.BG.cv=o.cv;if("bag"in o)TMC.BG.bag=o.bag}
+  if(typeof DS!=="undefined"){if(o.dv)DS.v=o.dv;if("did"in o)DS.id=o.did;if(o.dm)DS.mode=o.dm;if("dd"in o)DS.dest=o.dd}
   if(typeof PV!=="undefined"){if(o.pv)PV.v=o.pv;if("ps"in o)PV.step=o.ps;if("pd"in o)PV.day=o.pd;if("pm"in o)PV.mon=o.pm}
   if(typeof openU!=="undefined"&&"ou"in o)openU=o.ou;
   if(typeof rp!=="undefined"&&"rid"in o)rp.id=o.rid;
@@ -1466,6 +1727,10 @@ NAV.ups.unshift(()=>{
     const p=up[TMC.BG.v];
     if(!p){TMC.BG.v="menu";tab="home";return true}
     TMC.BG.v=p;return true;
+  }
+  if(tab==="dispatch"){
+    if(DS.v&&DS.v!=="menu"){DS.v="menu";DS.id=null;return true}
+    tab="home";return true;
   }
   if(tab==="work"&&typeof PV!=="undefined"){
     if(typeof window.TMC.prodKeep==="function")try{TMC.prodKeep()}catch(e){}
@@ -1489,7 +1754,7 @@ NAV.sets.push(o=>{if(typeof shareQr!=="undefined")shareQr=o.qr?1:0;if(typeof syn
 
 /* v1.15.0 ALWAYS OPEN ON HOME: on start, reload and resume the app is on Home. The half-done form is kept first (see fdrKeep) and shows under "Unfinished entries". */
 {let hid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){hid=1;return}
-  if(hid&&me()&&tab!=="home"){try{fdrKeep()}catch(e){}tab="home";if(window.TMC&&TMC.BG)TMC.BG.v="menu";PV.v="menu";PV.step=0;openU=null;rp.id=null;shareQr=0;syncScr=0;NAV.st=[];NAV.skip=1;render();try{scrollTo(0,0)}catch(e){}}
+  if(hid&&me()&&tab!=="home"){try{fdrKeep()}catch(e){}tab="home";if(window.TMC&&TMC.BG)TMC.BG.v="menu";if(typeof DS!=="undefined"){DS.v="menu";DS.id=null}PV.v="menu";PV.step=0;openU=null;rp.id=null;shareQr=0;syncScr=0;NAV.st=[];NAV.skip=1;render();try{scrollTo(0,0)}catch(e){}}
   hid=0})}
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
