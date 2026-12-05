@@ -25,7 +25,7 @@
   "NAME": "TMC Production",
   "SHORT": "TMC Production",
   "VER": 12,
-  "VERSION": "1.15.1",
+  "VERSION": "1.16.0",
   "BASE_VERSION": "1.0.0",
   "COLOR": "#0f766e",
   "COLOR_DARK": "#115e59",
@@ -153,7 +153,7 @@ nav.tabs .tlab{display:block;width:100%;font-size:13px;font-weight:700;line-heig
 /* TMC Version Standard: small 10px LIGHT label under the app name (readable on Production green); never wraps; Arabic: under the name on the right. App version only. */
 header .t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15}
 header .t .tN{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header .hVer{display:block;font-size:10px;font-weight:400;color:#f1f5f9;-webkit-text-fill-color:#f1f5f9;line-height:1.2;white-space:nowrap;margin-top:1px;direction:ltr;unicode-bidi:isolate}
+header .hVer{display:block;font-size:10px;font-weight:600;color:#333333;-webkit-text-fill-color:#333333;line-height:1.2;white-space:nowrap;margin-top:1px;direction:ltr;unicode-bidi:isolate}
 /* v1.12.0 Stock: big buttons, two centred lines, big Back at the top of every Stock screen */
 .stBack{display:block;width:100%;min-height:58px;margin:0 0 12px;padding:10px;font-size:18px;font-weight:700;text-align:center;background:#e5e7eb;color:#1f2937;border:0;border-radius:10px}
 .stBig{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;width:100%;min-height:96px;margin:10px 0;padding:10px 8px;background:#fff;color:#0f172a;border:2px solid #bbf7d0;border-radius:16px;box-shadow:0 2px 8px #0000000f;font-size:20px;font-weight:700;white-space:normal;overflow-wrap:normal;word-break:normal}
@@ -200,6 +200,7 @@ main{padding-bottom:calc(var(--tabh,86px) + env(safe-area-inset-bottom,0px) + 24
   white-space:nowrap;direction:ltr;unicode-bidi:isolate
 }
 
+.pAtt{display:flex;gap:10px;margin:6px 0 12px}.pAttB{flex:1;min-height:64px;font-size:20px;font-weight:700;border-radius:14px;border:3px solid #cbd5e1;background:#fff;color:#111}.pAttB.on{border-color:#16a34a;background:#dcfce7}
 </style></head><body>
 <div id="app"></div>
 <script src="shared/qr.js"></script>
@@ -367,10 +368,10 @@ function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return 
   if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
   const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
 {const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
-Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Deputy Admin",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
-Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Admin adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
-Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"نائب المسؤول",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
-Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Adjunk-Admin",depRem:"Adjunk-Admin",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
+Object.assign(T.en,{pAtt:"Attachment",pAttB:"Bucket",pAttP:"Pecker",depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Deputy Admin",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{pAtt:"Accessoire",pAttB:"Godet",pAttP:"Brise-roche",depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Admin adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{pAtt:"الملحق",pAttB:"جردل",pAttP:"مطرقة",depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"نائب المسؤول",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+Object.assign(T.af,{pAtt:"Aanhegsel",pAttB:"Bak",pAttP:"Breekhamer",depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Adjunk-Admin",depRem:"Adjunk-Admin",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
 Object.assign(window.TMC,{isMain:isMain,isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel,depFlag:depFlag});
 /* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 function canFix(){const m=me();return !!(m&&m.admin)}
@@ -655,11 +656,15 @@ function excFromAssets(){const A=all("am");if(!A.length)return;A.forEach(a=>{if(
   if(a.name)e.name=String(a.name);const mm=[a.make,a.model].filter(x=>x&&String(x).trim()).join(" ");if(mm)e.m=mm;if(a.implement)e.a=/pecker|breaker/i.test(String(a.implement))?"Pecker":/bucket/i.test(String(a.implement))?"Bucket":e.a;
   e.st=String(a.status||"")});EXC.sort((x,y)=>x.n-y.n)}
 function excBy(nOrId){return EXC.find(e=>e.n===+nOrId||e.id===String(nOrId))||null}
-function excLab(e){return (e&&e.name)||(t("pExc")+" "+((e&&e.n)||""))}
+function excLab(e){return t("pExc")+" "+((e&&e.id)||(e&&e.n)||"")}
+/* Sample 5 Dec 2026: attachment per day (Bucket/Pecker). Old days without "att" show the machine's old default. */
+function attK(v){v=String(v||"").toLowerCase();return /peck|break/.test(v)?"pecker":/bucket/.test(v)?"bucket":""}
+function attLab(k){return t(k==="pecker"?"pAttP":"pAttB")}
+function dayAtt(d,e){return attK(excVal(d,"att",e))||attK(e&&e.a)||"bucket"}
 function excVal(d,k,e){if(!d||!e)return undefined;const a=d[k+e.n],b=d[k+"_"+e.id];return (a!=null&&a!=="")?a:b}
 function excSet(d,k,e,v){if(!d||!e)return d;d[k+e.n]=v;d[k+"_"+e.id]=v;return d}
 function excClearPR(d,e){if(!d||!e)return;delete d["p"+e.n];delete d["r"+e.n];delete d["p_"+e.id];delete d["r_"+e.id]}
-function excNorm(d){if(!d||typeof d!=="object")return d;EXC.forEach(e=>{["p","r","t","s"].forEach(k=>{const a=d[k+e.n],b=d[k+"_"+e.id];if((a==null||a==="")&&b!=null&&b!=="")d[k+e.n]=b;if((b==null||b==="")&&a!=null&&a!=="")d[k+"_"+e.id]=a})});return d}
+function excNorm(d){if(!d||typeof d!=="object")return d;EXC.forEach(e=>{["p","r","t","s","att"].forEach(k=>{const a=d[k+e.n],b=d[k+"_"+e.id];if((a==null||a==="")&&b!=null&&b!=="")d[k+e.n]=b;if((b==null||b==="")&&a!=null&&a!=="")d[k+"_"+e.id]=a})});return d}
 Object.assign(T.en,{pXls:"📥 Download Excel",pMonTot:"MONTH TOTAL",pXlsF:"Could not make the Excel file"});
 Object.assign(T.en,{pTrH:"hours",pTrMn:"minutes",pTravE:"Travel",pHrsH:"Hours worked (h)",pTravM:"Travel to and from mine site (h)",pDigH:"Digging (h)",pTotX:"TOTAL",pNew:"➕ New day",pDays:"📅 Days",pMonth:"📊 Month",pNotes:"📝 Site notes",pDate:"Date",pExc:"Excavator",pFuel:"from Fuel log",pNoF:"⚠️ No Fuel reading yet",pAdmT:"Admin: type reading",pRef:"🔄 Refresh from Fuel",pPrev:"Last reading",pToday:"Reading today",pTrav:"Travel to and from mine site",pHrs:"Hours worked",pDig:"Digging hours",pCru:"Mobile crusher hours",pOre:"Ore to storage (tonnes)",pGr:"Average Sb grade (%)",pSb:"Contained Sb (t)",pNote:"Notes / downtime",pNext:"Next ➡️",pBack:"⬅️ Back",pSave:"💾 Save day",pSaved:"✅ Saved",pDone:"Day already saved. Ask the Admin to fix it.",pBad:"Reading is lower than last reading.",pNone:"No days yet.",pPrint:"🖨️ Print",pRep:"📄 Report",pTot:"MONTH TOTAL",pSig:"Supervisor signature:",pBy:"Prepared by",pTitleD:"DAILY SITE OPERATIONS REPORT",pTitleM:"MINING OPERATIONS | DAILY PRODUCTION REPORT",pTotE:"Total excavator (h)",pTotT:"Total travel (h)",pTravH:"Travel (h)",pRem:"Remarks / downtime",pMetric:"OPERATING / PRODUCTION METRIC",pVal:"VALUE",pUnit:"UNIT",pIdn:"ID NUMBER",pModel:"MODEL",pAtt:"ATTACHMENT",pNotesH:"OPERATIONS NOTES / DOWNTIME / ORE GRADE SAMPLING BASIS",pStep:"Step",pFuelFrom:"From Fuel",pFuelFill:"fill-up",pFuelDay:"daily",pFuelAdm:"admin",pFuelOff:"offline, last known",pFuelGo:"🔄 Refresh"});
 Object.assign(T.fr,{pXls:"📥 Télécharger Excel",pMonTot:"TOTAL DU MOIS",pXlsF:"Impossible de créer le fichier Excel"});
@@ -930,7 +935,8 @@ function inp(id,lab,val,mode){return `<label class="plab" for="${id}">${esc(lab)
 function stepHTML(u){const d=ndGet(),s=PV.step,N=EXC.length+3;let h=`<div class="box"><p class="hint">${esc(t("pStep"))} ${s+1}/${N}</p>`;
  if(s===0)h+=`<label class="plab" for="pDate">${esc(t("pDate"))}</label><input id="pDate" type="date" value="${esc(d.date)}">`;
  else if(s<=EXC.length){const e=EXC[s-1],pv=prevRead(e.n,d.date),fr=fuelR(d.date,e.n);
-  h+=`<h3>🚜 ${esc(excLab(e))} · ${e.id}</h3><p class="hint">${esc(e.m)} · ${esc(e.a)}</p>`;
+  h+=`<h3>🚜 ${esc(excLab(e))}</h3><p class="hint">${esc(e.m)}</p>`;
+  {const ak=attK(excVal(d,"att",e));h+=`<p class="plab">${esc(t("pAtt"))}</p><div class="pAtt">${["bucket","pecker"].map(k=>`<button type="button" class="pAttB${ak===k?" on":""}" id="pAtt_${k}" data-att="${k}">${k==="pecker"?"🔨":"🪣"} ${esc(attLab(k))}</button>`).join("")}</div>`}
   if(fr!=null)h+=`<p class="pres" id="pFuelOk">${esc(t("pPrev"))}: <b>${f1(pv)}</b><br>${esc(t("pToday"))}: <b>${f1(fr)}</b><br><span class="hint">⛽ ${esc(t("pFuel"))}</span></p><input type="hidden" id="pP" value="${pv==null?"":pv}"><input type="hidden" id="pR" value="${fr}">`;
   else{h+=`<p class="err" id="pNoF">${esc(t("pNoF"))}</p>`;
    h+=u.admin?`<p class="hint">${esc(t("pAdmT"))}</p>${pv!=null?`<p class="plab">${esc(t("pPrev"))}: <b>${f1(pv)}</b></p><input type="hidden" id="pP" value="${pv}">`:inp("pP",t("pPrev"),excVal(d,"p",e))}${inp("pR",t("pToday"),excVal(d,"r",e))}`:`<input type="hidden" id="pP" value=""><input type="hidden" id="pR" value="">`}
@@ -973,7 +979,7 @@ const rd=(v,d)=>v==null||v===""||!isFinite(+v)?null:+(+v).toFixed(d);
 function xlsDay(d){const c=calc(d),R=[],N=(v,dd,s)=>{const n=rd(v,dd);return n==null?(s?{v:"",s:s}:""):{v:n,d:dd,s:s||"b"}};
  R.push([{v:t("pTitleD"),s:"title"}],[t("pDate"),{v:d.date,s:"bold"},"",t("pBy"),{v:d.by||"",s:"bold"}],[]);
  R.push([t("pExc"),t("pHrsH"),t("pTravM"),t("pDigH"),t("pIdn"),t("pModel"),t("pAtt")].map(v=>({v:v,s:"h"})));
- EXC.forEach((e,i)=>{const s=i%2?"a":"b";R.push([{v:excLab(e),s:s},N(c["h"+e.n],1,s),N(c["th"+e.n],2,s),N(c["g"+e.n],1,s),{v:e.id,s:s},{v:e.m,s:s},{v:e.a,s:s}])});
+ EXC.forEach((e,i)=>{const s=i%2?"a":"b";R.push([{v:excLab(e),s:s},N(c["h"+e.n],1,s),N(c["th"+e.n],2,s),N(c["g"+e.n],1,s),{v:e.id,s:s},{v:e.m,s:s},{v:attLab(dayAtt(d,e)),s:s}])});
  const f0=5,f1_=4+EXC.length;R.push([{v:t("pTotX"),s:"t"},Object.assign(N(c.te,1,"t"),{f:`SUM(B${f0}:B${f1_})`}),Object.assign(N(c.tt,2,"t"),{f:`SUM(C${f0}:C${f1_})`}),Object.assign(N(c.dig,1,"t"),{f:`SUM(D${f0}:D${f1_})`}),{v:"",s:"t"},{v:"",s:"t"},{v:"",s:"t"}],[]);
  R.push([t("pMetric"),t("pVal"),t("pUnit")].map(v=>({v:v,s:"h"})));
  [[t("pCru"),c.cru,1,"h"],[t("pOre"),c.ore,2,"t"],[t("pGr"),c.gr,1,"Sb %"],[t("pSb"),c.sb,3,"t"]].forEach((r,i)=>{const s=i%2?"a":"b";R.push([{v:r[0],s:s},N(r[1],r[2],s),{v:r[3],s:s}])});
@@ -1005,7 +1011,7 @@ function dlXls(o){const u=URL.createObjectURL(o.blob),a=document.createElement("
 window.TMC.xlsDay=xlsDay;window.TMC.xlsMon=xlsMon;window.TMC.XL=XL;window.TMC.sendXls=sendXls;window.TMC.canXls=canXls;
 function dayRep(d){const c=calc(d),n=(v,k)=>`<td class="nm"><bdi dir="ltr">${v}</bdi></td>`,r=(a,v,un)=>`<tr><td>${esc(a)}</td><td class="nm"><bdi dir="ltr">${v}</bdi></td><td>${un}</td></tr>`;let tm=0,anyT=0;EXC.forEach(e=>{const x=num(excVal(d,"t",e));if(x!=null){tm+=x;anyT=1}});
  return `<div class="prep"><h3>${esc(t("pTitleD"))}</h3><p>${esc(t("pDate"))}: <b>${esc(d.date)}</b> · ${esc(t("pBy"))}: <b>${esc(d.by||"")}</b></p><div class="rScr"><table class="rep rExc"><thead><tr><th>${esc(t("pExc"))}</th><th>${esc(t("pHrsH"))}</th><th>${esc(t("pTravM"))}</th><th>${esc(t("pDigH"))}</th><th>${esc(t("pIdn"))}</th><th>${esc(t("pModel"))}</th><th>${esc(t("pAtt"))}</th></tr></thead><tbody>
- ${EXC.map(e=>`<tr class="rE${e.n}"><td>${esc(excLab(e))}</td>${n(f1(c["h"+e.n]))}${n(f1(c["th"+e.n],2))}${n(f1(c["g"+e.n]))}<td>${esc(e.id)}</td><td>${esc(e.m)}</td><td>${esc(e.a)}</td></tr>`).join("")}</tbody><tfoot><tr class="tot"><td>${esc(t("pTotX"))}</td>${n(f1(c.te))}${n(anyT?f1(c.tt,2):"")}${n(f1(c.dig))}<td></td><td></td><td></td></tr></tfoot></table></div>
+ ${EXC.map(e=>`<tr class="rE${e.n}"><td>${esc(excLab(e))}</td>${n(f1(c["h"+e.n]))}${n(f1(c["th"+e.n],2))}${n(f1(c["g"+e.n]))}<td>${esc(e.id)}</td><td>${esc(e.m)}</td><td>${esc(attLab(dayAtt(d,e)))}</td></tr>`).join("")}</tbody><tfoot><tr class="tot"><td>${esc(t("pTotX"))}</td>${n(f1(c.te))}${n(anyT?f1(c.tt,2):"")}${n(f1(c.dig))}<td></td><td></td><td></td></tr></tfoot></table></div>
  <div class="rScr"><table class="rep rOth"><thead><tr><th>${esc(t("pMetric"))}</th><th>${esc(t("pVal"))}</th><th>${esc(t("pUnit"))}</th></tr></thead><tbody>${r(t("pCru"),f1(c.cru),"h")}${r(t("pOre"),f1(c.ore,2),"t")}${r(t("pGr"),f1(c.gr),"Sb %")}${r(t("pSb"),f1(c.sb,3),"t")}</tbody></table></div>
  ${(typeof crushLines==="function"?crushLines(d.date):"")}<p><b>${esc(t("pNotesH"))}</b></p><p class="rnote">${esc(d.note||"")}</p><p class="sig">${esc(t("pSig"))} ______________________</p></div>`}
 function monRep(m){return monRepR(m+"-01",m+"-31",m)}
@@ -1041,7 +1047,7 @@ function bindWork(u){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};const go=
   const keep=()=>{if(s===0&&$("pDate")){const nd_=$("pDate").value||today();if(nd_!==d.date){EXC.forEach(x=>excClearPR(d,x));d.date=nd_}}if(e){excSet(d,"p",e,$("pP").value);excSet(d,"r",e,$("pR").value);const th=$("pTh").value.trim(),tm=$("pTm").value.trim();const tv=(th===""&&tm==="")?"":String((num(th)||0)*60+(num(tm)||0));excSet(d,"t",e,tv);$("pT").value=d["t"+e.n]}if($("pCru")){d.cru=$("pCru").value;if($("pOre"))d.ore=$("pOre").value;d.gr=$("pGr").value}if($("pNo"))d.note=$("pNo").value;ndSet(d)};
   const show=()=>{keep();const o=$("pOut");if(!o)return;const c=calc(d);if(!e){o.innerHTML=`${esc(t("pSb"))}: <b>${f1(c.sb,3)}</b>`;return}const th=c["th"+e.n];o.innerHTML=`${esc(t("pTravE"))} = <b id="pTrO">${th==null?"—":f1(th,2)}</b> h<br>${esc(t("pHrs"))}: <b>${f1(c["h"+e.n])}</b> · ${esc(t("pDig"))}: <b>${f1(c["g"+e.n])}</b>`};
   document.querySelectorAll(".box input,.box textarea").forEach(i=>i.oninput=show);show();
-  if(e){on("pFuelGo",()=>fuelAsk(e));fuelAsk(e)}
+  if(e){on("pFuelGo",()=>fuelAsk(e));fuelAsk(e);document.querySelectorAll(".pAttB").forEach(b=>b.onclick=()=>{keep();excSet(d,"att",e,b.dataset.att);ndSet(d);document.querySelectorAll(".pAttB").forEach(x=>x.classList.toggle("on",x===b))})}
   const bad=()=>{if(s===0&&days().some(x=>x.date===d.date))return t("pDone");if(e){const p=num(excVal(d,"p",e)),r=num(excVal(d,"r",e));if(p!=null&&r!=null&&r<p)return t("pBad")}return ""};
   window.TMC.prodKeep=keep;
   on("pNx",()=>{keep();const b=bad();if(b){$("pErr").textContent=b;return}PV.step++;render()});
